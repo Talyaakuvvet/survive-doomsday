@@ -7,7 +7,7 @@
 <title>SURVIVE: Avengers Doomsday</title>
 <meta name="description" content="Her oyunda başka bir evren, başka bir şehir ve başka bir son. Doctor Doom çoklu evreni katlıyor; sen sıradan bir insansın.">
 <meta property="og:title" content="SURVIVE: Avengers Doomsday">
-<meta property="og:description" content="Dokuz sahne. İki kişi seç. Sonu, gece boyunca verdiğin bütün kararlar yazar.">
+<meta property="og:description" content="Sekiz sahne. Bir kahraman seç. Sonu, gece boyunca verdiğin bütün kararlar yazar.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -98,6 +98,7 @@ body.shake #app{animation:shake .35s}
 .cta.gold{background:linear-gradient(180deg,#f3e3b4,#cdb67a 55%,#8f7a45);color:#1a1405;box-shadow:0 12px 40px -12px rgba(205,182,122,.6),inset 0 1px 0 rgba(255,255,255,.35)}
 .cta.block{width:100%}
 .ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 18px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--line2);border-radius:4px;background:rgba(4,10,7,.6);transition:border-color .2s}
+[hidden]{display:none!important}
 .ghost:hover{border-color:rgba(205,182,122,.6)}
 .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:38px;animation:rise 1.2s .7s both}
 .pillars div{border-top:1px solid var(--line2);padding-top:12px}
@@ -147,7 +148,9 @@ body.shake #app{animation:shake .35s}
 .hud-stats{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--mute)}
 .filebtn{font-family:var(--mono);font-size:10px;letter-spacing:.18em;border:1px solid rgba(75,227,147,.45);padding:7px 10px;border-radius:3px;color:var(--bone)}
 .filebtn b{color:var(--gold);margin-left:6px}
-.hpwrap{display:flex;align-items:center;gap:9px;margin-top:9px}
+.bondline{margin-top:7px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.bondline b{color:var(--bone);font-weight:600}
+.hpwrap{display:flex;align-items:center;gap:9px;margin-top:8px}
 .hplbl{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--mute);flex:none}
 .hpbar{flex:1;height:9px;border-radius:6px;background:rgba(224,71,79,.12);border:1px solid var(--line2);overflow:hidden}
 .hpbar i{display:block;height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,#2fd98a,#4be393);box-shadow:0 0 10px rgba(75,227,147,.45);transition:width .6s cubic-bezier(.2,.8,.2,1),background .4s}
@@ -285,6 +288,10 @@ body.doom .kicker{color:var(--gold)}
 .acard .tt{font-family:var(--mono);font-size:10px;letter-spacing:.14em}
 .ilist div{padding:10px 0;border-top:1px solid var(--line);font-size:16px}
 .ilist small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--gold);margin-bottom:2px}
+.nitem{display:block;width:100%;text-align:left;padding:12px 0;border-top:1px solid var(--line)}
+.nitem b{display:block;font-family:var(--display);font-size:18px;color:#f7f0d8;font-weight:700}
+.nitem span{display:block;margin-top:3px;font-size:14px;color:#c9d3cb}
+.nitem small{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--mute)}
 
 .toasts{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
 .toast{font-family:var(--mono);font-size:11px;letter-spacing:.16em;padding:10px 14px;background:rgba(3,14,8,.95);border:1px solid rgba(75,227,147,.5);border-radius:4px;animation:toast 2.6s forwards;white-space:nowrap}
@@ -313,9 +320,11 @@ body.doom .kicker{color:var(--gold)}
       <p class="lede">Süper gücün yok. Kalkanın yok. Bir mahallen ve çatlamakta olan bir gökyüzü var. Her girişte başka bir evren açılır. Kimi arayacağını sen seçersin. Görev tek: <em>hayatta kal.</em></p>
       <div class="start-actions">
         <button class="cta" id="btnEnter">Çoklu evrene gir <span>→</span></button>
+        <button class="ghost" id="btnResume" hidden>Kaldığın geceden devam et</button>
+        <button class="ghost" id="btnNights">Gece kayıtları</button>
       </div>
       <div class="pillars">
-        <div><h6>Dokuz sahne, iki bağ</h6><p>Kimi arayacağını sen seçersin. O iki kişi gece boyunca kaybolmaz; kararların onlara geri döner.</p></div>
+        <div><h6>Sekiz sahne, tek bağ</h6><p>Bir kahraman seçersin. Ortadaki sahnelerde de kaybolmaz; bağın üstte, gözünün önünde durur.</p></div>
         <div><h6>Her seçim sonucu yazar</h6><p>Sonuç tek bir final kararına değil, gece boyunca verdiğin tüm seçimlere bağlıdır.</p></div>
         <div><h6>20 son</h6><p>Dördü gizli. Yalnızca belirli işaretler, belirli yalanlar ve belirli cesaretler açar.</p></div>
       </div>
@@ -326,7 +335,7 @@ body.doom .kicker{color:var(--gold)}
   <section class="screen" id="s-assign">
     <p class="eyebrow" style="margin-top:8px"><span class="dot"></span>Dal seçiliyor</p>
     <h2 class="h2">Dosyan açılıyor</h2>
-    <p class="sub">Çoklu evren senin için bir dünya ve bir şehir seçiyor. Kimi arayacağını birazdan sen seçeceksin.</p>
+    <p class="sub">Çoklu evren senin için bir dünya ve bir şehir seçiyor. Kimi arayacağını birazdan sen seçeceksin: bir kişi.</p>
     <div class="file">
       <div class="stamp">ONAYLANDI</div>
       <p class="eyebrow">Kod adı</p>
@@ -337,15 +346,15 @@ body.doom .kicker{color:var(--gold)}
       <div class="slot"><label>Tehdit</label><div class="v" id="aDiff">—</div></div>
     </div>
     <p class="brief" id="aBrief"></p>
-    <button class="cta block" id="btnBegin">Temasları seç <span>→</span></button>
+    <button class="cta block" id="btnBegin">Kahramanı seç <span>→</span></button>
   </section>
 
   <section class="screen" id="s-bonds">
     <p class="eyebrow" style="margin-top:8px"><span class="dot"></span>Temas</p>
     <h2 class="h2">Bu gece kimi arıyorsun?</h2>
-    <p class="sub">İki kişi seç. İlk seçtiğinle daha erken karşılaşırsın ve gece sana geri döner. İkincisi sonra gelir. Dokuzuncu sahnede ikisi aynı sokakta durur.</p>
+    <p class="sub">Bir kişi seç. Onunla karşılaşırsın, gece sana geri döner ve son sahnede yanında durup durmayacağına sen karar verirsin.</p>
     <div class="bonds" id="bonds"></div>
-    <button class="cta block" id="btnBonds" disabled>Bu ikisiyle başla <span>→</span></button>
+    <button class="cta block" id="btnBonds" disabled>Bu gece onunla başla <span>→</span></button>
   </section>
 
   <section class="screen" id="s-game">
@@ -357,6 +366,7 @@ body.doom .kicker{color:var(--gold)}
           <button class="filebtn" id="btnBag">DOSYA<b id="vBag">0</b></button>
         </div>
       </div>
+      <div class="bondline" id="hBond">BAĞ · —</div>
       <div class="hpwrap"><span class="hplbl">CAN</span><div class="hpbar"><i id="bHp"></i></div><span class="hppct" id="vHp">100</span></div>
       <div class="meters">
         <div class="mtr inc"><span>İnkürsiyon</span><div class="mt"><i id="bCh"></i></div><b id="vCh">0%</b></div>
@@ -397,6 +407,7 @@ body.doom .kicker{color:var(--gold)}
           <div class="row"><button class="ghost" id="btnDl">İndir</button><button class="ghost" id="btnCopy">Metni kopyala</button></div>
           <button class="cta" id="btnAgain">Yeni evren <span>↻</span></button>
           <button class="ghost" id="btnArch2">Son koleksiyonu</button>
+          <button class="ghost" id="btnNights2">Gece kayıtları</button>
         </div>
       </div>
     </div>
@@ -526,6 +537,44 @@ const lower = t => t.toLocaleLowerCase('tr-TR');
 function sin(w){ const v=(w.match(/[aeıioöuü]/gi)||['e']).pop().toLocaleLowerCase('tr-TR'); const last=w.slice(-1).toLocaleLowerCase('tr-TR'); const pre='aeıioöuü'.includes(last)?'s':''; const suf={a:'ın',ı:'ın',e:'in',i:'in',o:'un',u:'un',ö:'ün',ü:'ün'}[v]; return pre+suf; }
 const listTR = a => a.length<=1 ? (a[0]||'') : a.slice(0,-1).join(', ')+' ve '+a[a.length-1];
 
+function packRun(){
+  const cur = S.currentScene;
+  S.currentScene = null;
+  let o;
+  try { o = JSON.parse(JSON.stringify(S)); }
+  finally { S.currentScene = cur; }
+  o.uniId = S.uni && S.uni.id;
+  o.jobName = S.job && S.job.name;
+  o.diffId = S.diff && S.diff.id;
+  o.locId = S.loc && S.loc.id;
+  delete o.currentScene;
+  return o;
+}
+function reviveRun(o){
+  S = o;
+  S.uni = UNIVERSES.find(u=>u.id===o.uniId) || S.uni;
+  S.job = JOBS.find(j=>j.name===o.jobName) || S.job;
+  S.diff = DIFFS.find(d=>d.id===o.diffId) || S.diff;
+  S.loc = LOCATIONS.find(l=>l.id===o.locId) || S.loc;
+  S.currentScene = null;
+}
+function remember(held, pendingEnd){
+  if(!S || !S.queue) return;
+  try{
+    const o = packRun();
+    o.held = !!held;
+    if(pendingEnd) o.pendingEnd = pendingEnd;
+    store.set('sad_live', o);
+  }catch(e){}
+}
+function clearLive(){ store.set('sad_live', null); }
+function liveSave(){
+  const o = store.get('sad_live', null);
+  if(!o || !Array.isArray(o.queue) || !o.queue.length) return null;
+  if(o.pendingEnd) return o;
+  if(typeof o.step!=='number' || o.step>=o.queue.length) return null;
+  return o;
+}
 function newRun(){
   const runs = store.get('sad_runs',0)+1; store.set('sad_runs',runs);
   let dsum=0; const dw={}; DIFFS.forEach((d,i)=>dw[i]=d.w);
@@ -535,7 +584,7 @@ function newRun(){
     hp:diff.hp, maxHp:diff.hp, cesaret:2, zeka:2, merhamet:2, luck:0,
     chaos:rnd(4,14), doomAtt:0, civilians:0, allies:[], met:[], items:[], flags:{},
     bond:{doom:0,loki:0,thor:0,spidey:0,strange:0,steve:0,bucky:0,ff:0},
-    selfish:0, heroic:0, truths:0, history:[], reasons:[], currentScene:null,
+    selfish:0, heroic:0, truths:0, history:[], reasons:[], currentScene:null, asideN:0,
     weights:{doom:1,loki:3,thor:3,spidey:3,strange:3,steve:3,bucky:3,ff:3},
     code:`DENEK #${rnd(1000,9999)}-${pick(['K','V','X','Z','R','Q'])}`,
     step:0, sceneNo:0, cause:null, runs,
@@ -547,23 +596,67 @@ function newRun(){
   S.maxHp = Math.max(S.maxHp, S.hp);
   S.primary = null; S.secondary = null; S.queue = [];
 }
-function armContacts(a,b){
-  S.primary=a; S.secondary=b;
+function armContacts(a){
+  S.primary=a; S.secondary=null;
   const Bs = shuffle(Object.keys(EVB));
   const A = pick(Object.keys(EVA));
-  S.queue = ['act1','A:'+A,'E:'+a,'B:'+Bs[0],'F:'+a,'E:'+b,'B:'+Bs[1],'C:pair','finale'];
+  S.queue = ['act1','A:'+A,'E:'+a,'B:'+Bs[0],'F:'+a,'B:'+Bs[1],'C:pair','finale'];
 }
 
 /* ================= SCENES ================= */
 const SC = {}, EVA = {}, EVB = {}, EVX = {}, ENC = {};
 
-SC.act1 = s => ({
-  title:'Gökyüzünün Dikiş Yeri',
+const OPENING = {
+  steve:{
+    title:'Kırmızı Çizgi',
+    call:'Telefonun titriyor. Mesaj bir siren değil: <em>"Bu kapı tutulacak. Bölgeyi tanıyan gelsin."</em> İmza yok. Sadece kırmızı kalemle çizilmiş bir sokak.',
+    seek:s=>`${s.loc.shelter} önünde kum torbaları diziliyor. Kalkan yok. Bu gece aradığın tek kişi orada, henüz yüzünü göstermeden: Steve Rogers. Kapıyı kimin tutacağına sen karar vereceksin.`
+  },
+  spidey:{
+    title:'Çatıdaki İp',
+    call:'Telefonun titriyor, sonra susuyor. Ekranda tek satır: <em>"Aşağı bakma. Yukarı bak."</em> Sokak lambalarına beyaz ipler tutunmuş. Kimse kimin astığını bilmiyor.',
+    seek:s=>`Çatıların arasında kırmızı-mavi bir leke var, sonra yok. Kimse adını hatırlamıyor. Bu gece aradığın tek kişi o: hatırlanmayan çocuk. Onu bulursan, gece sana geri dönecek.`
+  },
+  thor:{
+    title:'Yanlış Gök',
+    call:'Telefonun titriyor ama ses gök gürültüsü. Mesaj kısa: <em>"Bu bizim köprümüz değil."</em> Gök gürültüsü yerin altından geliyor.',
+    seek:s=>`${s.loc.landmark} tarafında gökyüzü yanlış sırada renklendi. Bu gece aradığın tek kişi Thor. Onun düştüğü yeri bulursan, fırtına sana geri dönecek.`
+  },
+  bucky:{
+    title:'Aynı Yüz',
+    call:'Telefonun titriyor. Ekranda kendi fotoğrafın var; senin çekmediğin bir kare. Altında: <em>"Hareket etme. Av devam ediyor."</em>',
+    seek:s=>`Bir vitrinde yüzünü görüyorsun, ama vitrindeki sen silah tutuyor. Bu gece aradığın tek kişi Bucky Barnes. O da birini avlıyor. Avın sen olup olmadığını henüz bilmiyorsun.`
+  },
+  strange:{
+    title:'Turuncu Halka',
+    call:'Telefonun titriyor, sonra ekran bir saniyeliğine turuncu yanıyor. Mesaj daha gelmeden siliniyor: <em>"Bunu zaten seçtin."</em>',
+    seek:s=>`Havada, bir nefeslik, kıvılcımlardan bir daire açılıp kapanıyor. Bu gece aradığın tek kişi Doctor Strange. O bu konuşmayı görmüş. Sen henüz görmedin.`
+  },
+  ff:{
+    title:'Krom Işık',
+    call:'Telefonun bu dünyanın şebekesinden değil, yukarıdan çalıyor. Ses cızırtılı: <em>"Çapa arıyoruz. Aşağıda mısın?"</em>',
+    seek:s=>`Gökyüzünde krom bir araç, hiçbir haritada olmayan bir açıyla geçiyor. Bu gece aradığın tek ekip Fantastik Dörtlü. Buraya ait değiller. Dört kişi bir beşinci arıyor: seni.`
+  },
+  loki:{
+    title:'Adını Bilen Ses',
+    call:'Telefonun titriyor ve ahizeden, senin hiç kullanmadığın adın söyleniyor. Mesaj yok. Sadece bir kahkaha, sonra kesiliyor.',
+    seek:s=>`Kalabalıkta biri sana bakıp gülümsüyor, sonra o kişi başkası oluyor. Bu gece aradığın tek kişi Loki. Bir kapı satıyor. Fiyatı henüz duymadın.`
+  },
+  doom:{
+    title:'Yeşil Kanal',
+    call:'Telefonun yeşil yanıyor. Mesaj senden değil: <em>"Seni gördüm. Gel."</em> İmza bir maske kadar kısa.',
+    seek:s=>`Doom bu şehirde, ya da şehir onun içinde. Bu gece aradığın tek kişi o. Aslında onu aramıyorsun. O seni çağırıyor.`
+  }
+};
+SC.act1 = s => {
+  const o = OPENING[s.primary] || OPENING.steve;
+  return {
+  title:o.title,
   text:[
     s.loc.open,
     `Sen bir ${lower(s.job.name)}${sin(s.job.name)}. ${s.job.line}`,
-    'Telefonun titriyor. Ekranda tek bir acil durum mesajı var: <em>"Bulunduğunuz bölge çoklu evren temas alanıdır. Lütfen panik yapmayın."</em> Herkes panik yapıyor.',
-    `${CHARS[s.primary].name} bu şehirde. Bu gece onu aramak için dışarıdasın. ${CHARS[s.secondary].name} da bir yerlerde. İkisinin aynı sokakta duracağı an henüz gelmedi.`
+    o.call,
+    o.seek(s)
   ],
   choices:[
     {t:`Yardım et: ${s.loc.crowd} çatlaktan düşen molozların altında kalıyor.`, tag:'ORTA RİSK', fx:s=>{
@@ -581,11 +674,11 @@ SC.act1 = s => ({
       hurt(12,'kul'); return 'Çatlağın kenarına üç adım kala sesler kesiliyor. İçeride bin tane gökyüzü üst üste duruyor. Bir şey avucuna dokunuyor; geri çektiğinde derinin altında ince, yeşil bir çizgi parlıyor. Çatlak seni <b>işaretledi</b>.';
     }},
   ]
-});
+}; };
 
 /* ---------- POOL A: ANOMALİLER ---------- */
 EVA.echoSelf = s => {
-  const who = s.primary==='doom' ? s.secondary : s.primary;
+  const who = s.primary || 'steve';
   const trust = chance(.5);
   s.flags.warn = {who, trust};
   return {
@@ -1099,30 +1192,30 @@ const FOLLOW = {
   }),
 };
 function crossScene(s){
-  const a=s.primary, b=s.secondary, A=CHARS[a], B=CHARS[b];
+  const a=s.primary, A=CHARS[a]||CHARS.steve;
   const WANT={
-    thor:'çatlağı yıldırımla kapatmak istiyor',
-    loki:'kendine, başkasına açılmayan bir kapı istiyor',
-    spidey:'önce aşağıdakileri çıkarmak istiyor',
-    strange:'tek bir dalı sağ bırakıp diğerini kapatmak istiyor',
-    steve:'kimseyi geride bırakmadan bir hat kurmak istiyor',
-    bucky:'Doom’un ajanını bu gece bitirmek istiyor',
-    ff:'seni çapa yapıp dünyayı kilitlemek istiyor',
-    doom:'bu dalı budayıp seni yanında tutmak istiyor',
+    thor:'çatlağı yıldırımla kapatmak istiyor ve seni yanında istiyor',
+    loki:'kapıyı şimdi açmak istiyor ve eşiği sana tutturmak istiyor',
+    spidey:'çatıda kalmanı, ipleri birlikte tutmanı istiyor',
+    strange:'gördüğü sona göre yanında kalmanı istiyor',
+    steve:'son kapıda, yanında durmanı istiyor',
+    bucky:'avı birlikte bitirmeni istiyor',
+    ff:'araçta, beşinci koltukta kalmanı istiyor',
+    doom:'bu dal kapanırken yanında kalmanı istiyor',
   };
   return {
-    doom:a==='doom'||b==='doom', title:'Aynı Sokak',
+    doom:a==='doom', title:'Ayrılık', char:a,
     text:[
-      `${s.loc.landmark} altında iki kişi aynı anda duruyor. ${A.name}. ${B.name}. İkisi de seni tanıyor.`,
-      `${A.name} ${WANT[a]}. ${B.name} ${WANT[b]}. İkisi birden olmuyor.`,
-      (s.allies.includes(a)||s.allies.includes(b))
-        ? 'Bu gece birine zaten bir şey verdin. Şimdi vereceğin şey, ötekini kaybettirebilir.'
-        : 'Henüz ikisine de ait değilsin. Bu, seçmenin en pahalı anı.'
+      `${s.loc.landmark} altında ${A.name} duruyor. Kalabalık diğer yöne akıyor: ${s.loc.shelter} hâlâ açık, ama uzun süre açık kalmayacak.`,
+      `${A.name} ${WANT[a]||'yanında kalmanı istiyor'}. İnsanlar ise seni aşağıda istiyor. İkisi birden olmuyor.`,
+      s.allies.includes(a)
+        ? 'Bu gece ona zaten bir şey verdin. Şimdi vereceğin şey, sokağı kaybettirebilir.'
+        : 'Henüz ona ait değilsin. Bu, seçmenin en pahalı anı.'
     ],
     choices:[
-      {t:`${A.name} ile dur.`, tag:'BAĞ', fx:s2=>{ addAlly(a); s2.flags.favored=a; s2.bond[a]=(s2.bond[a]||0)+2; s2.bond[b]=(s2.bond[b]||0)-1; s2.cesaret+=1; if(a==='doom'){ s2.doomAtt+=2; s2.flags.kneeled=true; } s2.flags.snubbed=b; return `${A.name} yanında kalıyor. ${B.name} bir saniye fazla bakıyor, sonra sokağı sana bırakıyor. Bu gece kiminle yürüdüğün artık kayıtlı.`; }},
-      {t:`${B.name} ile dur.`, tag:'BAĞ', fx:s2=>{ addAlly(b); s2.flags.favored=b; s2.bond[b]=(s2.bond[b]||0)+2; s2.bond[a]=(s2.bond[a]||0)-1; s2.cesaret+=1; if(b==='doom'){ s2.doomAtt+=2; s2.flags.kneeled=true; } s2.flags.snubbed=a; return `${B.name} bir adım öne çıkıyor. ${A.name} itiraz etmiyor; itiraz edecek zaman, bu gökyüzünde kalmadı. Seçimin ikisinin de yüzünde yazılı.`; }},
-      {t:'İkisinin de arasına girme. İnsanları sen çıkar.', tag:'MERHAMET', fx:s2=>{ s2.merhamet+=2; s2.civilians+=8; s2.flags.favored='people'; s2.chaos+=4; if(risky(.28)) hurt(14,'kul'); return 'İkisine de bakmıyorsun. Kalabalığa bakıyorsun. Biri homurdanıyor, biri susuyor, ikisi de bir anlığına seni takip ediyor. Emir aldıkları için değil. Utandıkları için.'; }},
+      {t:`${A.name} ile dur.`, tag:'BAĞ', fx:s2=>{ addAlly(a); s2.flags.favored=a; s2.bond[a]=(s2.bond[a]||0)+2; s2.cesaret+=1; if(a==='doom'){ s2.doomAtt+=2; s2.flags.kneeled=true; } return `${A.name} yanında kalıyor. Kalabalık arkanda küçülüyor. Bu gece kiminle yürüdüğün artık kayıtlı.`; }},
+      {t:'Onu bırak. İnsanları sen çıkar.', tag:'MERHAMET', fx:s2=>{ s2.merhamet+=2; s2.civilians+=8; s2.flags.favored='people'; s2.bond[a]=(s2.bond[a]||0)-1; s2.chaos+=4; s2.flags.snubbed=a; if(risky(.28)) hurt(14,'kul'); return `${A.name} bir saniye fazla bakıyor, sonra seni bırakıyor. Sen kalabalığa bakıyorsun. O bunu unutmayacak.`; }},
+      {t:'İkisini de bırak. Kendi yolunu çiz.', tag:'BENCİL', fx:s2=>{ s2.selfish+=1; s2.bond[a]=(s2.bond[a]||0)-1; s2.luck+=1; s2.flags.snubbed=a; return `${A.name} seslenmiyor. Kalabalık da. Sen bir ara sokağa sapıyorsun. Bu gece kimseye ait olmadın. Hayattasın.`; }},
     ]
   };
 }
@@ -1146,8 +1239,9 @@ function buildReasons(s, ending, stance){
   if(s.flags.savedVariant) out.push('Kendi varyantını vurmak yerine onu ikna ettin.');
   else if(s.flags.swapped) out.push('Varyantının yerini alıp Doom’un kanalına sızdın.');
   if(s.flags.steveWisdom || s.flags.shieldHint) out.push('Steve’le kimseyi geride bırakmama sözünü paylaştın.');
-  if(s.flags.favored==='people') out.push('Kesişme anında kahramanları değil, sokaktaki insanları seçtin.');
-  else if(s.flags.favored && CHARS[s.flags.favored]) out.push(`Aynı sokakta ${CHARS[s.flags.favored].name} ile durmayı seçtin.`);
+  if(s.flags.favored==='people') out.push('Ayrılık anında kahramanı değil, sokaktaki insanları seçtin.');
+  else if(s.flags.favored && CHARS[s.flags.favored]) out.push(`Ayrılık anında ${CHARS[s.flags.favored].name} ile durmayı seçtin.`);
+  else if(s.flags.snubbed) out.push('Son ayrılıkta ne kahramanın yanında ne de kalabalığın içinde kaldın.');
   if(s.civilians>=20) out.push(`Gece boyunca ${s.civilians} sivili kurtardın.`);
   if(s.selfish>=2) out.push(`Gece boyunca ${s.selfish} kez yalnızca kendi kurtuluşunu önceledin.`);
   if(s.chaos>=85) out.push(`İnkürsiyon %${Math.round(s.chaos)} seviyesine ulaştı; dalın dengesi kalmadı.`);
@@ -1262,29 +1356,118 @@ function resolveFate(s, stance){
 }
 
 /* ---------- FINALE ---------- */
+const BESIDE = {
+  steve:(s,near)=> near ? 'Steve Rogers kapının diğer yanında. Haritasız, ama duruyor.' : 'Steve Rogers kalabalığın içinde birini sıraya diziyor. Sana bakmıyor. Bu gece onunla yürümedin.',
+  spidey:(s,near)=> near ? 'Bir çatıda kırmızı-mavi bir siluet. Spider-Man aşağı inmiyor. "Sen in," diyor. "Ben ipleri tutarım."' : 'Çatılarda bir ip geriliyor, sonra boşalıyor. Spider-Man orada. Seni bu sefer tutmuyor.',
+  thor:(s,near)=> near ? 'Thor baltasını yere saplamış, senin yanında. Gök gürültüsü nihayet doğru yönden geliyor.' : 'Uzakta bir yıldırım, yanlış bir sokağı aydınlatıyor. Thor orada. Bu gece senin göğün değil.',
+  bucky:(s,near)=> near ? 'Bucky silahı indirmiş. "Yüzün hâlâ senin," diyor. "Bunu bozma."' : 'Bir çatıda metal bir parıltı. Bucky seni izliyor. Tetiğe basıp basmayacağı bu gecenin geri kalanına bağlı.',
+  strange:(s,near)=> near ? 'Strange bileğine bakıyor ve başını sallıyor. Söylemediği cümle, gördüğü son.' : 'Havada turuncu bir halka açılıp kapanıyor. Strange içeride. Seni çağırmıyor.',
+  ff:(s,near)=> near ? 'Krom araç sokağın üstünde asılı. Reed camdan eğiliyor: "Çapa sensin. Yerini biliyoruz."' : 'Krom bir ışık bulutların arasından geçip gidiyor. Fantastik Dörtlü bu dalı bırakıyor.',
+  loki:(s,near)=> near ? 'Loki bir kapının önünde, yeşil ve henüz hiçbir yere açılmayan. "Fiyatı bu sefer dürüst söyleyeceğim," diyor.' : 'Kalabalıkta biri senin adını söylüyor ve gülüyor. Loki orada. Kapıyı sana satmıyor.',
+  doom:(s,near)=> near ? 'Doom senden üç adım ötede. Maske sana dönük. Bu gece onu çağıran da sensin, çağrılan da.' : 'Yeşil bir pelerin kalabalığın üstünde duruyor. Doom seni görmüş. Sen bu gece ona dönmedin.'
+};
+const FINALE_FACE = {
+  steve:{
+    title:'Son Kapı',
+    arrive:s=>'Steve haritayı yere bırakıyor. Kırmızı çizgiler bitmiş. "Kazanmak bu gece elimizde değil," diyor. "Ama bu kapıyı kimin tutacağı hâlâ elimizde."',
+    last:s=>'Kapının ardında Doom’un göğü yanıyor. Steve sana bakıyor: "Son adımı ben seçmem. Bütün gece onu sen seçtin."',
+    stand:'Kapıda dur. Kimse geçmesin, kimse geride kalmasın.',
+    read:'Haritadaki son çizgiyi oku. Çatlak nereye açılıyor, gör.',
+    survive:'Haritayı katla ve karanlığa karış.'
+  },
+  spidey:{
+    title:'Son İp',
+    arrive:s=>'Spider-Man bir çatı kenarında. Bütün ipler onun bileğinde. "Aşağıdakiler çıkmazsa ben de çıkmam," diyor. Sesinde şaka yok.',
+    last:s=>'Çatlağın rüzgârı ipleri geriyor. Maskenin altından, hatırlanmayan bir ses: "Nasıl biteceğini ben bilmiyorum. Sen biliyorsun. Bu gece öyle yürüdün."',
+    stand:'Aşağı in. İpler kopmadan insanları çek.',
+    read:'Çatıda kal. Yırtığın nereden başladığını izle.',
+    survive:'İpi bırak. Çatıdan çatıya kaybol.'
+  },
+  thor:{
+    title:'Son Gök',
+    arrive:s=>'Thor baltasını kaldırıyor, indirmiyor. "Ölümlü. Bir kez daha. Bu dünyanın kalbi hâlâ atıyor mu?"',
+    last:s=>'Yanlış gökkuşağı sönmek üzere. Thor gülümsemiyor: "Ben köprüyü açarım. Karşıya kimin geçeceğini sen yazdın, bütün gece."',
+    stand:'Yıldırımın yanında dur. Kalbi atan yerde kal.',
+    read:'Göğe bak. Çatlağın dikişini say.',
+    survive:'Limana koş. Giden bir şey varsa, bin.'
+  },
+  bucky:{
+    title:'Son Yüz',
+    arrive:s=>'Bucky tetikteki parmağını gevşetiyor, çekmiyor. "Varyantın da bu sokakta," diyor. "İkinizden biri bu geceyi bitirecek."',
+    last:s=>'Çatıda iki siluet var ve biri senin yüzün. Bucky fısıldıyor: "Hangisi olduğunu ben seçmem. Sen çoktan seçtin."',
+    stand:'Yüzünü saklama. İleri çık.',
+    read:'İkinize de bak. Hangisinin nefesi gerçek, anla.',
+    survive:'Çatıdan in. Bu av senin avın değil.'
+  },
+  strange:{
+    title:'Görülmüş Son',
+    arrive:s=>'Strange pelerininin yakasını düzeltiyor. "Bu sahnenin sonunu gördüm," diyor. "Söylemeyeceğim. Söylersem seçim olmaktan çıkar."',
+    last:s=>'Turuncu halka ayağının dibinde titreşiyor. Strange geri çekiliyor: "On dört milyonunda buradasın. Bu dalda ne yapacağını yalnızca bu gece yazdığın şeyler biliyor."',
+    stand:'Yine de adım at. Görülmüş olsa da.',
+    read:'Sorma. Çatlağı kendin oku.',
+    survive:'Halkadan geç. Kendini bu dalın dışına çek.'
+  },
+  ff:{
+    title:'Beşinci Koltuk',
+    arrive:s=>'Krom araç alçalıyor, inmiyor. Sue’nun sesi camdan geçiyor: "Çapa sensin. İnmek zorunda değilsin. Ama inmezsen bu dal kayar."',
+    last:s=>'Reed bir denklem gösteriyor; denklemin son hanesi boş. "Onu biz yazmadık," diyor. "Gece boyunca sen yazdın."',
+    stand:'İn. Dört kişinin arasına beşinci ol.',
+    read:'Aracı incele. Çatlağın matematiğini sor.',
+    survive:'Araca bin ve git. Şehir aşağıda kalsın.'
+  },
+  loki:{
+    title:'Son Fiyat',
+    arrive:s=>'Loki bir kapının çerçevesine yaslanıyor. Kapı yeşil. "İçeri giren, dışarıda birini bırakır," diyor. "Bu sefer yalan yok. Yalanı zaten gece boyunca sen kurdun."',
+    last:s=>'Anahtar avucunda ısınıyor, sende olmasa bile. Loki eğiliyor: "Kapıyı ben açarım. Eşikten kimin geçeceği, bu gecenin bütün pazarlıklarında belli oldu."',
+    stand:'Kapının önünde dur. Kimseyi bırakma.',
+    read:'Çerçeveyi oku. Yalan nerede, gör.',
+    survive:'Anahtarı çevir. Kendini çıkar.'
+  },
+  doom:{
+    title:'Maskenin Sorusu',
+    arrive:s=>'Doom senden üç adım ötede duruyor. Pelerin rüzgârda kıpırdamıyor. "Seni çağırdım," diyor. "Geldin. Bu, itaat değil. Merak. Merak da bir kapıdır."',
+    last:s=> s.flags.kneeled
+      ? '"Diz çöktün," diyor Doom. "Şimdi kalkıp kalkmayacağın, bu gecenin geri kalan bütün cevaplarından okunuyor."'
+      : '"Sor," diyor. "Son sorun bu olsun. Cevabı ben vermem. Onu sen, adım adım, çoktan verdin."',
+    stand:'Soruyu yut. Bir adım at.',
+    read:'Maskeye değil, ellerine bak.',
+    survive:'Diz çökmeden dön. Çık.'
+  }
+};
 SC.finale = s => {
   const A = s.allies;
+  const face = FINALE_FACE[s.primary] || FINALE_FACE.steve;
   let doomLine;
-  if(s.met.includes('doom')){
+  if(s.met.includes('doom') || s.primary==='doom'){
     doomLine = s.flags.defiedDoom ? '"Taş atan ölümlü," diyor. "Seni unutmadım."' : s.flags.kneeled ? '"Diz çöken," diyor. "Sana bir kez daha soracağım."' : '"Soru soran," diyor. "Cevabını şimdi göreceksin."';
   } else {
     doomLine = 'Kalabalığın üstünden süzülüyor, duruyor ve yüzlerce insanın arasından tam olarak sana bakıyor.';
   }
+  const heroName = (CHARS[s.primary]||CHARS.steve).name;
+  const bondLine = s.flags.favored==='people'
+    ? `${heroName} bu sokağın kenarında. Az önce onu değil, insanları seçtin. O bunu gördü.`
+    : s.flags.favored===s.primary
+      ? `${heroName} yanında. Bu gece ondan ayrılmamayı seçtin.`
+      : A.includes(s.primary)
+        ? `${heroName} hâlâ burada. Bağ kopmadı, ama son adımı sen atacaksın.`
+        : `${heroName} bu gökyüzünün altında bir yerde. Bu gece ona tam olarak ait olmadın.`;
   const text = [
     `Saat ${rnd(0,3)}.${String(rnd(10,59))}. ${s.loc.name} üzerindeki gökyüzü artık bir gökyüzü değil. Çatlak kenarlarından içeri doğru kıvrılıyor; öbür tarafta yüzlerce dünya, aynı anda ve sessizce yanıyor.`,
-    `Ve o geliyor. Yeşil pelerin, demir maske. Kıyamet Günü’nün sahibi. ${doomLine}`,
+    face.arrive(s),
+    bondLine,
+    s.primary==='doom' ? `Maskenin ardındaki ses alçalıyor. ${doomLine}` : `Ve o geliyor. Yeşil pelerin, demir maske. Kıyamet Günü’nün sahibi. ${doomLine}`,
     {twist: TWISTS[s.twist].text(s)},
     A.length ? `Yanında: ${listTR(allyNames())}.` : 'Yanında kimse yok. Sadece sen, cebindekiler ve verdiğin kararlar.',
-    '"Bu dal bitti," diyor Doom. "Ama bu gece yaptığın her şey hâlâ havada asılı. Son bir adımın var — gerisini şimdiye kadar seçtiklerin belirleyecek."'
+    face.last(s)
   ];
-  if(s.flags.favored==='people') text.splice(4,0,'İki kahramanın arasında kalabalığı seçtin. İkisi de gördü. İkisi de bunu unutmayacak.');
+  if(s.flags.favored==='people') text.splice(4,0,'Kahramanı değil, sokaktaki insanları seçtin. O bunu gördü. Unutmayacak.');
   else if(s.flags.favored && CHARS[s.flags.favored]) text.splice(4,0,`${CHARS[s.flags.favored].name} diğerlerinden yarım adım önde. Bu gece onunla yürümeyi seçtin.`);
   const ch = [
-    {t:'İleri adım at. Kimseyi geride bırakma.', tag:'DİRENİŞ', fx:s2=>{ s2.cesaret+=1; s2.merhamet+=1; return resolveFate(s2,'stand'); }},
-    {t:'Dur ve izle. Çatlağın ve Doom’un açığını oku.', tag:'SEZGİ', fx:s2=>{ s2.zeka+=2; s2.truths+=1; return resolveFate(s2,'read'); }},
-    {t:'Kendini ve elindekileri kurtar. Ne pahasına olursa olsun.', tag:'HAYATTA KAL', fx:s2=>{ s2.chaos+=4; s2.selfish+=1; return resolveFate(s2,'survive'); }},
+    {t:face.stand, tag:'DİRENİŞ', fx:s2=>{ s2.cesaret+=1; s2.merhamet+=1; return resolveFate(s2,'stand'); }},
+    {t:face.read, tag:'SEZGİ', fx:s2=>{ s2.zeka+=2; s2.truths+=1; return resolveFate(s2,'read'); }},
+    {t:face.survive, tag:'HAYATTA KAL', fx:s2=>{ s2.chaos+=4; s2.selfish+=1; return resolveFate(s2,'survive'); }},
   ];
-  return { doom:true, title:'Kıyamet Günü', text, choices:ch, finale:true };
+  return { doom:s.primary==='doom' || s.met.includes('doom'), title:face.title, text, choices:ch, finale:true };
 };
 
 /* ================= ENDINGS ================= */
@@ -1367,17 +1550,95 @@ function updStart(){
   const d = store.get('sad_endings',[]);
   $('#discCount').textContent = `${d.length}/${ENDING_ORDER.length}`;
   $('#runCount').textContent = store.get('sad_runs',0);
+  const live = liveSave();
+  const btn = $('#btnResume');
+  if(btn){
+    btn.hidden = !live;
+    if(live) btn.textContent = live.pendingEnd ? 'Kapanmamış dosyayı aç' : `Kaldığın geceden devam et · sahne ${Math.min((live.step||0)+1, live.queue.length)}`;
+  }
 }
 
-const LABELS = {act1:'ÇATLAK', A:'ANOMALİ', E:'TEMAS', B:'KIRILMA', F:'BAĞ', C:'KESİŞME', X:'AV', finale:'KIYAMET GÜNÜ'};
+const LABELS = {act1:'ÇATLAK', A:'ANOMALİ', E:'TEMAS', B:'KIRILMA', F:'BAĞ', C:'AYRILIK', X:'AV', finale:'KIYAMET GÜNÜ'};
+const ASIDE = {
+  steve:[
+    {line:'Bir sokak ötedeki megafondan, bağırmayan bir ses geliyor. Steve Rogers: "Bu bölgede kimse tek başına kalmasın."', t:'Steve’in sesine doğru bir kapı tut.', back:'Kum torbalarının arasında bir kapıyı açık tutuyorsun. Steve seni uzaktan görüyor ve başını bir kez sallıyor. Bağ, bu gece ilk kez bir yere oturuyor.'},
+    {line:'Kırmızı kalemli bir harita, ıslak kaldırımda, ayağının dibinde duruyor. Köşesinde Steve’in işareti var: bir kapı, bir ok.', t:'Haritadaki oku takip et.', back:'Ok seni bir servis kapısına götürüyor. İçeride üç kişi, çıkışı bekliyor. Steve orada değil ama harita onun. Onu cebine koyuyorsun.'},
+    {line:'Sirenlerin arasından Steve’in sesi bir kez daha geçiyor, bu sefer daha yakın: "Hâlâ ayaktaysan, birini de sen kaldır."', t:'Birini kaldır. Steve’in dediği gibi.', back:'Yaşlı bir adamı ayağa çekiyorsun. Uzakta, kum torbalarının üstünde, Steve bunu görüyor. Bir şey söylemiyor. Söylemesine gerek yok.'}
+  ],
+  spidey:[
+    {line:'Sokak lambasına yeni bir ağ ipliği tutunmuş. Ucu çatıda kayboluyor. Spider-Man bu sokaktan geçmiş, seni görmeden.', t:'İpi takip et, çatıya çık.', back:'Çatı boş. İpin ucunda küçük bir düğüm, senin için bırakılmış gibi. Aşağıda iki kişi, ipin tuttuğu bir saçak sayesinde ezilmemiş. Kimse kimin tuttuğunu bilmiyor. Sen biliyorsun.'},
+    {line:'Bir otobüs durağının camına, ağla, tek kelime yazılmış: "KAL." Yazı rüzgârda titriyor.', t:'Yazının dediği yerde kal.', back:'Kalıyorsun. Bir dakika sonra yukarıdan bir ses: "İyi. Tam orası." Spider-Man sallanıp geçiyor, durmuyor. Ama seni saymış.'},
+    {line:'Yukarıdan bir ağ kartuşu düşüyor, ayağının dibine. Kimse görmüyor. Çatılarda kırmızı-mavi bir leke var, sonra yok.', t:'Kartuşu al. Onun bıraktığı şey bu.', back:'Kartuş sıcak. Yukarı bakıyorsun; o da aşağı bakıyor, bir saniye. Maskenin altından bir baş sallama. Sonra yine çatı.'}
+  ],
+  thor:[
+    {line:'Gök gürültüsü yine yerin altından geliyor, tam senin sokağının altından. Thor yakında. Ya da sen onun fırtınasının içindesin.', t:'Gök gürültüsünün geldiği yöne yürü.', back:'Sokağın sonunda Thor bir arabayı omuzluyor, yolu açıyor. Seni görünce gülüyor: "Ölümlü. Yine doğru yere geldin." Sonra yine yıldırıma dönüyor.'},
+    {line:'Kaldırımda, yanlış sırada renklenmiş küçük bir gökkuşağı parçası duruyor. Thor’un buradan geçtiğinin izi.', t:'Kıvılcımın peşinden git.', back:'İz seni bir avluya çıkarıyor. Avlunun ortasında Thor diz çökmüş, nefes alıyor. Başını kaldırıyor. "Bir dakika," diyor. "Sonra yine yürürüz." Bir dakika yetiyor.'},
+    {line:'Biri bağırıyor: yıldırım yanlış eve düştü. Thor’un sesi, uzaktan, özür diler gibi gürlüyor.', t:'O eve doğru koş.', back:'Ev ayakta, insanlar dışarıda. Thor çatıyı omzuyla tutuyor. Seni görünce rahatlıyor. "Tut şunu," diyor, bir kirişi. Tutuyorsun. İkiniz de gülmüyorsunuz. İkiniz de duruyorsunuz.'}
+  ],
+  bucky:[
+    {line:'Telsiz sende olmasa bile bir yerden cızırdıyor. Bucky’nin sesi, alçak: "Olduğun yerde kal. Yüzünü kimseye uzun gösterme."', t:'Olduğun yerde kal. Onu bekle.', back:'Bir dakika. Metal bir kol bir kapının kenarından görünüyor, sonra Bucky. Seni süzüyor. "İyi," diyor. "Hâlâ sensin." Ve karanlığa geri dönüyor.'},
+    {line:'Bir duvarda, tebeşirle, senin yüzünün kabaca çizilmiş hali var. Altında Bucky’nin işareti: bir çizgi, bir çarpı. Av devam ediyor.', t:'Çizgiyi takip et.', back:'Çizgi bir ara sokağa iniyor. Bucky orada, sırtı duvarda. "Görmen gerekmiyordu," diyor. "Ama gördün. Bu, güven sayılır. Azıcık."'},
+    {line:'Çatıda metal bir parıltı, tam senin üstünde. Bucky seni izliyor. İnip inmeyeceğini senin bu sahnen belirleyecek.', t:'Yukarı bak. Yerini belli et.', back:'Bakıyorsun. O da bakıyor. Bir saniye sonra merdivenden iniyor, yanından geçiyor, omzuna değmeden. "Yanındayım," diyor, arkasına dönmeden. "Görünmeden."'}
+  ],
+  strange:[
+    {line:'Havada, bir nefeslik, turuncu bir halka açılıp kapanıyor. Doctor Strange’in sesi halkadan düşüyor: "Bu sahneyi gördüm. Yine de seç."', t:'Halkanın düştüğü yere bak.', back:'Yerde, kısa süre yanan bir rün. Üstüne basınca Strange’in fısıltısı: "İyi. Bu versiyonda bakıyorsun." Rün sönüyor. Bileğinde bir sıcaklık kalıyor.'},
+    {line:'Bir vitrin, bir an için, bu sokağı değil Strange’in gördüğü sokağı gösteriyor. Camda o var, sana bakıyor.', t:'Cama dokun.', back:'Cam soğuk. Strange başını sallıyor, bu taraftan. "Hâlâ ölmediğin versiyondasın," diyor, sesi camın içinden. "Bunu bozma. Ya da boz. Seçim senin. Kural bu."'},
+    {line:'Pelerinin kenarı bir kapı aralığından görünüyor, sonra çekiliyor. Strange bu sahnede, ama sahnenin içinde değil.', t:'Kapı aralığına seslen.', back:'"Buradayım," diyorsun. İçeriden bir iç çekiş. "Biliyorum," diyor Strange. "On dört milyonunda da buraydın. Bu sefer sesin titremiyor. Bunu not ettim."'}
+  ],
+  ff:[
+    {line:'Krom bir gölge bulutların altından geçiyor. Reed’in sesi, cızırtılı bir anons gibi: "Aşağıdaki, kımılda. Ölçüm seni görüyor."', t:'Olduğun yerde dur. Ölçülsün.', back:'Araç bir tur atıp alçalıyor, inmiyor. Sue camdan el sallıyor. Reed’in cihazı bir kez ötüyor. "Çapa adayı hâlâ hayatta," diyor birine. O biri sen olduğunu yeni anlıyorsun.'},
+    {line:'Yere, krom bir araçtan, küçük bir taş parçası düşüyor. Ben’in sesi yukarıdan: "Uğur. Düşürürsen bir daha atmam."', t:'Taşı cebine koy.', back:'Taş ağır ve sıcak. Yukarı bakıyorsun; Ben sırıtıyor, Johnny yanında alevle bir daire çiziyor. Sue ikisini de içeri çekiyor. Seni unutmamışlar.'},
+    {line:'Görünmez bir kubbenin kenarı, yağmuru sokağın ortasında kesiyor. Fantastik Dörtlü bu sahneyi yukarıdan tutuyor.', t:'Kubbenin altına gir.', back:'Yağmur camda kalıyor. Sue başını eğiyor, yorgun bir gülümseme. "Bir sokak daha," diyor. "Sen de içeridesin. Bu, hesabı değiştiriyor."'}
+  ],
+  loki:[
+    {line:'Kalabalıkta biri senin adını söylüyor ve gülüyor. Döndüğünde Loki yok. Sadece yeşil bir iplik, bileğine dolanmış gibi bir his.', t:'O sese cevap ver.', back:'"Buradayım," diyorsun. Kahkaha kesiliyor. Kulağının dibinde, çok yakın: "Biliyorum. Her zaman biliyorum. Bu sefer sen de bildin." İplik kayboluyor. Bağ kalıyor.'},
+    {line:'Bir kapı, olmaması gereken bir duvarda, yeşil aralık duruyor. Loki’nin sesi aralıktan: "Girme. Sadece bak. Bakmak da bir anlaşmadır."', t:'Bak. Girme.', back:'Aralıkta bu sokağın bir dakika sonrası var. Loki orada, sana bakıyor. "İyi," diyor. "Açgözlü değilsin. Bu gece için bu kadarı yeter." Kapı kapanıyor.'},
+    {line:'Avucunda, sende olmaması gereken yeşil bir anahtar ısınıp soğuyor. Loki bu sahnede bir yerde, fiyat söylemeden.', t:'Anahtarı sık. Onu çağırma, sadece tut.', back:'Anahtar soğuyor. Bir yerden, memnun bir nefes. "Çağırmadın," diyor Loki, görünmeden. "İlginç. Çoğu çağırır. Seni bir yere yazıyorum."'}
+  ],
+  doom:[
+    {line:'Yeşil bir tarama ışığı sokağın ucunu yalıyor, sonra seni bilerek atlıyor. Doom bu sahnede. Seni silmiyor. Seni izliyor.', t:'Işığın geçtiği yerde kal. Kaçma.', back:'Işık dönüyor, göğsünde bir saniye duruyor, geçiyor. Kulağında metalik bir ses: "Kayıt sürüyor." Kaçmadığın için. Bunu bir yere yazdı.'},
+    {line:'Bir duvarda, yeşil mürekkeple, tek cümle: "Seni gördüm." Altında maske kadar kısa bir imza.', t:'Yazının altında bekle.', back:'Bekliyorsun. Pelerin görünmüyor ama rüzgâr, sadece senin olduğun yerde, kesiliyor. "Sabır," diyor bir ses, çok uzaktan. "Doom sabrı not eder."'},
+    {line:'Bütün sirenler bir saniye susuyor. O saniyede sadece senin adın var, kimse söylememiş olsa bile. Doom’un ilgisi bu sahneye kadar geldi.', t:'Adını, kendi kendine, bir kez söyle.', back:'Söylüyorsun. Sirenler geri geliyor. Bir robot, sıranın içinde, başını sana çevirip düzeltiyor. Emir almış gibi. Emri sen vermedin. O verdi.'}
+  ]
+};
+function heroAside(s){
+  const pack = ASIDE[s.primary];
+  if(!pack) return null;
+  const beat = pack[Math.min(s.asideN||0, pack.length-1)];
+  s.asideN = (s.asideN||0)+1;
+  const k = s.primary;
+  return {
+    line: beat.line,
+    choice:{
+      t:beat.t, tag:'BAĞ',
+      fx:st=>{
+        st.bond[k]=(st.bond[k]||0)+1;
+        st.cesaret+=1;
+        if(st.met.includes(k)) st.civilians+=2;
+        return beat.back;
+      }
+    }
+  };
+}
+function rememberHero(sc){
+  if(!S.primary || !ASIDE[S.primary] || sc.char===S.primary) return sc;
+  const name = CHARS[S.primary].name;
+  const blob = (sc.text||[]).map(t=>typeof t==='string'?t:(t&&t.twist)||'').join(' ');
+  if(blob.includes(name)) return sc;
+  const aside = heroAside(S);
+  if(!aside) return sc;
+  sc.text = [...sc.text, aside.line];
+  sc.choices = [...sc.choices, aside.choice];
+  return sc;
+}
 
 function getScene(id){
   const [k,v] = id.includes(':') ? id.split(':') : [id,null];
   let sc;
   if(k==='act1') sc = SC.act1(S);
-  else if(k==='A') sc = EVA[v](S);
+  else if(k==='A') sc = rememberHero(EVA[v](S));
   else if(k==='E'){ if(!S.met.includes(v)) S.met.push(v); sc = ENC[v](S); }
-  else if(k==='B') sc = EVB[v](S);
+  else if(k==='B') sc = rememberHero(EVB[v](S));
   else if(k==='F') sc = (FOLLOW[v]||FOLLOW.steve)(S);
   else if(k==='C') sc = crossScene(S);
   else if(k==='X') sc = EVX[v](S);
@@ -1404,6 +1665,15 @@ function updHUD(){
   $('#vZ').textContent = stat('#mZ',S.zeka);
   $('#vM').textContent = stat('#mM',S.merhamet);
   $('#vBag').textContent = S.items.length + S.allies.length;
+  const bondEl = $('#hBond');
+  if(bondEl){
+    const k = S.primary;
+    const b = k ? (S.bond[k]||0) : 0;
+    const word = b>=4?'sağlam':b>=2?'ısınıyor':b>=1?'var':b<=-2?'kopuk':b<0?'gergin':'yeni';
+    const who = k && CHARS[k] ? CHARS[k].name : '—';
+    const near = k && S.allies.includes(k) ? ' · yanında' : '';
+    bondEl.innerHTML = `${who} · bağ <b>${word}</b>${near}`;
+  }
 }
 
 const NOTES = [
@@ -1515,6 +1785,7 @@ function showResult(r, b, extra){
   res.className='result on';
   updHUD();
   if(dead){ flash('red'); vib([80,60,160]); }
+  remember(true, ending||null);
   $('#btnNext').addEventListener('click',()=>{ blip(330,.05,'square',.03); ending ? endGame(ending) : goNext(); });
   setTimeout(()=>res.scrollIntoView({behavior:'smooth',block:'start'}),80);
 }
@@ -1524,6 +1795,7 @@ function goNext(){
   catch(e){ busy=false; trip(e); }
 }
 function goNextBody(){
+  remember(false);
   if(S.step>0) S.chaos += Math.max(2, Math.round(S.diff.chaos * 0.68)) + rnd(0,2);
   if(S.chaos>=100){ S.chaos=100; return endGame('erased'); }
   if(S.step>=S.queue.length) return;
@@ -1564,6 +1836,20 @@ function endGameRun(id){
   const raw = Math.max(0,S.hp)*3 + (clamp(S.cesaret,0,10)+clamp(S.zeka,0,10)+clamp(S.merhamet,0,10))*25 + S.civilians*4 + S.allies.length*80 + S.items.length*30 + S.sceneNo*40 + tb + (id==='erased'?0:(100-S.chaos)*2);
   const score = Math.round(raw*S.diff.mult);
   const best = store.get('sad_best',0); if(score>best) store.set('sad_best',score);
+  const stats = store.get('sad_stats',{});
+  const st = stats[id] || {n:0, best:0};
+  st.n += 1; st.best = Math.max(st.best||0, score); stats[id] = st;
+  store.set('sad_stats', stats);
+  const [an0] = archetype();
+  const nights = store.get('sad_nights',[]);
+  nights.unshift({
+    id, title:E.title, type:E.type, score, code:S.code,
+    uni:S.uni.name, loc:S.loc.name, job:S.job.name, diff:S.diff.name,
+    heroes:[S.primary].filter(k=>CHARS[k]).map(k=>CHARS[k].name),
+    civilians:S.civilians, chaos:Math.round(S.chaos), arch:an0, when:Date.now()
+  });
+  store.set('sad_nights', nights.slice(0,40));
+  clearLive();
   const cls = TYPECLS[E.type];
   document.body.classList.toggle('doom', cls==='secret');
   $('#eCode').textContent = S.code;
@@ -1611,11 +1897,24 @@ function endGameRun(id){
 /* ================= SHEET ================= */
 function openSheet(title, html){ $('#shTitle').textContent=title; $('#shBody').innerHTML=html; $('#sheet').classList.add('on'); }
 function closeSheet(){ $('#sheet').classList.remove('on'); }
+function nightWhen(t){
+  try{ return new Date(t).toLocaleString('tr-TR',{day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}); }
+  catch(e){ return ''; }
+}
 function archiveHTML(){
   const d = store.get('sad_endings',[]);
+  const stats = store.get('sad_stats',{});
   const cards = ENDING_ORDER.map((k,i)=>{ const E=ENDINGS[k], u=d.includes(k), cls=TYPECLS[E.type];
-    return `<div class="acard t-${cls} ${u?'':'locked'}"><small>#${String(i+1).padStart(2,'0')} · ${u?E.rarity.toUpperCase():'KİLİTLİ'}</small><strong>${u?E.title:'▒▒▒▒▒▒▒'}</strong><span class="tt" style="color:${cls==='death'?'var(--red2)':cls==='secret'?'var(--green)':cls==='unk'?'var(--amber)':'#ddd'}">${E.type}</span></div>`; }).join('');
-  return `<p class="prog">KEŞFEDİLEN: ${d.length}/${ENDING_ORDER.length} · EN İYİ SKOR: ${store.get('sad_best',0).toLocaleString('tr-TR')}</p><div class="agrid">${cards}</div>`;
+    const st = stats[k];
+    const meta = u ? `${E.rarity.toUpperCase()}${st?` · ${st.n} GECE · ${Number(st.best||0).toLocaleString('tr-TR')}`:''}` : 'KİLİTLİ';
+    return `<div class="acard t-${cls} ${u?'':'locked'}"><small>#${String(i+1).padStart(2,'0')} · ${meta}</small><strong>${u?E.title:'▒▒▒▒▒▒▒'}</strong><span class="tt" style="color:${cls==='death'?'var(--red2)':cls==='secret'?'var(--green)':cls==='unk'?'var(--amber)':'#ddd'}">${E.type}</span></div>`; }).join('');
+  return `<p class="prog">KEŞFEDİLEN: ${d.length}/${ENDING_ORDER.length} · EN İYİ SKOR: ${store.get('sad_best',0).toLocaleString('tr-TR')}</p><p class="prog">Bu tarayıcıda durur. Instagram ile Safari ayrı dosya tutar.</p><div class="agrid">${cards}</div>`;
+}
+function nightsHTML(){
+  const nights = store.get('sad_nights',[]);
+  if(!nights.length) return `<p class="prog">Henüz kapanmış bir gece yok. Bitirdiğin her gece bu telefonda, bu tarayıcıda kalır.</p>`;
+  const rows = nights.map(n=>`<div class="nitem"><small>${nightWhen(n.when)} · ${n.code||''} · ${n.type}</small><b>${n.title}</b><span>${(n.heroes||[]).join(' · ')||'—'} · ${n.uni||''}</span><small>${n.loc||''} · ${n.job||''} · ${n.diff||''} · skor ${Number(n.score||0).toLocaleString('tr-TR')} · ${n.civilians||0} sivil · %${n.chaos||0}</small></div>`).join('');
+  return `<p class="prog">${nights.length} GECE BU TARAYICIDA DURUYOR</p>${rows}`;
 }
 function bagHTML(){
   const it = S.items.length ? S.items.map(i=>`<div><small>EŞYA</small>${i}${i==='Koruma Rünü'?' <span style="color:var(--amber)">· bir ölümü engeller</span>':''}</div>`).join('') : '<div><small>EŞYA</small>Çantan boş.</div>';
@@ -1685,7 +1984,18 @@ $('#btnSound').addEventListener('click',()=>{
   else stopDrone();
   const snd=$('#sndTxt'); if(snd) snd.textContent = soundOn?'AÇIK':'SES';
   $('#btnSound').classList.toggle('on',soundOn);
+  store.set('sad_sound', soundOn);
 });
+if(store.get('sad_sound', false)){
+  soundOn = true;
+  $('#btnSound').classList.add('on');
+  const snd=$('#sndTxt'); if(snd) snd.textContent='AÇIK';
+  const kickAudio=()=>{
+    try{ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); if(!drone) startDrone(); }catch(e){}
+    document.removeEventListener('pointerdown', kickAudio);
+  };
+  document.addEventListener('pointerdown', kickAudio);
+}
 
 /* ================= TICKER ================= */
 setInterval(()=>{ if(!$('#s-game').classList.contains('on')) return; $('#ticker').innerHTML=`<span>${pick(TICKER)}</span>`; }, 5200);
@@ -1716,27 +2026,37 @@ function renderBonds(){
   });
 }
 function toggleBond(k){
-  const i = picked.indexOf(k);
-  if(i>=0) picked.splice(i,1);
-  else { if(picked.length>=2) picked.shift(); picked.push(k); }
+  picked = picked[0]===k ? [] : [k];
   document.querySelectorAll('.bcard').forEach(c=>{
-    const n = picked.indexOf(c.dataset.k);
-    c.classList.toggle('sel', n>=0);
+    c.classList.toggle('sel', c.dataset.k===picked[0]);
     const old = c.querySelector('.ord'); if(old) old.remove();
-    if(n>=0){ const s=document.createElement('span'); s.className='ord'; s.textContent=n===0?'ÖNCE':'SONRA'; c.appendChild(s); }
   });
-  $('#btnBonds').disabled = picked.length!==2;
+  $('#btnBonds').disabled = picked.length!==1;
 }
 $('#btnEnter').addEventListener('click',()=>{ blip(180,.25,'sawtooth',.05); flash('red'); runAssign(); });
 $('#btnBegin').addEventListener('click',()=>{ renderBonds(); show('s-bonds'); });
 $('#btnBonds').addEventListener('click',()=>{
-  if(picked.length!==2) return;
-  armContacts(picked[0], picked[1]);
+  if(picked.length!==1) return;
+  armContacts(picked[0]);
   show('s-game');
-  $('#ticker').innerHTML=`<span>[GÖZLEMCİ] ${S.code} kayda alındı. Aradığı: ${CHARS[S.primary].name}, ${CHARS[S.secondary].name}.</span>`;
+  $('#ticker').innerHTML=`<span>[GÖZLEMCİ] ${S.code} kayda alındı. Aradığı: ${CHARS[S.primary].name}.</span>`;
   goNext();
 });
 $('#btnAgain').addEventListener('click',()=>{ document.body.classList.remove('doom'); flash('red'); runAssign(); });
+function resumeLive(){
+  const o = liveSave();
+  if(!o){ updStart(); return; }
+  const pending = o.pendingEnd;
+  reviveRun(o);
+  if(pending && ENDINGS[pending]){ endGame(pending); return; }
+  show('s-game');
+  const who = CHARS[S.primary] ? CHARS[S.primary].name : 'kayıtlı temas';
+  $('#ticker').innerHTML=`<span>[GÖZLEMCİ] ${S.code} kaydı geri açıldı. Aradığı: ${who}.</span>`;
+  goNext();
+}
+$('#btnResume').addEventListener('click',()=>{ blip(180,.2,'triangle',.04); resumeLive(); });
+$('#btnNights').addEventListener('click',()=>openSheet('Gece Kayıtları',nightsHTML()));
+$('#btnNights2').addEventListener('click',()=>openSheet('Gece Kayıtları',nightsHTML()));
 $('#btnArchive').addEventListener('click',()=>openSheet('Son Arşivi',archiveHTML()));
 $('#btnArch2').addEventListener('click',()=>openSheet('Son Arşivi',archiveHTML()));
 $('#btnBag').addEventListener('click',()=>openSheet('Çanta & Müttefikler',bagHTML()));
