@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030a06">
+<title>SURVIVE: Avengers Doomsday</title>
+<meta name="description" content="Her oyunda başka bir evren, başka bir şehir ve başka bir son. Doctor Doom çoklu evreni katlıyor; sen sıradan bir insansın.">
+<meta property="og:title" content="SURVIVE: Avengers Doomsday">
+<meta property="og:description" content="Dokuz sahne. İki kişi seç. Sonu, gece boyunca verdiğin bütün kararlar yazar.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
+<script>
+(function(){
+  var ua = navigator.userAgent || '';
+  var ig = /Instagram|FBAN|FBAV|FB_IAB|Line\//i.test(ua);
+  var small = Math.min(screen.width || 800, screen.height || 800) < 840;
+  var save = navigator.connection && navigator.connection.saveData;
+  var low = navigator.deviceMemory && navigator.deviceMemory <= 3;
+  if (ig || small || save || low) document.documentElement.classList.add('lite');
+})();
+</script>
+<style>
+:root{
+  --ink:#030806; --panel:rgba(6,14,10,.78); --panel2:rgba(9,20,14,.92);
+  --line:rgba(205,232,214,.10); --line2:rgba(205,232,214,.18);
+  --green:#4be393; --green2:#1f9d5c; --gdim:rgba(75,227,147,.12);
+  --gold:#cdb67a; --gold2:#8f7a45; --red:#e0474f; --red2:#e0474f; --amber:#e8b04a;
+  --bone:#eef1ea; --mute:#93a097; --dim:#5b675f;
+  --display:'Cinzel','Trajan Pro',Georgia,serif;
+  --serif:'Newsreader','Iowan Old Style','Palatino Linotype',Georgia,serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--ink)}
+body{min-height:100vh;min-height:100dvh;color:var(--bone);font-family:var(--serif);font-size:18px;line-height:1.62;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(900px 600px at 50% 110%,rgba(31,157,92,.22),transparent 65%),radial-gradient(700px 500px at 0% -10%,rgba(205,182,122,.08),transparent 60%),var(--ink)}
+button,input{font:inherit;color:inherit;touch-action:manipulation}
+button{background:none;border:0;cursor:pointer}
+html.lite .grain{animation:none;opacity:.035}
+html.lite .card,html.lite .file,html.lite .hud,html.lite .pill,html.lite .bcard{backdrop-filter:none;-webkit-backdrop-filter:none}
+b,strong{color:#fff;font-weight:600}
+em{color:var(--gold);font-style:italic}
+
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.3s steps(6) infinite}
+@keyframes grain{0%,100%{transform:none}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,3%)}}
+.vig{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.72) 100%)}
+body.doom .vig{background:radial-gradient(ellipse at 50% 40%,rgba(75,227,147,.08),transparent 42%,rgba(0,0,0,.78) 100%)}
+body.critical .vig{animation:crit 1.2s infinite}
+@keyframes crit{0%,100%{box-shadow:inset 0 0 120px 10px rgba(224,71,79,.12)}15%{box-shadow:inset 0 0 160px 40px rgba(224,71,79,.35)}}
+.flash{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:0}
+.flash.red{animation:fR .7s ease}.flash.green{animation:fG 1.1s ease}
+@keyframes fR{0%{opacity:1;box-shadow:inset 0 0 200px 60px rgba(224,71,79,.6)}100%{opacity:0}}
+@keyframes fG{0%{opacity:1;box-shadow:inset 0 0 240px 80px rgba(75,227,147,.45)}100%{opacity:0}}
+body.shake #app{animation:shake .35s}
+@keyframes shake{20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,-1px)}80%{transform:translate(2px,1px)}}
+
+#app{position:relative;z-index:5;width:100%;max-width:760px;margin:0 auto;padding:0 18px calc(48px + env(safe-area-inset-bottom));min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.screen{display:none;flex:1;flex-direction:column}
+.screen.on{display:flex;animation:enter .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(14px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.mono{font-family:var(--mono)}
+.eyebrow{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:10px}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.8s infinite;flex:none}
+@keyframes pulse{50%{opacity:.25}}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 0 14px;position:relative;z-index:10}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--mute);white-space:nowrap}
+.brand b{color:var(--gold);font-weight:600}
+.sig{width:16px;height:16px;border:1px solid var(--green);transform:rotate(45deg);position:relative;flex:none;box-shadow:0 0 12px rgba(75,227,147,.3)}
+.sig::after{content:"";position:absolute;inset:4px;background:var(--green);opacity:.8}
+.tb-r{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;padding:9px 12px;border:1px solid var(--line2);border-radius:999px;background:rgba(4,10,7,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--bone);transition:border-color .2s,color .2s;white-space:nowrap}
+.pill b{color:var(--gold);font-weight:600}
+.pill svg{width:14px;height:14px}
+.pill:hover{border-color:rgba(75,227,147,.5)}
+.pill.on{color:var(--green);border-color:rgba(75,227,147,.45)}
+@media (max-width:520px){ .pill .lbl{display:none} .brand .bt{display:none} .mega-sub{letter-spacing:.16em;font-size:17px} }
+
+#s-start{justify-content:center;padding:8px 0 0}
+.hero{position:relative}
+.mega{font-family:var(--display);font-weight:900;font-size:clamp(64px,17vw,138px);line-height:.9;letter-spacing:.02em;margin:18px 0 6px;
+  background:linear-gradient(180deg,#fbf6e6 0%,#e7d6a3 40%,#cdb67a 62%,#6f6035 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 14px 40px rgba(75,227,147,.18));animation:rise 1.2s .1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.mega-sub{font-family:var(--display);font-weight:700;font-size:clamp(18px,5vw,30px);letter-spacing:.32em;color:var(--green);text-shadow:0 0 24px rgba(75,227,147,.35);animation:rise 1.2s .25s both}
+.lede{font-size:clamp(17px,4.4vw,20px);line-height:1.62;color:#dfe6dc;margin:24px 0 26px;animation:rise 1.2s .4s both}
+.lede em{color:var(--gold);font-style:italic}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:15px 24px;font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#03120a;
+  background:linear-gradient(180deg,#8ff5bd,#4be393 50%,#1f9d5c);border-radius:4px;box-shadow:0 12px 40px -12px rgba(75,227,147,.65),inset 0 1px 0 rgba(255,255,255,.35);position:relative;overflow:hidden;transition:transform .15s,filter .2s,opacity .3s}
+.cta::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);animation:sheen 3.6s infinite}
+@keyframes sheen{0%,65%{left:-60%}100%{left:130%}}
+.cta:hover{filter:brightness(1.07)} .cta:active{transform:scale(.98)}
+.cta.gold{background:linear-gradient(180deg,#f3e3b4,#cdb67a 55%,#8f7a45);color:#1a1405;box-shadow:0 12px 40px -12px rgba(205,182,122,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+.cta.block{width:100%}
+.ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 18px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--line2);border-radius:4px;background:rgba(4,10,7,.6);transition:border-color .2s}
+.ghost:hover{border-color:rgba(205,182,122,.6)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:38px;animation:rise 1.2s .7s both}
+.pillars div{border-top:1px solid var(--line2);padding-top:12px}
+.pillars h6{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.22em;color:var(--gold);margin-bottom:6px;text-transform:uppercase}
+.pillars p{font-size:15px;color:#c2cdc5;line-height:1.5}
+@media (max-width:560px){ .pillars{grid-template-columns:1fr;gap:10px} }
+.foot{display:flex;flex-direction:column;gap:6px;margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--dim)}
+.foot b{color:var(--bone)}
+.start-actions{display:flex;flex-direction:column;gap:12px;animation:rise 1.2s .55s both}
+.start-actions .cta{width:100%}
+
+.h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,7vw,42px);line-height:1.1;margin:10px 0 8px}
+.sub{color:var(--mute);font-size:16px;margin-bottom:22px}
+.file{position:relative;border:1px solid var(--line2);background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:6px;padding:22px 20px 8px}
+.stamp{position:absolute;top:16px;right:16px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--green);border:1px solid rgba(75,227,147,.55);padding:6px 8px;transform:rotate(8deg);opacity:0;animation:stamp .5s 2.9s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes stamp{from{opacity:0;transform:rotate(8deg) scale(1.8)}to{opacity:.9;transform:rotate(8deg) scale(1)}}
+.file .code{font-family:var(--display);font-weight:700;font-size:clamp(28px,7vw,40px);letter-spacing:.04em;margin:4px 0 8px;color:#f7f3e6}
+.slot{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}
+.slot label{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+.slot .v{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.25;color:#5b675f;transition:color .3s}
+.slot .v small{display:block;font-family:var(--serif);font-weight:400;font-size:15px;letter-spacing:0;color:var(--mute);margin-top:4px;font-style:italic}
+.slot .v.set{color:#f7f3e6;animation:lock .45s}
+.slot .v.set.g{color:var(--green)}
+.slot .v.set.r{color:#ffb4b8}
+@keyframes lock{0%{transform:translateX(-6px);text-shadow:0 0 18px var(--green)}100%{transform:none}}
+.brief{font-size:17px;color:#d7e0d8;margin:18px 0;opacity:0;transition:opacity .8s}
+.brief.on{opacity:1}
+#btnBegin{opacity:0;pointer-events:none}
+#btnBegin.on{opacity:1;pointer-events:auto}
+.bonds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+@media (max-width:560px){.bonds{grid-template-columns:1fr}}
+.bcard{text-align:left;padding:14px 14px 12px;border:1px solid var(--line2);border-radius:6px;background:var(--panel);position:relative;transition:border-color .2s,box-shadow .2s}
+.bcard:hover{border-color:rgba(205,182,122,.55)}
+.bcard h3{font-family:var(--display);font-size:18px;line-height:1.2;margin:4px 0 6px;color:#f7f3e6}
+.bcard p{font-size:14.5px;color:#c9d3cb;line-height:1.45}
+.bcard .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+.bcard.sel{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.bcard .ord{position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--green)}
+#btnBonds[disabled]{opacity:.35;pointer-events:none}
+
+.hud{position:sticky;top:0;z-index:30;margin:0 -18px 18px;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;background:linear-gradient(180deg,rgba(3,8,6,.96) 70%,rgba(3,8,6,.78));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+#s-game{padding-top:0}
+#app.gaming{padding-top:0}
+.hud-r1{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hud-l{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--mute)}
+.hud-l b,.hud-stats b{color:var(--gold)}
+.hud-stats{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--mute)}
+.filebtn{font-family:var(--mono);font-size:10px;letter-spacing:.18em;border:1px solid rgba(75,227,147,.45);padding:7px 10px;border-radius:3px;color:var(--bone)}
+.filebtn b{color:var(--gold);margin-left:6px}
+.hpwrap{display:flex;align-items:center;gap:9px;margin-top:9px}
+.hplbl{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--mute);flex:none}
+.hpbar{flex:1;height:9px;border-radius:6px;background:rgba(224,71,79,.12);border:1px solid var(--line2);overflow:hidden}
+.hpbar i{display:block;height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,#2fd98a,#4be393);box-shadow:0 0 10px rgba(75,227,147,.45);transition:width .6s cubic-bezier(.2,.8,.2,1),background .4s}
+.hpbar i.warn{background:linear-gradient(90deg,#d9a21f,#cdb67a)}
+.hpbar i.crit{background:linear-gradient(90deg,#b11b22,#e0474f);box-shadow:0 0 12px rgba(224,71,79,.55)}
+.hppct{font-family:var(--mono);font-size:11px;font-weight:600;min-width:44px;text-align:right}
+.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;margin-top:8px}
+.mtr.inc{grid-column:1 / -1}
+.mtr{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--mute)}
+.mtr span{flex:none}.mtr b{flex:none;color:var(--bone);font-size:11px;min-width:16px;text-align:right}
+.mtr.stat{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'name num' 'bar bar';gap:4px 6px;align-items:center}
+.mtr.stat span{grid-area:name;letter-spacing:.04em}
+.mtr.stat b{grid-area:num}
+.mtr.stat .mt{grid-area:bar;width:100%}
+.mtr .mt{flex:1;height:5px;border-radius:4px;background:rgba(205,232,214,.08);overflow:hidden}
+.mtr .mt i{display:block;height:100%;width:0;border-radius:4px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.mtr.inc .mt i{background:linear-gradient(90deg,#1f9d5c,#cdb67a 70%,#e0474f)}
+.mtr.stat .mt i{background:linear-gradient(90deg,#8f7a45,#cdb67a)}
+.segs{display:flex;gap:4px;margin-top:9px}
+.segs i{flex:1;height:3px;background:rgba(205,232,214,.12);border-radius:2px}
+.segs i.done{background:var(--green2)}
+.segs i.now{background:var(--green);box-shadow:0 0 10px var(--green)}
+body.doom .segs i.now{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.ticker{margin-top:8px;height:16px;overflow:hidden;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:#7dbe96;white-space:nowrap;text-overflow:ellipsis}
+.ticker span{display:block;animation:tick .6s}
+@keyframes tick{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px 20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+@media (min-width:700px){ .card{padding:28px 30px} }
+.scene.in{animation:sceneIn .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sceneIn{0%{opacity:0;filter:blur(10px)}100%{opacity:1;filter:none}}
+.kicker,.place{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--green);text-transform:uppercase;margin-bottom:8px}
+body.doom .kicker{color:var(--gold)}
+.title,.stitle{font-family:var(--display);font-weight:700;font-size:clamp(30px,8vw,46px);line-height:1.05;margin:0 0 14px;color:#f7f3e6}
+.contact{display:none;margin:0 0 16px;border:1px solid var(--line);border-left:3px solid var(--gold);background:rgba(8,18,12,.8);padding:12px 14px}
+.contact.on{display:block;animation:pin .6s both}
+.contact.green{border-left-color:var(--green)}
+.contact.red{border-left-color:var(--red)}
+.contact.amber{border-left-color:var(--amber)}
+.contact small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--mute);margin-bottom:4px}
+.contact strong{display:block;font-family:var(--display);font-size:22px;font-weight:700;color:#f7f0d8}
+.contact span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--mute);margin-top:4px}
+.body p{margin:0 0 14px;opacity:0;animation:pin .7s forwards}
+.body p:last-child{margin-bottom:0}
+@keyframes pin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.body p.note{border-left:2px solid var(--green);padding:2px 0 2px 14px;color:#c9d8ce;font-family:var(--mono);font-size:13px;letter-spacing:.03em}
+.body p.twist{border-left:2px solid var(--gold);padding:2px 0 2px 14px;color:#f1ead3;font-style:italic}
+.choices{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.choice{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;text-align:left;width:100%;padding:15px 16px;border:1px solid var(--line2);border-radius:6px;background:var(--panel2);transition:border-color .2s,background .2s,transform .12s;opacity:0;animation:pin .5s forwards}
+.choice:hover{border-color:rgba(75,227,147,.6);background:rgba(10,26,18,.95)}
+.choice:active{transform:scale(.99)}
+.choice .k,.choice .n{font-family:var(--display);font-weight:700;font-size:18px;color:var(--gold);width:34px;height:34px;border:1px solid rgba(205,182,122,.45);display:flex;align-items:center;justify-content:center;border-radius:50%}
+.choice .t{font-size:17px;line-height:1.35;color:#f2f4ef;display:block}
+.choice .tag,.choice .h{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--mute);text-transform:uppercase;margin-top:4px}
+.choice .tag.high{color:#ffb4b8}
+.choice .tag.mid{color:var(--gold)}
+.choice .tag.secret,.choice.secret{border-color:rgba(205,182,122,.7)}
+.choice.secret .k{color:var(--green);border-color:rgba(75,227,147,.6)}
+.choices.locked .choice{pointer-events:none}
+.choices.locked .choice:not(.picked){opacity:.35}
+.choice.picked{border-color:var(--green);background:rgba(9,30,19,.9);opacity:1}
+.result{display:none}
+.result.on{display:block;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:6px;padding:20px;animation:pin .5s both}
+.result h4{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--green);margin-bottom:10px}
+.result p{margin-bottom:12px}
+.result .rune{color:var(--gold);font-style:italic}
+.deltas{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
+.deltas span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;padding:6px 9px;border-radius:3px;border:1px solid var(--line2)}
+.deltas .pos{border-color:rgba(75,227,147,.5);color:#bff5d6}
+.deltas .neg{border-color:rgba(224,71,79,.55);color:#ffc7ca}
+.deltas .gr,.deltas .am{border-color:rgba(205,182,122,.6);color:#f2e3b8}
+.result .cta{margin-top:4px}
+
+#s-end .card{margin-top:8px}
+#s-end .card + .card{margin-top:14px}
+.etype{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.badge{font-family:var(--mono);font-size:10px;letter-spacing:.2em;padding:5px 9px;border-radius:3px;border:1px solid var(--line2);text-transform:uppercase}
+.badge.death,.badge.r{border-color:var(--red);color:#ffb3b8}
+.badge.alive,.badge.n{border-color:var(--green);color:var(--green)}
+.badge.unk{border-color:var(--amber);color:var(--amber)}
+.badge.secret,.badge.g{border-color:var(--gold);color:var(--gold)}
+.badge.new,.newtag{background:var(--green);color:#03120a;border-color:var(--green);font-family:var(--mono);font-size:10px;letter-spacing:.16em;padding:5px 9px;border-radius:3px}
+.rar{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--mute)}
+.end-title,.etitle{font-family:var(--display);font-weight:900;font-size:clamp(34px,9vw,56px);line-height:1;margin:8px 0 14px;color:#f7f0d8}
+.end-title.death{color:#ffc9cc}
+.end-title.secret{color:var(--gold)}
+.end-body p{margin-bottom:12px}
+.score{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:8px;padding-top:14px;border-top:1px dashed var(--line2)}
+.score label{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--mute)}
+.score b{font-family:var(--display);font-size:42px;color:var(--gold);line-height:1}
+.score small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--mute);text-align:right}
+.profile{margin-top:16px}
+.profile h4{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--mute);margin-bottom:8px}
+.arch{font-family:var(--display);font-size:26px;color:#f7f0d8}
+.archd{color:var(--mute);font-style:italic;margin:4px 0 12px}
+.sbar{display:grid;grid-template-columns:92px 1fr 24px;gap:8px;align-items:center;margin:6px 0;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--mute)}
+.sbar .track{height:5px;background:rgba(205,232,214,.08);border-radius:4px;overflow:hidden}
+.sbar .track i{display:block;height:100%;background:linear-gradient(90deg,#8f7a45,#cdb67a)}
+.sbar.g .track i{background:linear-gradient(90deg,#1f9d5c,#4be393)}
+.sbar b{color:var(--bone);text-align:right}
+.prow{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.prow label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--gold);padding-top:4px}
+.reasons{margin:14px 0 18px;padding:14px 16px;border:1px solid var(--line2);border-left:3px solid var(--gold);border-radius:4px;background:rgba(4,12,8,.65)}
+.reasons h5{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--gold);margin-bottom:8px;text-transform:uppercase}
+.reasons ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.reasons li{font-size:15px;line-height:1.45;color:#dce5dd;padding-left:14px;position:relative}
+.reasons li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:1px;background:var(--green)}
+.trail{list-style:none;margin-top:6px;display:flex;flex-direction:column;gap:5px}
+.trail li{font-size:14px;line-height:1.45;color:#c9d3cb;padding:6px 0;border-top:1px solid var(--line)}
+.trail li b{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--gold);margin-right:8px}
+.trail li span{color:var(--mute);font-size:13px}
+.obs{margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.02em}
+.share{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:start}
+@media (max-width:560px){ .share{grid-template-columns:1fr} .share img{max-width:240px;margin:0 auto} .prow{grid-template-columns:1fr} }
+.share img{width:100%;aspect-ratio:9/16;border-radius:8px;border:1px solid var(--line2);display:block;background:#020604}
+.sbtns{display:flex;flex-direction:column;gap:8px}
+.sbtns .cta,.sbtns .ghost{width:100%}
+.sbtns .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.62);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet.on{opacity:1;pointer-events:auto}
+.sp{width:100%;max-width:760px;max-height:86vh;overflow:auto;background:#050c08;border:1px solid var(--line2);border-bottom:0;border-radius:12px 12px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .3s}
+.sheet.on .sp{transform:none}
+@media (min-width:800px){ .sheet{align-items:center} .sp{border-radius:10px;border-bottom:1px solid var(--line2)} }
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;position:sticky;top:-18px;background:#050c08;padding:4px 0 8px;z-index:2}
+.sh h3{font-family:var(--display);font-size:22px}
+.close{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;border:1px solid var(--line2);padding:8px 10px;border-radius:3px}
+.prog{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--mute);margin-bottom:12px}
+.agrid,.archgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:520px){ .agrid,.archgrid{grid-template-columns:1fr} }
+.acard{border:1px solid var(--line);border-radius:5px;padding:11px 12px;background:rgba(205,182,122,.04)}
+.acard.locked{opacity:.55;background:transparent}
+.acard small{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--mute)}
+.acard strong{font-family:var(--display);font-size:16px;display:block;margin:4px 0}
+.acard .tt{font-family:var(--mono);font-size:10px;letter-spacing:.14em}
+.ilist div{padding:10px 0;border-top:1px solid var(--line);font-size:16px}
+.ilist small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--gold);margin-bottom:2px}
+
+.toasts{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{font-family:var(--mono);font-size:11px;letter-spacing:.16em;padding:10px 14px;background:rgba(3,14,8,.95);border:1px solid rgba(75,227,147,.5);border-radius:4px;animation:toast 2.6s forwards;white-space:nowrap}
+@keyframes toast{0%{opacity:0;transform:translateY(10px)}10%,85%{opacity:1;transform:none}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){ *{animation-duration:.01s!important;animation-delay:0s!important} }
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="grain"></div><div class="vig"></div><div class="flash" id="flash"></div>
+
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><span class="sig"></span><span><b>SURVIVE</b><span class="bt"> · DOOMSDAY</span></span></div>
+    <div class="tb-r">
+      <button class="pill" id="btnArchive" title="Son koleksiyonu"><span class="lbl">SONLAR</span> <b id="discCount">0/20</b></button>
+      <button class="pill" id="btnSound" title="Ses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg><span class="lbl" id="sndTxt">SES</span></button>
+    </div>
+  </header>
+
+  <section class="screen on" id="s-start">
+    <div class="hero">
+      <p class="eyebrow"><span class="dot"></span>Hayran yapımı · çoklu evren deneyi</p>
+      <h1 class="mega">SURVIVE</h1>
+      <p class="mega-sub">AVENGERS · DOOMSDAY</p>
+      <p class="lede">Süper gücün yok. Kalkanın yok. Bir mahallen ve çatlamakta olan bir gökyüzü var. Her girişte başka bir evren açılır. Kimi arayacağını sen seçersin. Görev tek: <em>hayatta kal.</em></p>
+      <div class="start-actions">
+        <button class="cta" id="btnEnter">Çoklu evrene gir <span>→</span></button>
+      </div>
+      <div class="pillars">
+        <div><h6>Dokuz sahne, iki bağ</h6><p>Kimi arayacağını sen seçersin. O iki kişi gece boyunca kaybolmaz; kararların onlara geri döner.</p></div>
+        <div><h6>Her seçim sonucu yazar</h6><p>Sonuç tek bir final kararına değil, gece boyunca verdiğin tüm seçimlere bağlıdır.</p></div>
+        <div><h6>20 son</h6><p>Dördü gizli. Yalnızca belirli işaretler, belirli yalanlar ve belirli cesaretler açar.</p></div>
+      </div>
+    </div>
+    <footer class="foot"><span>OYNANAN: <b id="runCount">0</b></span><span>Resmî olmayan hayran kurgusu. Karakterler hak sahiplerine aittir.</span></footer>
+  </section>
+
+  <section class="screen" id="s-assign">
+    <p class="eyebrow" style="margin-top:8px"><span class="dot"></span>Dal seçiliyor</p>
+    <h2 class="h2">Dosyan açılıyor</h2>
+    <p class="sub">Çoklu evren senin için bir dünya ve bir şehir seçiyor. Kimi arayacağını birazdan sen seçeceksin.</p>
+    <div class="file">
+      <div class="stamp">ONAYLANDI</div>
+      <p class="eyebrow">Kod adı</p>
+      <div class="code" id="aCode">DENEK #----</div>
+      <div class="slot"><label>Evren</label><div class="v" id="aUni">—</div></div>
+      <div class="slot"><label>Konum</label><div class="v" id="aLoc">—</div></div>
+      <div class="slot"><label>Kimlik</label><div class="v" id="aJob">—</div></div>
+      <div class="slot"><label>Tehdit</label><div class="v" id="aDiff">—</div></div>
+    </div>
+    <p class="brief" id="aBrief"></p>
+    <button class="cta block" id="btnBegin">Temasları seç <span>→</span></button>
+  </section>
+
+  <section class="screen" id="s-bonds">
+    <p class="eyebrow" style="margin-top:8px"><span class="dot"></span>Temas</p>
+    <h2 class="h2">Bu gece kimi arıyorsun?</h2>
+    <p class="sub">İki kişi seç. İlk seçtiğinle daha erken karşılaşırsın ve gece sana geri döner. İkincisi sonra gelir. Dokuzuncu sahnede ikisi aynı sokakta durur.</p>
+    <div class="bonds" id="bonds"></div>
+    <button class="cta block" id="btnBonds" disabled>Bu ikisiyle başla <span>→</span></button>
+  </section>
+
+  <section class="screen" id="s-game">
+    <header class="hud">
+      <div class="hud-r1">
+        <div class="hud-l" id="hCode">DENEK</div>
+        <div class="hud-stats">
+          <span id="hChap">SAHNE 1/7</span>
+          <button class="filebtn" id="btnBag">DOSYA<b id="vBag">0</b></button>
+        </div>
+      </div>
+      <div class="hpwrap"><span class="hplbl">CAN</span><div class="hpbar"><i id="bHp"></i></div><span class="hppct" id="vHp">100</span></div>
+      <div class="meters">
+        <div class="mtr inc"><span>İnkürsiyon</span><div class="mt"><i id="bCh"></i></div><b id="vCh">0%</b></div>
+        <div class="mtr stat"><span>Cesaret</span><div class="mt"><i id="mC"></i></div><b id="vC">2</b></div>
+        <div class="mtr stat"><span>Zeka</span><div class="mt"><i id="mZ"></i></div><b id="vZ">2</b></div>
+        <div class="mtr stat"><span>Merhamet</span><div class="mt"><i id="mM"></i></div><b id="vM">2</b></div>
+      </div>
+      <div class="segs" id="segs"></div>
+      <div class="ticker" id="ticker"><span>[GÖZLEMCİ] Kayıt başladı.</span></div>
+    </header>
+    <article class="scene card" id="scene">
+      <p class="kicker" id="kick"></p>
+      <h3 class="title" id="title"></h3>
+      <div class="contact" id="contact"></div>
+      <div class="body" id="body"></div>
+      <div class="choices" id="choices"></div>
+    </article>
+    <div class="result" id="result"></div>
+  </section>
+
+  <section class="screen" id="s-end">
+    <div class="card" id="endCard">
+      <div class="etype"><span class="badge" id="eType"></span><span class="rar" id="eRar"></span><span id="eNew"></span></div>
+      <p class="kicker" id="eNum"></p>
+      <h2 class="end-title" id="eTitle"></h2>
+      <div class="end-body" id="eBody"></div>
+      <div class="score"><div><label>Hayatta kalma skoru</label><div><b id="eScore">0</b></div></div><small id="eMult"></small></div>
+      <div class="profile" id="eProfile"></div>
+      <p class="kicker" id="eCode" style="margin-top:16px"></p>
+    </div>
+    <div class="card">
+      <div class="share">
+        <img id="shareImg" alt="Sonuç kartı">
+        <div class="sbtns">
+          <h6 class="mono" style="font-size:10px;letter-spacing:.22em;color:var(--mute)">SONUCUNU PAYLAŞ</h6>
+          <p style="font-size:15px;color:#c9d3cb">Story için hazır 9:16 kart.</p>
+          <button class="cta gold" id="btnShare">Paylaş <span>↗</span></button>
+          <div class="row"><button class="ghost" id="btnDl">İndir</button><button class="ghost" id="btnCopy">Metni kopyala</button></div>
+          <button class="cta" id="btnAgain">Yeni evren <span>↻</span></button>
+          <button class="ghost" id="btnArch2">Son koleksiyonu</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="sheet" id="sheet"><div class="sp"><div class="sh"><h3 id="shTitle"></h3><button class="close" id="shClose">KAPAT ✕</button></div><div id="shBody"></div></div></div>
+<div class="toasts" id="toasts"></div>
+<noscript><p style="padding:20px;color:#fff">Bu oyun JavaScript gerektirir.</p></noscript>
+<script>
+
+(() => {
+'use strict';
+
+/* ================= UTIL ================= */
+const $ = s => document.querySelector(s);
+const rnd = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const chance = p => Math.random() < p;
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+function wpick(obj){ let t=0; for(const k in obj) t+=Math.max(0,obj[k]); let r=Math.random()*t; for(const k in obj){ r-=Math.max(0,obj[k]); if(r<=0) return k; } return Object.keys(obj)[0]; }
+const mem = {};
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(k); return v!==null?JSON.parse(v):(k in mem?mem[k]:d); }catch(e){ return k in mem?mem[k]:d; } },
+  set(k,v){ mem[k]=v; try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+function vib(p){ try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} }
+function flash(c){ const f=$('#flash'); f.className='flash'; void f.offsetWidth; f.className='flash '+c; if(c==='red'){ document.body.classList.remove('shake'); void document.body.offsetWidth; document.body.classList.add('shake'); } }
+function toast(t){ const d=document.createElement('div'); d.className='toast'; d.textContent=t; $('#toasts').appendChild(d); setTimeout(()=>d.remove(),2700); }
+
+/* ================= DATA ================= */
+const UNIVERSES = [
+  {id:'616', name:'Dünya-616', sub:'Ana Hat', desc:'Kahramanların tanıdığın hali. Gökyüzü ikinci kez çatlıyor ve bu sefer kimse şaşırmıyor.', mod:s=>{}},
+  {id:'838', name:'Dünya-838', sub:'Konsey Dünyası', desc:'Her şeyin düzenli, sessiz ve fazla temiz olduğu bir dünya. Sirenler bile kibar.', mod:s=>{s.zeka+=1;}},
+  {id:'4127', name:'Dünya-4127', sub:'Kül Hattı', desc:'Güneşin hiç tam doğmadığı, havanın hep yanık kâğıt koktuğu bir dünya.', mod:s=>{s.hp-=8; s.cesaret+=1;}},
+  {id:'11021', name:'Dünya-11021', sub:'Sessiz Çan', desc:'Seslerin yarım saniye geç geldiği bir dünya. İnsanlar konuşmadan önce düşünmeyi öğrenmiş.', mod:s=>{s.luck+=1;}},
+  {id:'828', name:'Dünya-828', sub:'Retro Şafak', desc:'Krom arabalar, yuvarlak televizyonlar, atom çağı iyimserliği. Çatlak bu iyimserliği ilk kez sınıyor.', mod:s=>{s.weights.ff+=4;}},
+  {id:'7712', name:'Dünya-7712', sub:'Demir Şafak', desc:'Doom bu dünyanın yarısını çoktan almış. Diğer yarısı hâlâ direniyor — ya da öyle sanıyor.', mod:s=>{s.chaos+=10; s.doomAtt+=1; s.weights.doom+=3;}},
+  {id:'3390', name:'Dünya-3390', sub:'Cam Okyanus', desc:'Denizlerin geceleri donup cam gibi parladığı bir dünya. Çatlaklar önce suda görünüyor.', mod:s=>{s.merhamet+=1;}},
+  {id:'TRN0', name:'Dünya-TRN-Ø', sub:'Budanmış Dal', desc:'Kayıtlarda var olmaması gereken bir dal. Varlığın bile bir anomali.', mod:s=>{s.flags.pruned=true; s.luck+=1; s.chaos+=6;}},
+];
+
+const LOCATIONS = [
+  {id:'kadikoy', name:'Kadıköy, İstanbul', landmark:'Haydarpaşa’nın saat kulesi', spot:'vapur iskelesi', shelter:'Yeldeğirmeni’ndeki eski sinema', crowd:'vapurdaki yolcular', w:{loki:2},
+   open:'Akşam vapuru Haydarpaşa açıklarında, motoru durmuş halde sallanıyor. Boğaz’ın üstünde gökyüzü, biri ince bir bıçakla kesmiş gibi ikiye ayrılıyor. Çatlağın öbür tarafında başka bir İstanbul var: kubbeleri ters, martıları sessiz.'},
+  {id:'queens', name:'Queens, New York', landmark:'7 numaralı trenin yükseltilmiş rayları', spot:'köşedeki bakkal', shelter:'Forest Hills’teki lise spor salonu', crowd:'raylarda mahsur kalan yolcular', w:{spidey:5},
+   open:'7 numaralı tren, rayların üstünde yarım kalmış bir cümle gibi asılı duruyor. Queens’in üstündeki gökyüzü kırmızıya kesmiş; bulutların arasından aynı mahallenin ters çevrilmiş bir kopyası aşağıya bakıyor.'},
+  {id:'latveria', name:'Doomstadt Yakınları, Latveria', landmark:'kalenin yeşil fenerleri', spot:'pazar meydanı', shelter:'manastırın altındaki şarap mahzeni', crowd:'meydandaki pazarcılar', w:{doom:4},
+   open:'Doomstadt’ın pazar meydanında saat kulesi on üçü çalıyor. Kimse şaşırmıyor; burada saatler de Doom’a bağlı. Ama gökyüzündeki çatlak, kalenin yeşil fenerlerinden bile parlak. Bu Doom’un planladığı bir şey gibi görünmüyor. Ya da öyle görünmesini istiyor.'},
+  {id:'london', name:'Greenwich, Londra', landmark:'gözlemevinin kubbesi', spot:'nehir kenarındaki iskele', shelter:'kapanmış bir metro istasyonu', crowd:'iskeledeki kalabalık', w:{strange:4},
+   open:'Greenwich’te, gözlemevinin önünde, başlangıç meridyeni yerde parlamaya başlıyor. Sonra çizgi yarılıyor. Doğu ile batı arasında, bir saat diliminin sığabileceği kadar geniş bir boşluk açılıyor.'},
+  {id:'asgard', name:'Yeni Asgard, Norveç', landmark:'limandaki ahşap Bifrost anıtı', spot:'balık hali', shelter:'eski konserve fabrikası', crowd:'limandaki balıkçılar', w:{thor:5},
+   open:'Yeni Asgard’ın limanında balıkçı tekneleri birbirine çarpıyor. Denizin üstünde gökkuşağı renklerinde ama yanlış sırada dizilmiş bir ışık sütunu yükseliyor. Yaşlı bir Asgardlı yere tükürüyor: "Bu bizim köprümüz değil."'},
+  {id:'berlin', name:'Tempelhof, Berlin', landmark:'eski havalimanının hangarları', spot:'pist kenarındaki kafe', shelter:'yeraltı hangar sığınağı', crowd:'konser kalabalığı', w:{bucky:4, steve:2},
+   open:'Tempelhof’un eski pistinde açık hava konseri yarıda kesiliyor. Hoparlörlerden müzik yerine uzak bir radyonun sesi geliyor; başka bir dilde, başka bir yılda yayın yapan bir radyonun. Hangar çatılarının üstünde gökyüzü bir fermuar gibi açılıyor.'},
+];
+
+const JOBS = [
+  {name:'Motor kuryesi', fx:s=>{s.cesaret+=2;}, line:'Şehrin bütün arka sokaklarını ezbere biliyorsun.', route:true},
+  {name:'Acil servis hemşiresi', fx:s=>{s.merhamet+=2;}, line:'On iki saatlik vardiyadan yeni çıktın; ellerin hâlâ başkalarının acısını tanıyor.', nurse:true},
+  {name:'Lise fizik öğretmeni', fx:s=>{s.zeka+=2;}, line:'Bugün öğrencilerine evrenin genişlediğini anlatmıştın. Çatlamasını anlatmamıştın.', tech:true},
+  {name:'Gece vardiyası baristası', fx:s=>{s.luck+=1; s.merhamet+=1;}, line:'Önlüğünde hâlâ kahve kokusu var. Bu gece kimse kahve içmeyecek.'},
+  {name:'Taksi şoförü', fx:s=>{s.cesaret+=1; s.zeka+=1;}, line:'Yirmi yıldır bu şehrin trafiğinde hayatta kaldın. Bu da trafik sayılır, değil mi?', route:true},
+  {name:'Yazılım mühendisliği öğrencisi', fx:s=>{s.zeka+=2;}, line:'Laptop çantanda, bitmemiş bir bitirme projesi var. Artık o kadar acil değil.', tech:true},
+  {name:'Gece bekçisi', fx:s=>{s.hp+=10; s.cesaret+=1;}, line:'Karanlıkta beklemeye alışkınsın. Ama karanlık hiç bu kadar kalabalık olmamıştı.'},
+  {name:'Sokak müzisyeni', fx:s=>{s.luck+=2;}, line:'Gitarın sırtında. Şansın, her zaman olduğu gibi, beklenmedik yerlerde.'},
+];
+
+const DIFFS = [
+  {id:'low', name:'SİVİL', label:'Düşük Tehdit', hp:100, dmg:.7, death:.55, chaos:4, mult:1, w:26},
+  {id:'mid', name:'TEHDİT', label:'Orta Tehdit', hp:90, dmg:1, death:1, chaos:6, mult:1.35, w:36},
+  {id:'high', name:'FELAKET', label:'Yüksek Tehdit', hp:80, dmg:1.3, death:1.4, chaos:8, mult:1.75, w:26},
+  {id:'zero', name:'İNKÜRSİYON SIFIR', label:'Ekstrem Tehdit', hp:68, dmg:1.6, death:1.85, chaos:10, mult:2.4, w:12},
+];
+
+const CHARS = {
+  doom:{name:'Doctor Doom', full:'VICTOR VON DOOM', cls:'LATVERYA HÜKÜMDARI · TEHDİT: OMEGA', c:'green'},
+  loki:{name:'Loki', full:'LOKI', cls:'HİKÂYELERİN TANRISI · GÜVENİLİRLİK: BELİRSİZ', c:'green'},
+  thor:{name:'Thor', full:'THOR ODINSON', cls:'ASGARDLI · SINIF: DOST / ÖNGÖRÜLEMEZ', c:'red'},
+  spidey:{name:'Spider-Man', full:'SPIDER-MAN', cls:'KİMLİK: HİÇ KİMSE HATIRLAMIYOR · SİVİL KORUYUCU', c:'red'},
+  strange:{name:'Doctor Strange', full:'STEPHEN STRANGE', cls:'BÜYÜCÜ · OLASILIK HESAPLAYICISI', c:'amber'},
+  steve:{name:'Steve Rogers', full:'STEVE ROGERS', cls:'ZAMANDAN DÖNEN ASKER · KAYIT: ÇELİŞKİLİ', c:'red'},
+  bucky:{name:'Bucky Barnes', full:'JAMES "BUCKY" BARNES', cls:'ESKİ AJAN · DURUM: AV MODUNDA', c:'red'},
+  ff:{name:'Fantastik Dörtlü', full:'FANTASTİK DÖRTLÜ', cls:'BİLİM EKİBİ · EVREN DIŞI ZİYARETÇİLER', c:'amber'},
+};
+
+const LEADERS = ['Nevin Hanım','Bay Okafor','Dr. Lena Vogt','Kaptan Haruki','Marta Ilse','Selim Usta','Rahibe Agnieszka'];
+const COMPANIONS = ['Deniz','Tomas','Aylin','Marco','Yuki','Emre','Petra'];
+
+const TWISTS = {
+  chosen:{w:22, text:s=>'Doom’un yaktığı bütün evrenler, kurtarmaya çalıştığı tek bir dünyayı besliyor. O dünya senin dünyan. Seni öldürmek istemiyor. Seni saklamak istiyor.'},
+  loop:{w:22, text:s=>`Bu senin ilk denemen değil. Protokol kayıtlarına göre bu, ${s.runs}. giriş. ${s.runs>1?'Önceki sen’lerin hiçbiri bu sahneyi aynı şekilde görmedi.':'Ama sistem, bir sonrakinin geleceğinden emin.'}`},
+  foreign:{w:20, text:s=>'Bu gece seni kurtaran kahramanlar bu evrenin kahramanları değil. Bu evrenin kahramanları dün gece, kimse fark etmeden, çoktan düştü.'},
+  mask:{w:14, text:s=>'Doom’un sesi tanıdık geliyor. Bir başka hayatta, bir başka dalda, bu sesi bir dostundan duymuşsun gibi. Maskenin altında kimin olduğunu bilmek istiyorsun ve bu istek seni korkutuyor.'},
+  heroLie:{w:14, text:s=>'Kahramanlardan biri sana yalan söyledi: çatlaklar kapanmıyor. Sadece yön değiştiriyor. Bu gece kurtulan her dünya, yarın başka birinin gökyüzünde açılacak.'},
+  experiment:{w:8, text:s=>'Bu deneyin bir gözlemcisi var. Ekranı tutan eller. Doom, kayıtların başladığından beri ilk kez, doğrudan kameraya bakıyor.'},
+};
+
+const TICKER = [
+  '[TELSİZ] Kuzey sektöründe çatlak genişliyor. Tekrar ediyorum, genişliyor.',
+  '[GÖZLEMCİ] Denek kararsızlık gösteriyor. Not alındı.',
+  '[ŞİFRELİ · YEŞİL] Latveria kanalından tanımlanamayan sinyal.',
+  '[ACİL] Sivillerin metal yüzeylerden uzak durması önerilir.',
+  '[TELSİZ] Krom renkli uçan bir araç görüldü. Evet, krom.',
+  '[GÖZLEMCİ] İnkürsiyon olasılığı yeniden hesaplanıyor…',
+  '[KAYIT] Bu dalda gökyüzü son bir saatte üç kez renk değiştirdi.',
+  '[TELSİZ] …birisi gök gürültüsünün yanlış yönden geldiğini söylüyor…',
+  '[ŞİFRELİ · YEŞİL] DOOM YANLIŞ YAPMAZ. DOOM DÜZELTİR.',
+  '[GÖZLEMCİ] Denek hâlâ hayatta. İstatistiksel olarak ilginç.',
+  '[ACİL] Yansımanızla konuşmayın. Yansımanız sizinle konuşursa cevap vermeyin.',
+  '[TELSİZ] Ağ iplikleri gördüğünü söyleyen bir tanık var. Kimse kimin olduğunu hatırlamıyor.',
+];
+
+/* ================= STATE ================= */
+let S = null, busy = false;
+
+function addAlly(k){ if(!S.allies.includes(k)) S.allies.push(k); }
+function remAlly(k){ S.allies = S.allies.filter(a=>a!==k); }
+function addItem(n){ if(!S.items.includes(n)) S.items.push(n); }
+function remItem(n){ S.items = S.items.filter(a=>a!==n); }
+function hurt(n,cause){ const d=Math.max(1,Math.round(n*S.diff.dmg)); S.hp-=d; if(cause) S.cause=cause; flash('red'); vib(60); blip(90,.2,'sawtooth',.06); return d; }
+function heal(n){ S.hp = Math.min(S.maxHp, S.hp+n); }
+function risky(p){ return Math.random() < clamp(p*S.diff.death - S.luck*0.035, 0.03, 0.9); }
+const allyNames = () => S.allies.map(k=>CHARS[k].name);
+const lower = t => t.toLocaleLowerCase('tr-TR');
+function sin(w){ const v=(w.match(/[aeıioöuü]/gi)||['e']).pop().toLocaleLowerCase('tr-TR'); const last=w.slice(-1).toLocaleLowerCase('tr-TR'); const pre='aeıioöuü'.includes(last)?'s':''; const suf={a:'ın',ı:'ın',e:'in',i:'in',o:'un',u:'un',ö:'ün',ü:'ün'}[v]; return pre+suf; }
+const listTR = a => a.length<=1 ? (a[0]||'') : a.slice(0,-1).join(', ')+' ve '+a[a.length-1];
+
+function newRun(){
+  const runs = store.get('sad_runs',0)+1; store.set('sad_runs',runs);
+  let dsum=0; const dw={}; DIFFS.forEach((d,i)=>dw[i]=d.w);
+  const diff = DIFFS[+wpick(dw)];
+  S = {
+    uni:pick(UNIVERSES), loc:pick(LOCATIONS), job:pick(JOBS), diff,
+    hp:diff.hp, maxHp:diff.hp, cesaret:2, zeka:2, merhamet:2, luck:0,
+    chaos:rnd(4,14), doomAtt:0, civilians:0, allies:[], met:[], items:[], flags:{},
+    bond:{doom:0,loki:0,thor:0,spidey:0,strange:0,steve:0,bucky:0,ff:0},
+    selfish:0, heroic:0, truths:0, history:[], reasons:[], currentScene:null,
+    weights:{doom:1,loki:3,thor:3,spidey:3,strange:3,steve:3,bucky:3,ff:3},
+    code:`DENEK #${rnd(1000,9999)}-${pick(['K','V','X','Z','R','Q'])}`,
+    step:0, sceneNo:0, cause:null, runs,
+    leader:pick(LEADERS), comp:pick(COMPANIONS),
+  };
+  const tw={}; for(const k in TWISTS) tw[k]=TWISTS[k].w; S.twist=wpick(tw);
+  S.job.fx(S); S.uni.mod(S);
+  for(const k in S.loc.w) S.weights[k]+=S.loc.w[k];
+  S.maxHp = Math.max(S.maxHp, S.hp);
+  S.primary = null; S.secondary = null; S.queue = [];
+}
+function armContacts(a,b){
+  S.primary=a; S.secondary=b;
+  const Bs = shuffle(Object.keys(EVB));
+  const A = pick(Object.keys(EVA));
+  S.queue = ['act1','A:'+A,'E:'+a,'B:'+Bs[0],'F:'+a,'E:'+b,'B:'+Bs[1],'C:pair','finale'];
+}
+
+/* ================= SCENES ================= */
+const SC = {}, EVA = {}, EVB = {}, EVX = {}, ENC = {};
+
+SC.act1 = s => ({
+  title:'Gökyüzünün Dikiş Yeri',
+  text:[
+    s.loc.open,
+    `Sen bir ${lower(s.job.name)}${sin(s.job.name)}. ${s.job.line}`,
+    'Telefonun titriyor. Ekranda tek bir acil durum mesajı var: <em>"Bulunduğunuz bölge çoklu evren temas alanıdır. Lütfen panik yapmayın."</em> Herkes panik yapıyor.',
+    `${CHARS[s.primary].name} bu şehirde. Bu gece onu aramak için dışarıdasın. ${CHARS[s.secondary].name} da bir yerlerde. İkisinin aynı sokakta duracağı an henüz gelmedi.`
+  ],
+  choices:[
+    {t:`Yardım et: ${s.loc.crowd} çatlaktan düşen molozların altında kalıyor.`, tag:'ORTA RİSK', fx:s=>{
+      s.merhamet+=2; s.civilians+=8;
+      if(risky(.25)){ hurt(20,'kul'); return 'Bir kadını, ardından yaşlı bir adamı enkazdan çekiyorsun. Üçüncüsüne uzandığında başka bir evrenden kopan bir beton parçası omzuna iniyor. Acı beyaz ve sıcak. Ama sekiz kişi, senin yüzünden hâlâ nefes alıyor.'; }
+      hurt(5); return 'Ellerin kanıyor ama duramıyorsun. Sekiz kişi. Sekiz kişiyi çekip çıkarıyorsun ve biri, bir çocuk, sana adını soruyor. Söylemeye vaktin yok.';
+    }},
+    {t:`En yakın sığınağa koş: ${s.loc.shelter}.`, tag:'DÜŞÜK RİSK', fx:s=>{
+      s.cesaret-=1; s.chaos+=3; addItem('El Feneri');
+      return `Koşuyorsun. Arkanda çığlıklar, önünde ${s.loc.shelter}. Kapıdaki görevli sana bir el feneri uzatıyor ve kapıyı arkandan kapatıyor. Güvendesin. Bu kelimenin artık ne anlama geldiğinden emin değilsin.`;
+    }},
+    {t:'Çatlağa yaklaş. Ne olduğunu görmek zorundasın.', tag:'YÜKSEK RİSK', fx:s=>{
+      s.zeka+=1; s.cesaret+=1; s.flags.mark=true; s.doomAtt+=1;
+      if(risky(.12)){ hurt(55,'kul'); return 'Çatlağın kenarı bir dalga gibi sana doğru kıvrılıyor ve içinden geçen şey seni yere seriyor. Gözlerini açtığında avucunda, derinin altında, ince yeşil bir çizgi var. Çatlak seni işaretlemiş.'; }
+      hurt(12,'kul'); return 'Çatlağın kenarına üç adım kala sesler kesiliyor. İçeride bin tane gökyüzü üst üste duruyor. Bir şey avucuna dokunuyor; geri çektiğinde derinin altında ince, yeşil bir çizgi parlıyor. Çatlak seni <b>işaretledi</b>.';
+    }},
+  ]
+});
+
+/* ---------- POOL A: ANOMALİLER ---------- */
+EVA.echoSelf = s => {
+  const who = s.primary==='doom' ? s.secondary : s.primary;
+  const trust = chance(.5);
+  s.flags.warn = {who, trust};
+  return {
+    title:'Kendi Yüzün',
+    text:[
+      'Yıkılmış bir kafenin camında yansımanı görüyorsun. Sonra yansıma, senden bağımsız olarak, elini kaldırıyor.',
+      `Masada oturan kişi sensin. Daha yaşlı; kaşının üstünde yanık bir iz, gözlerinde bu gecenin sonunu çoktan görmüş birinin sakinliği. "Çok vaktim yok," diyor, senin sesinle. "${CHARS[who].name} ile karşılaşacaksın. Ona ${trust?'güven':'güvenme'}."`,
+      'Sonra gülümsüyor; senin hiç gülümsemediğin bir şekilde.'
+    ],
+    choices:[
+      {t:'Dinle. Her şeyi sor.', tag:'ZEKA', fx:s=>{ s.zeka+=1; s.flags.minute=true; addItem('Varyant Pusulası');
+        return '"Hepimiz bu gece aynı dakikada ölüyoruz," diyor. "Bütün dallarda. Ben bir dakika geç öldüm; o kadar. Sen belki hiç ölmezsin." Avucuna, ibresi kuzeyi değil seni gösteren bir pusula bırakıyor.'; }},
+      {t:'"Nasıl hayatta kaldın?"', tag:'MERHAMET', fx:s=>{ s.merhamet+=1; s.luck+=1; s.chaos+=3;
+        return '"Kalmadım," diyor. Sonra elini senin elinin üstüne koyuyor ve el, yavaş yavaş, camdaki bir buğu gibi siliniyor. Son sözü bir fısıltı: "Şansın benden iyi olsun."'; }},
+      {t:'Çantasını kap ve koş.', tag:'BENCİL', fx:s=>{ s.merhamet-=2; heal(15); addItem('Su ve Erzak');
+        return 'Seni durdurmuyor. Arkandan sadece "Ben de öyle yapmıştım," diyor. Çantada su, konserve ve bir fotoğraf var. Fotoğraftaki kişiyi tanımıyorsun. Henüz.'; }},
+    ]
+  };
+};
+
+EVA.doombot = s => ({
+  doom:true, title:'Yeşil Tarama',
+  text:[
+    'Sokağın ucundan metalik adımlar geliyor. Bir Doom robotu: Doom’un kusursuz bir kopyası, ama gözlerinde ruh yerine yeşil bir tarama ışığı var. Sivilleri tek tek tarıyor.',
+    'Işık bir kişinin üstünde durduğunda, o kişi bir daha görünmüyor. Işık senden üç kişi uzakta. Tam önünde küçük bir çocuk, robotun karşısında donup kalmış.'
+  ],
+  choices:[
+    {t:'Saklan. Nefesini tut.', tag:'ORTA RİSK', fx:s=>{ s.merhamet-=1;
+      if(risky(.35)){ hurt(16,'kul'); s.doomAtt+=1; return 'Işık seni sıyırıyor. Derin yanıyor ve kulağında metalik bir ses yankılanıyor: <em>"Kayıt alındı."</em> Robot yürüyor. Çocuğu birinin kucağına aldığını görüyorsun; senin değil.'; }
+      return 'Bir çöp konteynerinin arkasında, nefesini tutarak bekliyorsun. Işık geçiyor. Çocuğu başka biri kurtarıyor. Sen hayattasın ve bu seni neden bu kadar rahatsız ediyor, bilmiyorsun.'; }},
+    {t:'Gürültü yap, robotun dikkatini kendine çek.', tag:'YÜKSEK RİSK', fx:s=>{ s.merhamet+=2; s.cesaret+=2; s.civilians+=3; s.doomAtt+=1;
+      if(risky(.45)){ hurt(28,'kul'); return 'Bir metal kapağı yere çarpıyorsun. Robot dönüyor ve yeşil ışık göğsüne iniyor. Seni silemiyor ama yakıyor. Sürünerek kaçarken çocuğun annesine koştuğunu görüyorsun. Değdi. Herhalde.'; }
+      hurt(8); return 'Bir kapağı yere çarpıyorsun ve robot dönüyor. Bir ara sokağa dalıyorsun; ışık köşeyi yakıyor ama seni değil. Çocuk ve iki kişi daha kaçmayı başarıyor.'; }},
+    {t:'Robotun sırtındaki paneli aç.', tag:'ZEKA', fx:s=>{
+      if(s.zeka>=4 || s.job.tech){ s.zeka+=1; s.doomAtt+=1; addItem('Doombot Çekirdeği'); return 'Panelin altında tanıdık bir mantık var: Doom’un mühendisliği gösterişli ama düzenli. Üç kablo, bir kristal. Robot diz çöküyor ve çekirdek elinde soğuk bir kalp gibi atıyor. Bir yerlerde biri bunu fark etti.'; }
+      hurt(22,'kul'); return 'Paneli açıyorsun ve içerideki şey sana hiç tanıdık gelmiyor. Bir kıvılcım, bir şok, asfalt. Robot sana bakmıyor bile; senin bir tehdit olmadığını çoktan hesaplamış.'; }},
+  ]
+});
+
+EVA.echo = s => ({
+  title:'On Saniyelik Yankı',
+  text:[
+    'Bir şey tuhaf. Aynı kuş aynı direğe üçüncü kez konuyor. Aynı kadın aynı poşeti üçüncü kez düşürüyor. Sokak son on saniyeyi tekrar ediyor.',
+    'Dördüncü tekrarda karşı kaldırımda kendini görüyorsun: on saniye sonra bir vitrinin altında kalacak olan seni.'
+  ],
+  choices:[
+    {t:'Adımını değiştir. Döngüyü kır.', tag:'ZEKA', fx:s=>{ s.zeka+=1; s.chaos+=3;
+      return 'Sola bir adım atıyorsun; döngüde hiç atmadığın bir adım. Vitrin düşüyor, boş kaldırıma. Karşıdaki sen, sana bakıp başını sallıyor ve kayboluyor.'; }},
+    {t:'Hiçbir şey yapma. Bekle.', tag:'ORTA RİSK', fx:s=>{
+      if(risky(.3)){ hurt(20,'kul'); return 'Döngü bu kez seni de içine alıyor. Vitrin düşüyor; bir kez, iki kez, üç kez. Dördüncüde kenara yuvarlanıyorsun, kesikler içinde.'; }
+      s.luck+=1; return 'Bekliyorsun. Döngü kendiliğinden çözülüyor, bir düğüm gibi. Bu sefer şans senden yana. Bir dahaki sefere ona güvenmeyeceksin.'; }},
+    {t:'Yankının içine yürü. Diğer kendine dokun.', tag:'???', fx:s=>{ s.flags.echo=true; s.chaos+=5; s.doomAtt+=1; hurt(12,'kul');
+      return 'Elin diğer elinle buluştuğu an, hiç yaşamadığın bir ölümü hatırlıyorsun: soğuk, kısa, anlamsız. Sonra sadece bir sen kalıyor. Ama artık iki hayatın hafızası var ve biri, bu gecenin nasıl bittiğini biliyor gibi.'; }},
+  ]
+});
+
+EVA.looters = s => ({
+  title:'Su Hakkı',
+  text:[
+    `${s.loc.shelter} önünde bir grup, yardım kamyonundaki su bidonlarını boşaltıyor. Silahları yok ama sayıları çok. İçeride, susuz, iki yüz kişi bekliyor.`,
+    'Gruptan biri seni görüyor ve bir bidonu sana uzatıyor. "Bizimle gel. Dünya bitiyorsa bari susuz bitmesin."'
+  ],
+  choices:[
+    {t:'Onları durdur.', tag:'ORTA RİSK', fx:s=>{ s.cesaret+=2; s.merhamet+=1; s.civilians+=8;
+      if(risky(.35)){ hurt(20,'kul'); return 'Kamyonun önüne geçiyorsun. Biri seni itiyor, biri vuruyor. Ama sonra kalabalıktan başkaları da yanına geliyor. Bidonların yarısı sığınağa gidiyor. Kaburgaların bunu hatırlayacak.'; }
+      hurt(6); return 'Kamyonun önüne geçip sesini yükseltiyorsun. Bir saniye kimse kıpırdamıyor. Sonra biri bidonu yere bırakıyor, sonra bir başkası. Utanç, bazen silahtan güçlüdür.'; }},
+    {t:'Bidonu al. Gruba katıl.', tag:'BENCİL', fx:s=>{ s.merhamet-=2; heal(15); addItem('Su ve Erzak'); s.chaos+=2;
+      return 'Su soğuk ve güzel. Grup seni bir çatıya götürüyor, yemek paylaşıyorlar. Aşağıda, sığınağın kapısında birinin yalvardığını duyuyorsun. Duymamaya çalışıyorsun.'; }},
+    {t:'Pazarlık et: yarısı sığınağa.', tag:'İKNA', fx:s=>{
+      if(s.merhamet+s.zeka>=8 || chance(.35)){ s.civilians+=10; s.merhamet+=1; s.zeka+=1; return '"Yarısı. Ve sığınakta size de yer açılır." Bir süre sessizlik. Sonra grubun lideri başını sallıyor. İnsanlar, birisi onlara onurlu bir çıkış yolu gösterince, çoğu zaman onu seçer.'; }
+      hurt(12,'kul'); return 'Konuşmaya başlıyorsun ama kimse dinlemiyor. Biri seni omzundan itiyor ve kamyon uzaklaşıyor. Elinde boş bir bidon kalıyor.'; }},
+  ]
+});
+
+EVA.fallingCity = s => ({
+  title:'Gökten Düşen Şehir',
+  text:[
+    'Çatlaktan bir şey kopuyor: başka bir evrenin gökdeleni, yavaşça, neredeyse zarif bir şekilde aşağı düşüyor. Pencerelerinde hâlâ ışık yanıyor.',
+    'Düştüğü yer iki sokak ötede. Toz bulutunun içinden bir yardım çığlığı geliyor. Enkazın arasında da bu dünyaya ait olmayan bir teknoloji parlıyor.'
+  ],
+  choices:[
+    {t:'Çığlığın geldiği yere koş.', tag:'ORTA RİSK', fx:s=>{ s.merhamet+=2; s.civilians+=4;
+      if(risky(.3)){ hurt(18,'kul'); return 'Enkazın altından bir adamı çekiyorsun. Başka bir dili konuşuyor, başka bir şehrin adını sayıklıyor. Bir çelik kiriş bacağını sıyırıyor. Adam yaşıyor. Onun dünyası yaşamıyor.'; }
+      hurt(5); return 'Tozun içinden dört kişiyi çıkarıyorsun. Hepsi başka bir evrenden. Biri sana teşekkür ediyor; dili tanıdık değil ama teşekkür her dilde aynı görünüyor.'; }},
+    {t:'Parlayan teknolojiyi al.', tag:'ZEKA', fx:s=>{ s.zeka+=1; addItem('Yabancı Evren Çipi'); s.chaos+=4; s.doomAtt+=1;
+      return 'Avuç içi büyüklüğünde, sıcak bir çip. Üzerinde senin dünyanın hiç kullanmadığı bir alfabe var. Cebine koyduğunda telefonun bir an için başka bir şehrin saatini gösteriyor.'; }},
+    {t:'Siper al, toz geçsin.', tag:'DÜŞÜK RİSK', fx:s=>{ s.cesaret-=1; s.chaos+=3;
+      return 'Bir kemerin altına sığınıyorsun. Toz geçiyor. Çığlık bir süre sonra kesiliyor ve sen bunun ne anlama geldiğini düşünmemeyi seçiyorsun.'; }},
+  ]
+});
+
+/* ---------- ENCOUNTERS ---------- */
+ENC.thor = s => ({
+  char:'thor', title:'Yanlış Yönden Gelen Gök Gürültüsü',
+  text:[
+    `Gök gürültüsü aşağıdan, yerin altından geliyor. Sonra ${s.loc.landmark} tarafına bir şey düşüyor; bir meteor değil, bir adam. Zırhının omzunda başka bir evrenin karı var.`,
+    'Thor doğruluyor, baltasına yaslanıyor ve sana bakıyor, sanki seni bir yerden tanıyormuş gibi. "Sen. Ölümlü. Bu dünyanın kalbi nerede atıyor? Çatlakların açıldığı yer."',
+    'Arkasında, çatlaktan sızan kemiksiz ve ışıktan bir yaratık, sokak lambalarını tek tek yutuyor.'
+  ],
+  choices:[
+    {t:'Onu çatlağın merkezine götür. Yolu biliyorsun.', tag:'YÜKSEK RİSK', fx:s=>{ s.cesaret+=2; addAlly('thor'); addItem('Bifrost Kıvılcımı');
+      if(risky(.35)){ hurt(26,'kul'); return 'Yaratık kuyruğunu savuruyor ve seni bir duvara çarpıyor. Thor yıldırımla onu ikiye ayırıyor, sonra seni yerden kaldırıyor: "Ölümlüler için fena değil." Çatlağın kenarı bir süreliğine kapanıyor. Avucuna kızgın bir kıvılcım bırakıyor.'; }
+      hurt(6); return 'Arka sokaklardan geçiyorsunuz; Thor her köşede gülüyor, sanki bu bir oyunmuş gibi. Merkezde yıldırımını çatlağa saplıyor ve gökyüzü bir anlığına dikiliyor. "Kalıcı değil," diyor. "Ama cesurdun." Avucuna gökkuşağı renginde bir kıvılcım bırakıyor.'; }},
+    {t:`Önce yaralarını sar. ${s.job.nurse?'Bu senin işin.':'Ellerin titremiyor.'}`, tag:'MERHAMET', fx:s=>{ s.merhamet+=2; s.chaos+=6; s.flags.knowsDoomPlan=true; addAlly('thor');
+      return 'Thor ilk başta itiraz ediyor, sonra oturuyor. Sargıyı bağlarken anlatıyor: "Latveria’nın efendisi evrenleri bir kumaş gibi dikiyor. Ama her dikiş için bir dünyayı söküyor." Kalkarken omzuna dostça vuruyor. Neredeyse yere yığılıyorsun.'; }},
+    {t:'Baltasına dokun. Sadece dokunmak istiyorsun.', tag:'???', fx:s=>{
+      if(chance(.12 + s.luck*.05)){ s.flags.worthy=true; s.cesaret+=2; addItem('Asgard Mührü'); addAlly('thor'); flash('green');
+        return 'Parmakların sapa değdiği anda balta titriyor ve sapındaki rünler senin için, sadece bir saniyeliğine, parlıyor. Thor’un kaşları kalkıyor. "Bak sen," diyor, çok yavaş. "Bunu kimseye anlatma." Boynuna küçük bir Asgard mührü asıyor.'; }
+      hurt(8,'kul'); s.luck+=1; addAlly('thor');
+      return 'Balta kıpırdamıyor bile; elin buz gibi bir şoka çarpıyor. Thor kahkahayı basıyor: "Herkes dener! Ben de denedim. İlk seferinde ben de yapamadım." Bir şekilde seni sevdi.'; }},
+  ]
+});
+
+ENC.loki = s => ({
+  char:'loki', doom:true, title:'Fiyatı Küçük Bir Kapı',
+  text:[
+    'Kalabalığın içinde biri adını söylüyor; gerçek adını, bu evrende hiç kullanmadığın o adı. Döndüğünde siyah bir takım elbise ve yorgun bir gülümsemeyle karşılaşıyorsun.',
+    '"Loki," diyor, sanki sen sormuşsun gibi. "Zamanı ve dalları biraz bilirim. Bu dal kurumak üzere. Sana bir kapı satabilirim. Fiyatı küçük: bir sonraki kararın bana ait olacak."',
+    'Gülümsemesinde bir şey eksik. Belki de bir şey fazla.'
+  ],
+  choices:[
+    {t:'Anlaşmayı kabul et.', tag:'ANLAŞMA', fx:s=>{ s.flags.lokiDeal=true; addItem('Yeşil Anahtar'); s.chaos+=2;
+      return 'Avucuna yeşil, sıcak, hafifçe kıvrık bir anahtar bırakıyor. "Doğru zamanda çevir. Doğru zamanın ne olduğunu sana ben söylemeyeceğim." Sonra kalabalığın içinde siliniyor. Sanki hiç orada değilmiş gibi.'; }},
+    {t:'"Yalan söylüyorsun. Bunu ikimiz de biliyoruz."', tag:'ZEKA', fx:s=>{
+      if(s.zeka>=4){ s.flags.lokiRespect=true; s.flags.knowsDoomPlan=true; s.zeka+=1; addAlly('loki');
+        return 'Loki yavaşça alkışlıyor. "Nihayet. Bir ölümlü." Sesi değişiyor, daha az şarkı, daha çok yorgunluk. "Doom bir evreni kurtarmak için diğerlerini yakıyor. Hangisini kurtardığını sor. Cevap hoşuna gitmeyecek." Kalıyor. Şimdilik.'; }
+      hurt(14,'kul'); const lost = s.items.length?pick(s.items):null; if(lost) remItem(lost);
+      return `Loki gülümsüyor ve sen bir an göz kırpıyorsun. Göz kırptığında bir duvarın içindesin; tuğlalar sıcak, havasız. Yanılsama dağıldığında dizlerin kanıyor${lost?` ve çantanda ${lost} yok`:''}. Bir yerden bir kahkaha geliyor.`; }},
+    {t:'Ona yardım teklif et. Yorgun görünüyor.', tag:'MERHAMET', fx:s=>{ s.merhamet+=2; s.luck+=1; s.flags.lokiFriend=true; s.flags.lokiDeal=true; addAlly('loki'); addItem('Yeşil Anahtar');
+      return 'Loki bir saniye donup kalıyor; bu, bütün gece gördüğün en dürüst ifade. "Bunu bana en son…" Cümleyi bitirmiyor. Bunun yerine avucuna yeşil bir anahtar bırakıyor. "Fiyat yok," diyor. "Bu sefer."'; }},
+  ]
+});
+
+ENC.spidey = s => ({
+  char:'spidey', title:'Kimsenin Hatırlamadığı Çocuk',
+  text:[
+    'Bir otobüs durağının çatısı çöküyor ve havada duruyor. İnce, beyaz bir ağ ipliği onu üç metre yukarıda tutuyor. Kırmızı-mavi kostümlü biri ipliğin ucunda sallanıyor, nefes nefese.',
+    '"Tamam! Herkes sakin, her şey kontrol altında…" Arkasındaki gökyüzü bir kez daha yırtılıyor. "…aslında hiçbir şey kontrol altında değil."',
+    'Onu tanıyormuşsun gibi bir his var içinde. Ama kimse onu tanımıyor; kimse onun kim olduğunu hatırlamıyor. Sen de hatırlamamalısın.'
+  ],
+  choices:[
+    {t:'Onunla birlikte sivilleri tahliye et.', tag:'ORTA RİSK', fx:s=>{ s.merhamet+=2; s.cesaret+=1; s.civilians+=12; addAlly('spidey');
+      if(risky(.25)){ hurt(18,'kul'); return 'Sen kapıları açıyorsun, o tavanları tutuyor. Bir merdiven boşluğunda basamak ayağının altından kayıyor; bir ağ ipliği bileğini yakalıyor ama düşüş yine de canını acıtıyor. "Pardon, pardon! Normalde daha iyi tutarım."'; }
+      hurt(4); return 'İkiniz, iyi çalışan eski bir ekip gibisiniz. Sen insanları yönlendiriyorsun, o havadan düşenleri yakalıyor. On iki kişi. Bitince sana elini uzatıyor: "Bunu birlikte yaptık. Bunu hatırla. Lütfen."'; }},
+    {t:'"Seni tanıyorum," de. Adını fısılda.', tag:'???', fx:s=>{ s.flags.rememberedPeter=true; s.chaos+=4; addAlly('spidey'); addItem('Ağ Kartuşu');
+      return 'Donup kalıyor. Maskenin gözleri genişliyor. "Bu… imkânsız. Bir büyü vardı. Herkes unuttu." Sesin kendi ağzından çıkarken bile garip geliyor: "Çatlak hafızaları da sızdırıyor sanırım." Sana bir ağ kartuşu veriyor. Elleri titriyor.'; }},
+    {t:'Bunu ona bırak. Sen kendi yoluna bak.', tag:'BENCİL', fx:s=>{ s.merhamet-=2; s.cesaret-=1;
+      if(risky(.3)){ hurt(20,'kul'); return 'Arka sokağa dalıyorsun ve arka sokak, tam o an, çöküyor. Bir ağ ipliği seni son anda çekip kurtarıyor. Spider-Man arkasına bile bakmadan sallanıp gidiyor. Teşekkür etmeye bile fırsatın olmuyor.'; }
+      return 'Arkandan çığlıklar ve ağ atıcıların hışırtısı geliyor. Sen yürüyorsun. Hayattasın. Kimse seni yargılamıyor. Kimse seni görmedi bile.'; }},
+  ]
+});
+
+ENC.strange = s => ({
+  char:'strange', title:'On Dört Milyon Versiyon',
+  text:[
+    'Havada turuncu kıvılcımlardan bir daire açılıyor. İçinden, pelerini kendi aklıyla dalgalanan bir adam çıkıyor. Sol bileğine bakıyor; orada saat yok, sadece eski bir yara izi var.',
+    '"Bu konuşmanın on dört milyon altı yüz beş versiyonunu gördüm," diyor Doctor Strange. "Çoğunda sen ölüyorsun. Birkaçında ben. Birinde ikimiz bir kediyi kurtarıyoruz ama o önemli değil."',
+    '"Sana bir şey teklif edeceğim. Ne seçeceğini biliyorum. Yine de seçmen gerekiyor; kural bu."'
+  ],
+  choices:[
+    {t:'"Kaçında yaşıyorum?"', tag:'ZEKA', fx:s=>{ s.zeka+=1; addAlly('strange'); addItem('Koruma Rünü');
+      return '"Birinde," diyor. Bileğine, tırnağıyla, yanan turuncu bir rün çiziyor. "Bu seni bir kez ölümden geri çeker. Sadece bir kez. İkincisi için bana dua et. Ya da bir kedi kurtar."'; }},
+    {t:'Ayna Boyutu’nda sığınak iste.', tag:'ANLAŞMA', fx:s=>{ s.zeka+=1; s.flags.mirror=true; addAlly('strange'); s.chaos-=5;
+      return 'Strange kaşlarını çatıyor. "Oraya giren herkes çıkmak istemez. Bazıları da çıkamaz." Yine de cebine, kenarları cam gibi parlayan bir mühür bırakıyor. "Kapı orada olacak. Bir kere."'; }},
+    {t:'Ona güvenme. Büyücüler hep bir şey saklar.', tag:'ZEKA', fx:s=>{ s.zeka+=2; s.flags.strangeWarning=true;
+      return 'Gülümsüyor; bu seçeneği de görmüş. "Doğru. O yüzden sana bedava bir şey söyleyeceğim: Doom’a bakarken maskesine değil, ellerine bak." Daire kapanıyor. Elinde bir şey yok ama aklında bir cümle var.'; }},
+  ]
+});
+
+ENC.steve = s => ({
+  char:'steve', title:'Haritası Kırmızı Kalemle Çizilmiş Adam',
+  text:[
+    `${s.loc.shelter} önünde, kum torbalarının ardında biri insanları sıraya diziyor. Sesini yükseltmiyor ama herkes dinliyor. Yaşlı değil; yorgun. Sanki bir ömrü başka bir yerde yaşayıp geri dönmüş gibi.`,
+    `Steve Rogers. Kalkanı yok. Elinde bir sokak haritası ve kırmızı kalemle çizilmiş üç kaçış yolu var. "Sen," diyor ve seni gösteriyor. "Bu bölgeyi tanıyor musun? Bir ${lower(s.job.name)} gözüne ihtiyacım var."`
+  ],
+  choices:[
+    {t:'Planına katıl: sığınağı savun.', tag:'SAVAŞ', fx:s=>{ s.cesaret+=2; s.civilians+=15; addAlly('steve');
+      if(risky(.3)){ hurt(22,'lastStand'); return 'Doom robotları ilk dalgada kum torbalarını dağıtıyor. Steve yanında; her darbeyi sanki önceden biliyormuş gibi karşılıyor. Sen bir tanesini durduruyorsun ama bedelini ödüyorsun. "İyi iş," diyor, kanayan kolunu sararken. "Gerçekten."'; }
+      hurt(8); return 'Steve sana bir kapıyı veriyor. "Bu kapıdan kimse geçmeyecek." Kimse geçmiyor. Dalga bittiğinde on beş kişi daha içeride, güvende. Steve başını sallıyor; o kadar.'; }},
+    {t:'"Kazanamayacağımız bir savaşta ne yaparız?"', tag:'MERHAMET', fx:s=>{ s.merhamet+=1; s.zeka+=1; s.flags.steveWisdom=true; addAlly('steve');
+      return 'Haritayı katlıyor. Bir süre düşünüyor; gerçekten düşünüyor. "Kazanmak her zaman elimizde değil. Ama kimi geride bırakmayacağımızı seçmek her zaman elimizde." Sonra gülümsüyor. "Bunu bana çok uzun zaman önce biri söylemişti. Şimdi sana söylüyorum."'; }},
+    {t:'"Kalkanın nerede?"', tag:'???', fx:s=>{ s.cesaret+=1; s.flags.shieldHint=true; addAlly('steve');
+      return '"Onu birine verdim," diyor. "Doğru elleri bulmak sandığından zor. Bazen bir evrende yeniden bulmam gerekiyor." Seni bir saniye fazla süzüyor. Sonra haritaya dönüyor ama bakışın ağırlığı omzunda kalıyor.'; }},
+  ]
+});
+
+ENC.bucky = s => ({
+  char:'bucky', title:'Senin Yüzünü Taşıyan Ajan',
+  text:[
+    'Bir çatıda metal bir parıltı. Sonra sessiz adımlar. Döndüğünde metal kollu bir adam silahını sana doğrultmuş, ama tetikteki parmağı gevşek.',
+    'Bucky Barnes. Ceketinin yakasında, bu kıyametle hiç uyuşmayan resmî bir rozet var. "Hareket etme," diyor. "Doom bu bölgeye bir ajan soktu. Bir varyant. Senin yüzünü taşıyor."'
+  ],
+  choices:[
+    {t:'Ellerini kaldır. Teslim ol.', tag:'DÜŞÜK RİSK', fx:s=>{ s.merhamet+=1; s.flags.variantKnown=true; addAlly('bucky');
+      return 'Bileğindeki bir cihazla seni tarıyor. Bir süre bekliyor. "Isı imzası farklı. Sen orijinalsin." Silahı indiriyor. "Şanslısın. Varyantın o kadar şanslı olmayacak."'; }},
+    {t:'Koş.', tag:'YÜKSEK RİSK', fx:s=>{ s.cesaret+=1; addAlly('bucky');
+      if(risky(.45)){ hurt(30,'kul'); return 'İki adım atıyorsun ve gökten yeşil bir ışın iniyor; bir Doom robotu, Bucky’nin değil. Metal bir kol seni ensenden tutup siperin arkasına fırlatıyor. "Bir daha koşma," diyor. "Seni vurmaya çalışan tek kişi ben değilim."'; }
+      hurt(10); return 'Üç sokak koşuyorsun. Dördüncüde o zaten önünde duruyor, nefes nefese bile değil. "Bitti mi?" Yorgun bir ifadeyle silahını kılıfına koyuyor. "Tamam. Konuşalım."'; }},
+    {t:'"Yardım edebilirim. Kendi yüzümü tanırım."', tag:'İKNA', fx:s=>{ s.cesaret+=1; s.zeka+=1; s.flags.huntVariant=true; addAlly('bucky'); addItem('Taktik Telsiz');
+      if(!s.queue.includes('X:variant')) s.queue.splice(s.step,0,'X:variant');
+      return 'Bucky seni uzun süre süzüyor. Sonra kemerinden bir telsiz çıkarıp sana fırlatıyor. "Kanal üç. Benden önce konuşma. Benden önce ateş etme." Kısa bir duraklama. "Ve ona bakarken kendini görme. Göreceksin ama görme."'; }},
+  ]
+});
+
+ENC.ff = s => ({
+  char:'ff', title:'Çapa',
+  text:[
+    'Gökyüzünde, çatlağın tam altında, krom ve gökmavisi bir araç süzülüyor. Kapısı açıldığında dört kişi iniyor: kolları esneyerek enkazı ölçen biri, havada görünmez bir duvar ören biri, alev alev yanan biri ve taştan yapılmış biri.',
+    `${s.uni.id==='828'?'Onları tanıyorsun; bunlar bu evrenin kahramanları, her gün gazetelerde.':'Bu evrenin insanları değiller; kıyafetleri bile başka bir on yıldan kalma.'} Reed Richards elinde vızıldayan bir cihazla sana yaklaşıyor. "Bir çapaya ihtiyacımız var. Bu evrende doğmuş birine. Cihaz seni bu dünyaya kilitler, dünyayı da sana. Acıtabilir. Çok."`
+  ],
+  choices:[
+    {t:'Çapa olmayı kabul et.', tag:'YÜKSEK RİSK', fx:s=>{ s.zeka+=2; s.cesaret+=1; s.flags.anchor=true; addAlly('ff'); s.chaos-=12; hurt(22,'kul');
+      return 'Cihaz göğsüne değdiği an bütün kemiklerin aynı anda bir şarkı söylüyor; kötü bir şarkı. Sonra dünya bir saniyeliğine kıpırdamayı bırakıyor. Reed’in gözleri parlıyor: "Tuttu. Tuttu! Sue, gördün mü?" Sue senin yanında diz çökmüş, alnındaki teri siliyor.'; }},
+    {t:'Sue’ya sivilleri bir kalkanla korumasını öner.', tag:'MERHAMET', fx:s=>{ s.merhamet+=2; s.civilians+=20; addAlly('ff');
+      return 'Sue gülümsüyor. "Ben de tam bunu düşünüyordum." Bütün meydanın üstüne görünmez bir kubbe iniyor; düşen enkaz camın üstündeki yağmur gibi kayıyor. Ben, taştan eliyle sırtını sıvazlıyor. Neredeyse yere düşüyorsun. Neredeyse.'; }},
+    {t:'Johnny’nin sana "havalı bir şey" göstermesine izin ver.', tag:'???', fx:s=>{ s.luck+=1; addAlly('ff'); addItem('Taş Parçası'); hurt(6,'kul');
+      return 'Johnny havada bir alev halkası çiziyor ve ceketinin kolu tutuşuyor. Ben homurdanarak yangını eliyle söndürüyor ve kendi kolundan kopan küçük bir taş parçasını sana veriyor. "Uğur getirir. Getirmezse en azından fırlatırsın."'; }},
+  ]
+});
+
+ENC.doom = s => ({
+  char:'doom', doom:true, title:'Görülmek',
+  text:[
+    `Bütün sesler aynı anda kesiliyor: sirenler, çığlıklar, rüzgâr. ${s.loc.spot} önündeki enkazın üstünde yeşil bir pelerin dalgalanıyor.`,
+    'Doctor Doom. Ordusu yok, robotları yok; yalnız. Metal maskenin ardından sana bakıyor ve sen, hayatında ilk kez, gerçekten görüldüğünü hissediyorsun.',
+    '"Sayısız evrende bu gece, bu saatte ölüyorsun," diyor. "Hepsinde aynı dakikada. Burada değil. Neden?"'
+  ],
+  choices:[
+    {t:'Diz çök.', tag:'ANLAŞMA', fx:s=>{ s.doomAtt+=3; s.flags.kneeled=true; s.merhamet-=1; s.cesaret-=1; addItem('Latveria Mührü');
+      return '"Akıllıca," diyor Doom. "Akıl, Doom’un değer verdiği tek erdemdir." Eldivenli parmağı alnına değiyor ve orada, deride, ince yeşil bir mühür kalıyor. Pelerini bir kez dalgalanıyor ve gidiyor. Sırtın buz gibi.'; }},
+    {t:'"Neden evrenleri yakıyorsun?"', tag:'ZEKA', fx:s=>{ s.zeka+=1; s.doomAtt+=2; s.flags.knowsDoomPlan=true;
+      return '"Yakmıyorum," diyor. "Budayorum. Bahçıvan gülü sever, o yüzden diğer dalları keser. Sen de bir dalsın. Henüz kesilmedin." Durup bir an daha seni süzüyor. "Soru sorman hoşuma gitti. Bunu unutma; ben unutmayacağım."'; }},
+    {t:'Yerden bir taş al ve fırlat.', tag:'ÖLÜMCÜL', fx:s=>{ s.cesaret+=3; s.doomAtt+=4; s.flags.defiedDoom=true; flash('green');
+      if(risky(.4)){ s.hp=0; s.cause='doomJudgment'; return 'Taş, havada, maskenin bir karış önünde duruyor. Sonra toza dönüşüyor. "Cesaret," diyor Doom, "ama zamanlama değil." Elini kaldırıyor.'; }
+      return 'Taş maskeye çarpıp düşüyor. Tınısı bütün meydanda yankılanıyor. Kimse kıpırdamıyor. Doom’un maskesinin ardından, gülmeye benzeyen alçak bir ses geliyor. "Bunu hatırlayacağım," diyor. Ve gidiyor. Bunun bir tehdit mi yoksa iltifat mı olduğunu bilmiyorsun.'; }},
+  ]
+});
+
+/* ---------- POOL B: KIRILMA ---------- */
+EVB.shelterBetrayal = s => ({
+  doom:true, title:'Jeneratör Odası',
+  text:[
+    `${s.loc.shelter} artık iki yüz kişiye ev sahipliği yapıyor. Herkesin umudu ${s.leader}. Ama gece yarısı onu jeneratör odasında, yeşil ışıklı bir cihazla konuşurken görüyorsun.`,
+    '"Koordinatları gönderdim," diye fısıldıyor. "Sözünüzü tutun. Ailem güvenli geçiş alacak." Cihazın ekranında Doom’un amblemi titriyor. Sığınağın yeri artık biliniyor.'
+  ],
+  choices:[
+    {t:'Herkese bağır. İhaneti açığa çıkar.', tag:'YÜKSEK RİSK', fx:s=>{ s.cesaret+=2; s.civilians+=10; s.flags.betrayalExposed=true; s.chaos+=4;
+      if(risky(.35)){ hurt(20,'kul'); return `Sesin bütün sığınakta yankılanıyor. ${s.leader}’in adamları sana saldırıyor ama kalabalık arkanda. Burnun kanıyor, kaburgaların sızlıyor; ama insanlar Doom robotları gelmeden önce çıkışı buluyor.`; }
+      return `Kalabalık önce donup kalıyor, sonra harekete geçiyor. ${s.leader} cihazı düşürüyor. Sen insanları arka çıkıştan yönlendirirken arkanda yeşil ışık giderek yaklaşıyor. Ama o ışık, boş bir sığınağa iniyor.`; }},
+    {t:'Onunla yalnız konuş.', tag:'MERHAMET', fx:s=>{ s.merhamet+=2;
+      if(s.merhamet>=5){ s.civilians+=15; s.flags.leaderRedeemed=true; return `${s.leader} ağlamaya başlıyor. Kızı hasta; Doom bir tedavi sözü vermiş. "Başka ne yapabilirdim?" Birlikte yeni bir plan yapıyorsunuz: Doom’a sahte koordinat gönderiliyor ve sığınak sessizce taşınıyor. On beş kişi daha hayatta kalacak.`; }
+      hurt(10,'kul'); return `${s.leader} panikliyor ve seni duvara itip kaçıyor. Cihaz hâlâ yanıp sönüyor. Onu kapatıyorsun ama geç kalmış olabilirsin.`; }},
+    {t:'Sessizce çık. Bu senin savaşın değil.', tag:'BENCİL', fx:s=>{ s.merhamet-=2; s.chaos+=6; s.flags.leftShelter=true;
+      return 'Kapıdan çıkıyorsun ve kimse seni durdurmuyor. Yarım saat sonra arkanda, gökyüzünde yeşil bir işaret fişeği yükseliyor. Dönüp bakmıyorsun. Bakmadığın için kendinden nefret edip etmeyeceğine henüz karar vermedin.'; }},
+  ]
+});
+
+EVB.bridgeBattle = s => {
+  const al = s.allies.length ? CHARS[pick(s.allies)].name : null;
+  return {
+    title:'Cephe Hattı',
+    text:[
+      `${s.loc.landmark} artık bir cephe hattı. Doom robotları, yüzlercesi, hepsi aynı maskeyle, düzenli sıralar halinde ilerliyor.`,
+      al ? `${al} ön safta, bütün gücüyle onları durdurmaya çalışıyor. Ama arkada, cephenin gerisinde, kimsenin korumadığı yüzlerce insan var.` : 'Kahraman yok. Sadece sen ve korkmuş bir kalabalık var. Biri bir karar vermek zorunda.'
+    ],
+    choices:[
+      {t:'Yaralıları taşı.', tag:'MERHAMET', fx:s=>{ s.merhamet+=2; s.civilians+=10;
+        if(risky(.3)){ hurt(18,'lastStand'); return 'Omzunda bir yabancı, kucağında bir çocuk, ateşin altından geçiyorsun. Bir ışın bacağını yalıyor. Düşüyorsun, kalkıyorsun, yine düşüyorsun. Ama on kişi siperin arkasına ulaşıyor.'; }
+        hurt(6); return 'Sayamadığın kadar gidip geliyorsun. Bir noktada ellerin titremeyi bırakıyor. On kişi. Belki on bir.'; }},
+      {t:'Yakıt tankerini robotların ortasına sür.', tag:'ÖLÜMCÜL', fx:s=>{ s.cesaret+=3; s.doomAtt+=1;
+        if(risky(.45 - s.allies.length*.08)){ hurt(48,'lastStand'); return 'Gaza basıyorsun. Patlama seni kabinle birlikte havaya kaldırıyor. Robot sırası yarılıyor; senin de bir parçan. Gökyüzü dönüyor, kulakların uğulduyor.'; }
+        hurt(10); addItem('Doombot Çekirdeği'); return 'Son anda kapıdan atlıyorsun. Tanker robotların ortasında bir güneş gibi patlıyor ve cephe hattı bir saniyeliğine sessizleşiyor. Asfaltta, hâlâ yeşil yanıp sönen bir robot çekirdeği duruyor. Onu alıyorsun.'; }},
+      {t:'Siviller için tünel yolunu bul.', tag:'ZEKA', fx:s=>{
+        if(s.zeka>=4 || s.job.route){ s.civilians+=18; s.zeka+=1; return 'Bu şehrin altında bir şehir daha olduğunu biliyorsun: drenaj kanalları, eski hatlar, unutulmuş servis yolları. On sekiz kişiyi karanlıkta, el ele, cephenin altından geçiriyorsun.'; }
+        hurt(15,'kul'); s.chaos+=5; return 'Tünel bir çıkmaza çıkıyor. Geri dönüyorsunuz ve dönüş yolu artık çökmüş durumda. Saatlerce kazdıktan sonra dışarı çıkabiliyorsunuz. Kayıp yok, ama vakit kayboldu.'; }},
+    ]
+  };
+};
+
+EVB.twoWorlds = s => ({
+  doom:true, title:'İki Dünya, Tek Nefes',
+  text:[
+    'Gökyüzündeki çatlak artık bir pencere değil, bir ayna. Öbür tarafta başka bir Dünya, yavaşça sana doğru yaklaşıyor. İki dünya temas ettiğinde ikisi de yok olacak. Buna inkürsiyon diyorlar.',
+    'Enkazın arasında, terk edilmiş bir askeri araçta, kırmızı kollu bir cihaz buluyorsun. Ekranda tek bir satır var: <em>İTME DİZİSİ HAZIR. HEDEF: KARŞI DÜNYA. TAHMİNİ NÜFUS: 7,9 MİLYAR.</em>'
+  ],
+  choices:[
+    {t:'Kolu çek. Kendi dünyanı kurtar.', tag:'ÖLÜMCÜL', fx:s=>{ s.merhamet-=4; s.doomAtt+=3; s.flags.destroyedWorld=true; s.chaos-=25; flash('green');
+      return 'Kol ağır. Çektiğinde bir ses yok, bir ışık yok. Sadece öbür dünya, gökyüzünde, bir mum gibi sönüyor. Etrafındaki insanlar sevinçle bağırıyor. Bir yerlerde Doom’un gülümsediğini hissediyorsun.'; }},
+    {t:'Dokunma. Hiçbir dünyayı yok etme hakkın yok.', tag:'MERHAMET', fx:s=>{ s.merhamet+=3; s.chaos+=12;
+      if(risky(.2)){ hurt(15,'kul'); return 'Cihazdan uzaklaşıyorsun. İki dünya birbirine biraz daha yaklaşıyor ve yer çatırdıyor. Düşüyorsun. Ellerin temiz ama zemin artık sağlam değil.'; }
+      return 'Cihazdan uzaklaşıyorsun. Gökyüzündeki dünya biraz daha yaklaşıyor. Bunun bir bedeli olacak. Ama bedeli ödeyecek olanlar, en azından, senin yüzünden ölmeyecek.'; }},
+    {t:'Üçüncü bir yol ara: cihazı yeniden programla.', tag:'ZEKA', fx:s=>{
+      if(s.zeka>=5 || (s.zeka>=4 && chance(.5)) || (s.job.tech && chance(.5))){ s.zeka+=1; s.flags.thirdWay=true; s.chaos-=15; return 'Hedef parametresini sıfırlıyor, itme kuvvetini ikiye bölüyorsun: iki dünyayı da birbirinden aynı anda uzaklaştıran bir dizi. Ekranda yeni bir satır beliriyor: <em>TEMAS ERTELENDİ.</em> Belki bir saat. Belki bir ömür.'; }
+      hurt(20,'kul'); s.chaos+=8; return 'Kodun ortasında cihaz kıvılcımlar saçarak çöküyor. Elin yanıyor, ekran kararıyor. İki dünya yaklaşmaya devam ediyor.'; }},
+  ]
+});
+
+EVB.allyFace = s => {
+  if(s.allies.includes('loki') && !s.flags.lokiFriend){
+    return {
+      char:'loki', doom:true, title:'Hikâyelerin Bedeli',
+      text:[
+        '"Kapı burada," diyor Loki ve seni bir geçide götürüyor. Duvarlar eski taştan, hava yeşil kokuyor.',
+        `Geçidin sonunda bir ışık var, ama sıcak değil. Yeşil. Doom’un ışığı. ${s.flags.warn&&s.flags.warn.who==='loki'?'Kafede kendi sesinden duyduğun uyarı şimdi kulağında yankılanıyor.':''}`
+      ],
+      choices:[
+        {t:'Ona güven. Yürü.', tag:'ÖLÜMCÜL', fx:s=>{ s.hp=0; s.cause='lokiBetrayal'; return 'Işığa adım atıyorsun. Arkandan Loki’nin sesi geliyor, neredeyse üzgün: "Doom bana bir taht sözü verdi. Sen bana sadece güvendin. Matematik basit."'; }},
+        {t:'"Bu Doom’un ışığı. Neden?"', tag:'ZEKA', fx:s=>{ remAlly('loki');
+          if(s.zeka>=4){ hurt(5); return 'Loki omuz silkiyor. "Denemeye değerdi." Bir an daha bakıyor, sonra gerçekten utanmış gibi görünüyor. "Bu sefer ben kaybettim. Bunu hatırla; çok sık olmaz." Ve kayboluyor.'; }
+          hurt(18,'kul'); return 'Loki gülümsüyor ve duvarlar üstüne kapanıyor. Gerçek değiller, ama acı gerçek. Kendine geldiğinde geçit boş.'; }},
+        {t:'Arkanı dön ve koş.', tag:'ORTA RİSK', fx:s=>{ remAlly('loki');
+          if(risky(.3)){ hurt(20,'kul'); return 'Geçit, arkandan sanki bir ağız gibi kapanıyor. Taşlar sırtını sıyırıyor. Dışarı çıktığında Loki’nin kahkahası hâlâ kulaklarında.'; }
+          return 'Koşuyorsun ve geçit seni bırakıyor. Arkandan bir ses: "Akıllı ölümlü. Can sıkıcı, ama akıllı."'; }},
+      ]
+    };
+  }
+  const real = s.allies.filter(a=>a!=='loki');
+  if(real.length){
+    const k = pick(real), n = CHARS[k].name;
+    return {
+      doom:true, title:'Gerçek Yüz',
+      text:[
+        `${n} yanına geliyor. "Buradan çıkmamız lazım," diyor. Ses doğru. Yüz doğru.`,
+        'Ama bir şey yanlış. Gözlerini yarım saniye geç kırpıyor. Gölgesi ışıkla uyuşmuyor. Ve yakasında, deriye kazınmış gibi, minicik yeşil bir mühür var.'
+      ],
+      choices:[
+        {t:'Sadece gerçeğinin bileceği bir soru sor.', tag:'ZEKA', fx:s=>{ s.zeka+=1;
+          if(s.zeka>=4 || chance(.5)){ addItem('Doombot Çekirdeği'); s.doomAtt+=1; return `Soruyu soruyorsun. Cevap kusursuz ama yarım saniye geç. Yüzü bir maske gibi açılıyor: altında Doom’un mühendisliği, yeşil ve soğuk. Taklidi devre dışı bırakıyorsun. Gerçek ${n} birkaç dakika sonra, nefes nefese geliyor: "Senin yanında ben vardım?"`; }
+          hurt(22,'kul'); return 'Soruyu soruyorsun ve cevap kusursuz geliyor. Rahatlıyorsun. Tam o anda metal bir el boğazını kavrıyor. Gerçek olan zamanında yetişiyor ama boynundaki izler uzun süre geçmeyecek.'; }},
+        {t:'Güven. Onunla git.', tag:'ÖLÜMCÜL', fx:s=>{ s.doomAtt+=2; hurt(30,'kul');
+          return `Onu takip ediyorsun ve bir ara sokakta sana dönüyor; yüzü artık yüz değil. Darbe seni yere seriyor. Son anda gerçek ${n} geliyor ve taklidi parçalıyor. "Bir dahaki sefere," diyor sana elini uzatırken, "yüzüme değil, gözlerime bak."`; }},
+        {t:'Bağır ve kaç.', tag:'ORTA RİSK', fx:s=>{ hurt(10,'kul'); s.chaos+=5;
+          return 'Bağırıyorsun ve taklit seni kovalıyor. Köşeyi döndüğünde gerçek olan zaten orada. Bir saniye sonra yerde yeşil kıvılcımlar saçan bir hurda yığını yatıyor.'; }},
+      ]
+    };
+  }
+  return {
+    title:'Yol Arkadaşı',
+    text:[
+      `Saatlerdir birlikte yürüdüğün ${s.comp} seni bir ara sokakta durduruyor. Elinde bir Doom devriye işaretçisi var.`,
+      '"Özür dilerim," diyor. "Bir sivili teslim edene güvenli geçiş veriyorlar. Kızım var. Anlarsın, değil mi?"'
+    ],
+    choices:[
+      {t:'İşaretçiyi elinden al.', tag:'YÜKSEK RİSK', fx:s=>{ s.cesaret+=2;
+        if(risky(.35)){ hurt(20,'kul'); return 'Boğuşuyorsunuz. İşaretçi yere düşüp parçalanıyor ama yaralanan sensin. Kaçıyor. Bir daha görmeyeceksin.'; }
+        return 'İşaretçiyi elinden alıp duvara çarpıyorsun. Ağlamaya başlıyor. Gitmesine izin veriyorsun.'; }},
+      {t:'Affet. Kızını birlikte bulun.', tag:'MERHAMET', fx:s=>{ s.merhamet+=3; s.civilians+=2;
+        if(risky(.2)){ hurt(12,'kul'); }
+        return `İşaretçiyi kapatıyor. Birlikte, yanlış yönlere gide gide, kızını bir okul bodrumunda buluyorsunuz. ${s.comp} sana bir şey söylemiyor; söyleyecek bir şey kalmamış. Elini sıkması yetiyor.`; }},
+      {t:'Onu orada bırak.', tag:'BENCİL', fx:s=>{ s.merhamet-=1; s.chaos+=3;
+        return 'Arkanı dönüp gidiyorsun. Arkandan bir ses: "Lütfen." Yürümeye devam ediyorsun.'; }},
+    ]
+  };
+};
+
+EVB.childCompass = s => ({
+  title:'Çocuğun Pusulası',
+  text:[
+    `Enkazın içinde yedi yaşında bir çocuk var. Elinde saatin akrebi gibi dönen tuhaf bir pusula tutuyor. İbre hep aynı yönü gösteriyor: ${s.loc.id==='latveria'?'kaleyi':'doğuyu, Latveria’yı'}.`,
+    '"Annem bunun kötü adamı gösterdiğini söyledi," diyor. "Annem nerede bilmiyorum."'
+  ],
+  choices:[
+    {t:'Çocuğu sığınağa götür.', tag:'MERHAMET', fx:s=>{ s.merhamet+=2; s.civilians+=5; s.chaos+=5; s.flags.savedChild=true;
+      if(risky(.15)) hurt(10,'kul');
+      return 'Onu sırtına alıyorsun. Yol uzun ve zor ama çocuk şarkı söylüyor; anlamadığın, belki de başka bir evrenden kalma bir şarkı. Sığınakta bir kadın çığlık atarak koşuyor. Anne.'; }},
+    {t:'Pusulayı al, çocuğu bir gruba emanet et.', tag:'BENCİL', fx:s=>{ s.merhamet-=1; s.doomAtt+=1; addItem('Doom Pusulası');
+      return 'Çocuğu geçen bir gruba bırakıyorsun. Pusula avucunda ağır; ibre bir an sana dönüyor, sonra yine doğuya. Sanki o da seni tartıyor.'; }},
+    {t:'Pusulanın gösterdiği yöne birlikte gidin.', tag:'ORTA RİSK', fx:s=>{ s.zeka+=1; s.flags.compassLead=true; addItem('Doom Pusulası');
+      if(risky(.25)){ hurt(15,'kul'); return 'İbre sizi bir Doom karakoluna götürüyor. Kaçıyorsunuz, ama sen çocuğu korurken bir ışın kolunu yakıyor. Karakolun duvarında, bu gece olacakların haritası asılı. Ezberliyorsun.'; }
+      return 'İbre sizi bir Doom karakolunun önüne götürüyor. Duvarında bu gecenin haritası asılı. Ezberliyorsun. Çocuk, karakolun yanındaki bir sığınakta annesini buluyor.'; }},
+  ]
+});
+
+/* ---------- EXTRA ---------- */
+EVX.variant = s => ({
+  char:'bucky', doom:true, title:'Aynadaki Ajan',
+  text:[
+    'Bucky’nin telsizi cızırdıyor. Bir depo, bir merdiven, bir koridor. Koridorun sonunda: sen.',
+    'Varyantın yeşil bir Latveria üniforması giymiş. Yüzünüz aynı, ama gözleri başka: daha uykusuz, daha emin. Bir verici kuruyor; sığınağın koordinatlarını Doom’a gönderecek.',
+    'Bucky namluyu kaldırıyor. "Senin kararın," diyor, sessizce. "Senin yüzün."'
+  ],
+  choices:[
+    {t:'Onunla konuş.', tag:'MERHAMET', fx:s=>{ s.merhamet+=2;
+      if(chance(.55 + s.merhamet*.03)){ s.flags.savedVariant=true; return '"Doom bana dünyamı geri vereceğini söyledi," diyor varyantın. "Benim dünyam yok artık. Seninki var." Vericiyi kapatıyor. Bucky silahını indiriyor; çok yavaş.'; }
+      hurt(18,'kul'); return 'Bir adım atıyorsun ve o ateş ediyor. Bucky’nin metal kolu mermiyi seğirtiyor ama sıyrık yine de yanıyor. Varyantın kaçıyor. Verici kapanmış; bu sefer.'; }},
+    {t:'Bucky’nin ateş etmesine izin ver.', tag:'BENCİL', fx:s=>{ s.merhamet-=2; s.cesaret+=1; s.flags.variantDown=true;
+      return 'Tek el ateş. Varyantın yere düşerken sana bakıyor ve o bakışta suçlama yok; sadece tanıma var. Bucky bir süre yerinden kıpırdamıyor. "Kolay olmadı," diyor. "Olmamalı da."'; }},
+    {t:'Yerini al: üniformasını giy, Doom’a yanlış koordinat gönder.', tag:'YÜKSEK RİSK', fx:s=>{ s.cesaret+=2; s.zeka+=1; s.flags.swapped=true; s.doomAtt+=2; s.chaos-=10;
+      if(risky(.3)) hurt(20,'kul');
+      return 'Varyantını bağlıyorsunuz. Üniforma tam oturuyor; tabii ki oturuyor. Vericiye yanlış bir konum giriyorsun, boş bir liman. Yeşil ekranda bir satır beliriyor: <em>ALINDI. İYİ İŞ, AJAN.</em> Doom seni bir saniyeliğine kendi adamı sandı.'; }},
+  ]
+});
+
+/* ---------- BAĞ: ilk seçilen geri döner ---------- */
+const FOLLOW = {
+  thor:s=>({
+    char:'thor', title:'İkinci Şimşek',
+    text:[
+      s.items.includes('Bifrost Kıvılcımı')
+        ? 'Avucundaki kıvılcım, sen çağırmadan, gökkuşağının yanlış sırasında yanıyor. Thor sokağın sonundan geliyor; omzundaki kar hâlâ erimemiş.'
+        : `Gök gürültüsü yine yerin altından geliyor. Thor, ${s.loc.landmark} tarafında duruyor ve seni, kalabalığın içinden, hiç zorlanmadan buluyor.`,
+      '"Ölümlü," diyor. "Bir kez yürüdün. İkincisi daha pahalı. Ama çatlak, ikimizi de hatırlıyor."'
+    ],
+    choices:[
+      {t:'Onunla merkeze bir kez daha yürü.', tag:'YÜKSEK RİSK', fx:s=>{ s.cesaret+=1; s.chaos-=6; s.civilians+=4; addAlly('thor'); hurt(8); return 'Yıldırım çatlağa ikinci kez saplanıyor. Gökyüzü dikiliyor; bu sefer daha kısa. Thor sana bakıp başını sallıyor. "Cesurdun. Yine."'; }},
+      {t:`Sığınaktakileri korumasını iste: ${s.loc.shelter}.`, tag:'MERHAMET', fx:s=>{ s.merhamet+=2; s.civilians+=10; s.flags.thorGuard=true; addAlly('thor'); return 'Thor baltasını omzuna vuruyor. "Kahramanlık bazen bir kapının önünde durmaktır." Sığınağın üstüne, yanlış renklerde, ince bir gökkuşağı iniyor. Düşen moloz kayıp gidiyor.'; }},
+      {t:'Kıvılcımı ona geri ver. Bu gece yalnız yürüyeceksin.', tag:'BENCİL', fx:s=>{ remItem('Bifrost Kıvılcımı'); s.cesaret-=1; s.luck+=1; return 'Thor kıvılcımı avucunda kapatıyor. Kızmıyor. "Ölümlüler bazen doğru olanı, kahramanların sevmediği şekilde yapar." Sonra gökyüzüne bakıyor. "Seni yine bulurum."'; }},
+    ]
+  }),
+  loki:s=>({
+    char:'loki', doom:true, title:'Faturanın Vakti',
+    text:[
+      s.flags.lokiFriend
+        ? 'Loki bir bankta oturuyor, yorgun, neredeyse nazik. "Fiyat yok demiştim," diyor. "Yalan söylemedim. Ama bir yalana ihtiyacım var. Bir kez. Benim yerime."'
+        : s.flags.lokiDeal
+          ? 'Yeşil anahtar cebinde ısınıyor. Loki, kalabalığın içinden, sanki hep oradaymış gibi çıkıyor. "Kararın sırası bende demiştim. Sıra geldi."'
+          : 'Loki seni bir vitrinin camında bekliyor; yansıması senden bir saniye geç kıpırdıyor. "Yalanımı yakaladın. Sinir bozucu. Ve nadir. Sana daha temiz bir anlaşma borcum var."',
+      'Gülümsemesi bu sefer daha az sahne, daha çok yorgunluk.'
+    ],
+    choices:[
+      {t:s.flags.lokiFriend?'Onun yalanını, bir kez, sen söyle.':'Anlaşmayı tut.', tag:'ANLAŞMA', fx:s=>{ s.flags.lokiDebt=true; s.chaos-=4; addAlly('loki'); addItem('Yeşil Anahtar'); return s.flags.lokiFriend?'Yalan ağzından çıkıyor ve bir kapı, birinin yerine, senin arkandan kapanıyor. Loki bir saniye gözlerini kapatıyor. "Bunu unutmayacağım. Bu sefer gerçekten."':'Anahtar onun avucunda bir kez dönüyor. Bir sokak, Doom’un haritasından siliniyor. "Borcun kapandı," diyor. İkiniz de buna tam inanmıyorsunuz.'; }},
+      {t:'"Bu sefer hayır."', tag:'ZEKA', fx:s=>{
+        if(s.zeka>=4 || s.flags.lokiRespect){ s.flags.lokiRespect=true; s.zeka+=1; addAlly('loki'); return 'Loki kahkaha atıyor, sonra kahkaha yarıda kesiliyor. "İkinci kez hayır. Seni sevmeme izin verme." Kalıyor. Şartı yok.'; }
+        hurt(12,'kul'); remItem('Yeşil Anahtar'); return 'Anahtar avucunda çatlıyor. Loki omuz silkiyor. "O zaman kapı da çatlar." Bir an duvarın içindesin. Çıktığında o yok.'; }},
+      {t:'Ona su ver. Yorgunluğunu görmezden gelme.', tag:'MERHAMET', fx:s=>{ s.merhamet+=2; s.flags.lokiFriend=true; s.flags.lokiDeal=true; addAlly('loki'); addItem('Yeşil Anahtar'); return 'Loki suya, sanki bir tuzağa bakar gibi bakıyor. İçiyor. "Bunu yapan son kişi…" Cümle yine bitmiyor. Anahtar, bu sefer sen istemeden, cebine düşüyor.'; }},
+    ]
+  }),
+  spidey:s=>({
+    char:'spidey', title:'Aynı Çatı',
+    text:[
+      `${s.loc.landmark} çatısında, ağ iplikleri rüzgârda bir çamaşır ipi gibi sallanıyor. Spider-Man kenarda oturuyor, maskesini çıkarmadan.`,
+      s.flags.rememberedPeter
+        ? '"Adımı hatırladın," diyor, çok alçak. "Bunu iki kez yapan olmadı. Bu gece beni yine yalnız bırakma. Lütfen."'
+        : s.allies.includes('spidey')
+          ? '"Bunu birlikte yaptık demiştim. Hâlâ geçerli mi, yoksa ben yine herkesin unuttuğu çocuk muyum?"'
+          : '"Gittin," diyor, suçlamadan. "Yine de ağ tuttu. Sinir bozucu bir alışkanlık. Aşağıda hâlâ insanlar var."'
+    ],
+    choices:[
+      {t:'Çatıda kal. Son çığlığa kadar.', tag:'MERHAMET', fx:s=>{ s.merhamet+=2; s.cesaret+=1; s.civilians+=8; addAlly('spidey'); hurt(6); return 'İkiniz inip çıkıyorsunuz. O havadan, sen yerden. Bir noktada sana adınla değil, "partner" diyor ve hemen utanıyor. Sen duymamış gibi yapmıyorsun.'; }},
+      {t:'Adını bir kez daha söyle. Saklayacağını vaat et.', tag:'???', fx:s=>{ s.flags.rememberedPeter=true; s.chaos+=3; addAlly('spidey'); return 'Maskenin altından bir nefes kaçıyor. "Bunu bir yere yazma. Yazılırsa yine silinir. Sende kalsın." Sana ikinci bir ağ kartuşu tutuşturuyor. Elleri bu sefer daha az titriyor.'; }},
+      {t:'Onu sığınağa yolla. Sen sokakları tara.', tag:'ZEKA', fx:s=>{ s.zeka+=1; s.civilians+=6; addAlly('spidey'); return '"Tamam," diyor, itiraz etmeden. "Ama telsiz açık kalsın. Düşersen tutarım. Tutamazsam da denerim. Bu kadar."'; }},
+    ]
+  }),
+  strange:s=>({
+    char:'strange', title:'Düzeltme',
+    text:[
+      'Turuncu bir daire, bu sefer daha küçük, bir kapı aralığında açılıyor. Doctor Strange çıkıyor ve bileğindeki yaraya bakıyor.',
+      '"Bu, öldüğün versiyon değildi," diyor. "Henüz. Sana bir cümle düzeltme hakkı verebilirim. Çoğu insan bunu kendini kurtarmak için kullanır. Sen ne için kullanacağını bilmiyorum. Bu beni endişelendiriyor."'
+    ],
+    choices:[
+      {t:'"Hangi cümle beni öldürüyor?"', tag:'ZEKA', fx:s=>{ s.zeka+=1; addAlly('strange'); s.flags.knowsDoomPlan=true; return '"Doom’a evet dediğin cümle," diyor. "Ya da hayır dediğin. Versiyona göre değişiyor. Sabit olan tek şey: maskesine değil, ellerine bak." Bileğine ikinci bir rün çizmiyor. Birincisi hâlâ duruyor, eğer kaldıysa.'; }},
+      {t:'Ayna Boyutu’nun kapısını şimdi iste.', tag:'ANLAŞMA', fx:s=>{ s.flags.mirror=true; addAlly('strange'); s.chaos-=4; addItem('Koruma Rünü'); return 'Mühür cebine düşüyor, cam gibi soğuk. "Bir kez," diyor. "Ve içeride kimseyi bekletme. Zaman orada nazik davranmaz, çünkü zaman orada yoktur."'; }},
+      {t:'Düzeltmeyi reddet. Bu gece senin gecen.', tag:'CESARET', fx:s=>{ s.cesaret+=2; s.flags.strangeWarning=true; addAlly('strange'); return 'Kaşları kalkıyor. "Bunu seçtiğin versiyonları da gördüm. Azdı. Çoğu hayatta kaldı." Pelerin kendi kendine kapanıyor. "Ellerine bak. Bunu bedavaya söylüyorum."'; }},
+    ]
+  }),
+  steve:s=>({
+    char:'steve', title:'Üçüncü Yol',
+    text:[
+      `Steve Rogers haritayı yine açıyor. Kırmızı kalemle çizilmiş üç yoldan biri, ${s.loc.name}’in üstünde, artık yok: çatlak o sokağı yutmuş.`,
+      '"İki yol kaldı," diyor. "Biri hızlı. Biri doğru. İkisi aynı anda olmuyor. Bunu daha önce de seçmek zorunda kaldım. Bu sefer seçimi sana bırakmak istiyorum, çünkü bu senin mahallen."'
+    ],
+    choices:[
+      {t:'Doğru yolu tut. Kapıda sen dur.', tag:'SAVAŞ', fx:s=>{ s.cesaret+=2; s.civilians+=12; addAlly('steve'); hurt(10); return 'Kapı sende. Steve arkanda insanları sayıyor, yüksek sesle değil, dudaklarıyla. Dalga geçince on iki kişi daha içeride. "İyi iş," diyor. İkinci kez. Bu sefer gülümsüyor.'; }},
+      {t:'"Kalkanı kime verdin?"', tag:'???', fx:s=>{ s.flags.shieldHint=true; s.cesaret+=1; addAlly('steve'); return 'Haritayı katlamadan önce duruyor. "Doğru ellere. Süper asker olması gerekmiyordu. Kimi geride bırakmayacağını bilmesi gerekiyordu." Seni yine bir saniye fazla süzüyor. "Bu gece o bakışı ikinci kez hak ettin."'; }},
+      {t:'"Sen dinlen. Bu sokağı ben bilirim."', tag:'MERHAMET', fx:s=>{ s.merhamet+=2; s.zeka+=1; s.flags.steveWisdom=true; addAlly('steve'); return 'İtiraz edecek gibi oluyor, sonra oturuyor. Kum torbasına yaslanıp gözlerini bir an kapatıyor. "Bunu bana en son Peggy söylemişti," diyor, çok alçak. "Yürü. Ben arkandayım."'; }},
+    ]
+  }),
+  bucky:s=>({
+    char:'bucky', title:'Kanal Üç',
+    text:[
+      'Telsiz, sende olmasa bile, bir yerden cızırdıyor. Bucky bir yangın merdiveninin altında, metal kolunu yağmurdan koruyarak bekliyor.',
+      s.flags.huntVariant
+        ? '"Hâlâ kendi yüzüne bakabiliyor musun?" diyor. "Varyantın bu şehirde. Karar hâlâ senin. Ben sadece tetikteyim."'
+        : '"Doom’un ajanı senin yüzünü taşımaya devam ediyor," diyor. "İstersen bu gece onu birlikte buluruz. İstemezsen, ben yalnız giderim. İkisi de kötü."'
+    ],
+    choices:[
+      {t:'Kanalı açık tut. Onunla ava çık.', tag:'YÜKSEK RİSK', fx:s=>{ s.cesaret+=1; s.zeka+=1; s.flags.huntVariant=true; addAlly('bucky'); addItem('Taktik Telsiz'); if(!s.queue.includes('X:variant')) s.queue.splice(s.step,0,'X:variant'); return 'Sana telsizi bir kez daha fırlatıyor, sende varsa bile. "Benden önce ateş etme. Ve ona bakarken kendini görme." Merdivenler ikinizi de yutuyor.'; }},
+      {t:'"Onu öldürme. Konuşacağız."', tag:'MERHAMET', fx:s=>{ s.merhamet+=2; s.flags.variantKnown=true; addAlly('bucky'); return 'Bucky uzun süre susuyor. Metal parmaklar telsizin kenarında bir kez tıklıyor. "Konuşmak, ateş etmekten uzun sürer," diyor. "Ama senin yüzün. Senin sözün."'; }},
+      {t:'"Bu senin savaşın. Ben sivillere bakacağım."', tag:'DÜŞÜK RİSK', fx:s=>{ s.civilians+=8; s.merhamet+=1; addAlly('bucky'); return 'Başını sallıyor, neredeyse rahatlamış. "İyi. Biri baksın. Ben bakmayı unutuyorum." Karanlığın içine giriyor ve bir daha, bu sahnede, arkasına dönmüyor.'; }},
+    ]
+  }),
+  ff:s=>({
+    char:'ff', title:'Ölçüm Kaçıyor',
+    text:[
+      'Krom araç alçaktan, neredeyse çatılara sürtünerek geri geliyor. Reed’in cihazı bu sefer daha yüksek ötüyor. Sue’nun kalkanı, meydanın üstünde, ince çatlaklar halinde parlıyor.',
+      s.flags.anchor
+        ? '"Çapa tutuyor," diyor Reed, sevinçten çok korkuyla. "Ama sen yoruluyorsun. Dünya senin nabzına göre ayarlandı. Nabzın düşerse dünya da düşer."'
+        : '"Hâlâ bir çapaya ihtiyacımız var," diyor Reed. "Ya da Sue kalkanı genişletir ve biz bu şehri bir saat daha idare ederiz. İkisi birden olmuyor. Johnny ikisinin de havalı olduğunu söylüyor. Johnny yanılıyor."'
+    ],
+    choices:[
+      {t:'Çapa ol. Ya da çapa olarak kal.', tag:'YÜKSEK RİSK', fx:s=>{ s.flags.anchor=true; s.zeka+=1; s.chaos-=10; addAlly('ff'); hurt(16); return 'Cihaz ikinci kez göğsüne kilitleniyor. Şarkı bu sefer daha alçak. Sue alnındaki teri siliyor ve hiçbir şey söylemiyor; söyleyecek bir şey, bazen, bir elin omzunda kalmasıdır.'; }},
+      {t:'Sue’dan kalkanı genişletmesini iste.', tag:'MERHAMET', fx:s=>{ s.merhamet+=2; s.civilians+=14; addAlly('ff'); return 'Sue gülümsüyor, yorgun. Kubbe bir sokak daha büyüyor. İçeride bir çocuk yağmura şaşırıyor, çünkü yağmur cama çarpıp kayıyor. Ben, çok dikkatli, senin sırtına bir kez daha dokunuyor.'; }},
+      {t:'Johnny’yi Doom robotlarının üstüne yolla.', tag:'SAVAŞ', fx:s=>{ s.cesaret+=1; s.doomAtt+=1; addAlly('ff'); hurt(6); return 'Johnny havaya bir güneş çiziyor ve robot sırası bir anlığına dağılıyor. Ceketinin kolu yine tutuşuyor. Ben söndürüyor, homurdanıyor, sana yeni bir taş parçası tutuşturuyor. "Fırlatırsın," diyor. "Gerekirse."'; }},
+    ]
+  }),
+  doom:s=>({
+    char:'doom', doom:true, title:'İkinci Bakış',
+    text:[
+      'Sesler yine kesiliyor, ama bu sefer sadece senin sokağında. Doctor Doom, ordusuz, pelerinin kenarı kurum kurum, enkazın üstünde değil; yanında.',
+      s.flags.defiedDoom
+        ? '"Taş hâlâ yerde," diyor. "Cesaretin de. İkisi de Doom’un ilgisini çeker. İkincisi daha tehlikeli."'
+        : s.flags.kneeled
+          ? 'Alnındaki yeşil mühür, sen düşünmeden, onun ritmine göre atıyor. "Mühür duruyor. Şimdi bir iş var. Küçük. Ve geri alınamaz."'
+          : '"Hâlâ aynı dakikada ölmemişsin," diyor. "Bütün dallarda ölüyorsun. Burada değil. Bu, Doom’u rahatsız ediyor. Rahatsızlık, Doom’un nadiren izin verdiği bir duygudur."'
+    ],
+    choices:[
+      {t:'"Asıl planın ne? Budamak değil."', tag:'ZEKA', fx:s=>{ s.zeka+=1; s.doomAtt+=2; s.flags.knowsDoomPlan=true; return '"Bir dünyayı kurtarmak," diyor. "Diğerlerini yakmak, bahçıvanlıktır. Kurtarılan dünya ise bir tahttır." Seni bir saniye fazla izliyor. "Bunu soran çok az kişi hayatta kaldı. Sen hâlâ konuşuyorsun."'; }},
+      {t:'Diz çök. İşi kabul et.', tag:'ANLAŞMA', fx:s=>{ s.doomAtt+=3; s.flags.kneeled=true; s.merhamet-=1; addItem('Latveria Mührü'); return '"Akıllıca. İkinci kez de akıllıca." Eldivenli parmak alnına değiyor. Mühür derinleşiyor. Sırtın yine buz. Bir koordinat, kimse söylemeden, aklına kazınıyor.'; }},
+      {t:'Bir adım geri atma.', tag:'ÖLÜMCÜL', fx:s=>{ s.cesaret+=2; s.doomAtt+=2; s.flags.defiedDoom=true; if(risky(.35)){ hurt(24,'kul'); return 'Doom elini kaldırıyor ve indiriyor. Tam değil. "İnat," diyor, "bir erdem olabilir. Doom buna henüz karar vermedi." Kaburgaların kararını çoktan vermiş.'; } return 'Olduğun yerde duruyorsun. Maskenin ardından alçak bir ses, gülmeye yakın. "İkinci kez. Bunu bir dosyaya yazacağım. Dosyanın kapağında senin adın olacak."'; }},
+    ]
+  }),
+};
+function crossScene(s){
+  const a=s.primary, b=s.secondary, A=CHARS[a], B=CHARS[b];
+  const WANT={
+    thor:'çatlağı yıldırımla kapatmak istiyor',
+    loki:'kendine, başkasına açılmayan bir kapı istiyor',
+    spidey:'önce aşağıdakileri çıkarmak istiyor',
+    strange:'tek bir dalı sağ bırakıp diğerini kapatmak istiyor',
+    steve:'kimseyi geride bırakmadan bir hat kurmak istiyor',
+    bucky:'Doom’un ajanını bu gece bitirmek istiyor',
+    ff:'seni çapa yapıp dünyayı kilitlemek istiyor',
+    doom:'bu dalı budayıp seni yanında tutmak istiyor',
+  };
+  return {
+    doom:a==='doom'||b==='doom', title:'Aynı Sokak',
+    text:[
+      `${s.loc.landmark} altında iki kişi aynı anda duruyor. ${A.name}. ${B.name}. İkisi de seni tanıyor.`,
+      `${A.name} ${WANT[a]}. ${B.name} ${WANT[b]}. İkisi birden olmuyor.`,
+      (s.allies.includes(a)||s.allies.includes(b))
+        ? 'Bu gece birine zaten bir şey verdin. Şimdi vereceğin şey, ötekini kaybettirebilir.'
+        : 'Henüz ikisine de ait değilsin. Bu, seçmenin en pahalı anı.'
+    ],
+    choices:[
+      {t:`${A.name} ile dur.`, tag:'BAĞ', fx:s2=>{ addAlly(a); s2.flags.favored=a; s2.bond[a]=(s2.bond[a]||0)+2; s2.bond[b]=(s2.bond[b]||0)-1; s2.cesaret+=1; if(a==='doom'){ s2.doomAtt+=2; s2.flags.kneeled=true; } s2.flags.snubbed=b; return `${A.name} yanında kalıyor. ${B.name} bir saniye fazla bakıyor, sonra sokağı sana bırakıyor. Bu gece kiminle yürüdüğün artık kayıtlı.`; }},
+      {t:`${B.name} ile dur.`, tag:'BAĞ', fx:s2=>{ addAlly(b); s2.flags.favored=b; s2.bond[b]=(s2.bond[b]||0)+2; s2.bond[a]=(s2.bond[a]||0)-1; s2.cesaret+=1; if(b==='doom'){ s2.doomAtt+=2; s2.flags.kneeled=true; } s2.flags.snubbed=a; return `${B.name} bir adım öne çıkıyor. ${A.name} itiraz etmiyor; itiraz edecek zaman, bu gökyüzünde kalmadı. Seçimin ikisinin de yüzünde yazılı.`; }},
+      {t:'İkisinin de arasına girme. İnsanları sen çıkar.', tag:'MERHAMET', fx:s2=>{ s2.merhamet+=2; s2.civilians+=8; s2.flags.favored='people'; s2.chaos+=4; if(risky(.28)) hurt(14,'kul'); return 'İkisine de bakmıyorsun. Kalabalığa bakıyorsun. Biri homurdanıyor, biri susuyor, ikisi de bir anlığına seni takip ediyor. Emir aldıkları için değil. Utandıkları için.'; }},
+    ]
+  };
+}
+
+/* ---------- FATE RESOLVER (tüm seçimlerin toplamı) ---------- */
+function buildReasons(s, ending, stance){
+  const out = [];
+  if(s.flags.mark) out.push('İlk sahnede çatlağa yaklaştın; avucundaki yeşil işaret bütün gece nabız attı.');
+  if(s.flags.destroyedWorld) out.push('Karşı dünyayı feda ederek kolu çektin — bu karar bütün gecenin ağırlığını değiştirdi.');
+  if(s.flags.thirdWay) out.push('İki dünyayı da yok etmeyi reddedip cihazı yeniden programladın.');
+  if(s.flags.kneeled) out.push('Doom’un önünde diz çöktün; Latveria mührü seni ona bağladı.');
+  if(s.flags.defiedDoom) out.push('Doom’un karşısında geri adım atmadın ve ona meydan okudun.');
+  if(s.flags.knowsDoomPlan) out.push('Doom’un asıl amacını — dünyaları bir taht uğruna budadığını — öğrendin.');
+  if(s.flags.strangeWarning) out.push('Strange’in uyarısını sakladın: maskeye değil, ellerine baktın.');
+  if(s.flags.rememberedPeter) out.push('Kimsenin hatırlamadığı Spider-Man’in adını hatırladın.');
+  if(s.flags.anchor) out.push('Reed’in cihazına bağlanıp bu dünyanın çapası oldun.');
+  if(s.flags.mirror) out.push('Strange’den Ayna Boyutu mührünü aldın.');
+  if(s.flags.worthy) out.push('Thor’un baltasındaki rünler bir saniyeliğine senin için parladı.');
+  if(s.flags.lokiFriend) out.push('Loki’nin yorgunluğunu gördün; aranızda çıkarsız bir bağ kuruldu.');
+  else if(s.flags.lokiDeal && !s.flags.lokiRespect && !s.flags.lokiDebt) out.push('Loki ile bedelini sormadan anlaşma yaptın.');
+  if(s.flags.savedVariant) out.push('Kendi varyantını vurmak yerine onu ikna ettin.');
+  else if(s.flags.swapped) out.push('Varyantının yerini alıp Doom’un kanalına sızdın.');
+  if(s.flags.steveWisdom || s.flags.shieldHint) out.push('Steve’le kimseyi geride bırakmama sözünü paylaştın.');
+  if(s.flags.favored==='people') out.push('Kesişme anında kahramanları değil, sokaktaki insanları seçtin.');
+  else if(s.flags.favored && CHARS[s.flags.favored]) out.push(`Aynı sokakta ${CHARS[s.flags.favored].name} ile durmayı seçtin.`);
+  if(s.civilians>=20) out.push(`Gece boyunca ${s.civilians} sivili kurtardın.`);
+  if(s.selfish>=2) out.push(`Gece boyunca ${s.selfish} kez yalnızca kendi kurtuluşunu önceledin.`);
+  if(s.chaos>=85) out.push(`İnkürsiyon %${Math.round(s.chaos)} seviyesine ulaştı; dalın dengesi kalmadı.`);
+  if(s.hp<=0) out.push(`Üst üste aldığın yaralarla ${s.sceneNo}. sahnede canın tükendi.`);
+  else if(s.hp<=22) out.push(`Son ana yalnızca ${s.hp} canla, ağır yaralı ulaştın.`);
+  if(stance==='stand') out.push('Son anda geri çekilmedin; cephede kaldın.');
+  else if(stance==='read') out.push('Son anda savaşmak yerine çatlağı ve Doom’u okudun.');
+  else if(stance==='survive') out.push('Son anda ne pahasına olursa olsun hayatta kalmayı seçtin.');
+  if(!out.length) out.push(`Gece boyunca verdiğin ${s.history.length} karar bu dalın kaderini çizdi.`);
+  return out.slice(0,5);
+}
+
+const BRIDGE = {
+  zeroPoint:()=>'Başını kaldırıyorsun; gökyüzünün, çatlağın ve camın ötesine — bu satırları okuyan gözlere — bakıyorsun. Bu gece fark ettiğin her ayrıntı tek bir noktada birleşiyor.',
+  variable:()=>'Avucundaki yeşil çizgi, çatlağın kenarıyla aynı ritimde nabız atıyor. Bu gece taşıdığın bütün anomaliler bir araya geliyor ve Doom ilk kez bir adım geri çekiliyor.',
+  shieldHeir:()=>'Geri adım atmıyorsun. Steve yanında, tek kelime etmeden başını sallıyor. Bütün gece kimseyi geride bırakmaman boşuna değildi.',
+  underMask:()=>'Maskesine değil, ellerine bakıyorsun. Titriyorlar. Bu gece topladığın bütün parçalar yerli yerine oturuyor; elini maskeye uzattığında Doom geri çekilmiyor.',
+  erased:()=>'İnkürsiyon artık durdurulamıyor. Bu gece ertelediğin her çatlak, aynı anda kapanmak üzere üstünüze eğiliyor.',
+  lokiBetrayal:()=>'Cebindeki yeşil anahtar soğuyor. Loki’yle yaptığın yarım anlaşmanın bedeli tam şimdi, en yanlış saniyede tahsil ediliyor.',
+  lastStand:()=>'Yaraların ağır, ama bu gece kurtardığın insanlar hâlâ arkanda. Son bir adım daha atıyorsun; düşsen de geçit açık kalacak.',
+  doomJudgment:()=>'Doom seni ve bu gece ardında bıraktığın izi tartıyor. Yanında seni tutacak bir güç de yok, ona yarayacak bir itaat de. Elini kaldırıyor.',
+  kul:()=>'Ayakların artık taşımıyor. Bütün gece biriken yaralar ve çatlağın hızı tam bu saniyede seni yakalıyor.',
+  winnerLoses:()=>'Daha önce çektiğin o kolun yankısı hâlâ avuçlarında. Cihaz yeniden uğulduyor; bu gece verdiğin o geri dönülmez karar son sözü söylüyor.',
+  doomEnvoy:()=>'Doom uzun süre sessiz kalıyor; gece boyunca attığın her soğukkanlı adımı biliyor. Sonra eldivenli elini sana doğru uzatıyor.',
+  fifthMember:()=>'Reed’in cihazı göğsünde yeniden kilitleniyor. Bütün gece kurduğun bağ tutuyor ve evren, bir anlığına, senin kalp atışına göre ayarlanıyor.',
+  asgard:()=>'Gök gürültüsü tam üstünüzde patlıyor. Thor seni belinden kavrayıp baltasını gökyüzüne kaldırıyor: "Bu gece hakkını verdin, ölümlü!"',
+  neighborhood:()=>'Spider-Man yanına iniyor. Bu gece kurduğun bağ seni burada tutuyor. "Gitmiyor musun?" diye soruyor. İkiniz de cevabı zaten biliyorsunuz.',
+  winterSecret:()=>'Bucky bileğini kavrıyor. Bu gece aranızda kalan sırlar sizi aynı karanlık geçide çekiyor: "Benimle kal. Yerini bilirim."',
+  mirror:()=>'Cebindeki mühür cam gibi çatlıyor. Strange’in açtığı gümüş kapı, bu gece yaptığın seçimlerin bedeli olarak tam önünde beliriyor.',
+  timeLoop:()=>'Yeşil anahtar sen dokunmadan dönüyor. Loki’yle bu gece kurduğun denge, sana sonsuzluk değil ama yeni bir dakika açıyor.',
+  shelterHero:()=>'Kalabalık senin sesini tanıyor. Bu gece kurtardığın herkes son portala doğru akıyor; sırtında yeşil ışığın sıcağıyla yolu açık tutuyorsun.',
+  recruited:s=>`Doom elini kaldırıyor ama yalnız değilsin: ${s.allies.length?listTR(allyNames())+' önüne geçiyor':'bu gece kurduğun hat seni tutuyor'}. Doom ilk kez hesabını yeniden yapıyor.`,
+  fugitive:()=>'Bütün gece tek bir şeye tutundun: ayakta kalmaya. Dünya arkanda çökerken karanlık bir ara sokağa dalıyor ve bir kez olsun dönüp bakmıyorsun.',
+};
+
+function resolveFate(s, stance){
+  s.flags.finalStance = stance;
+  const A = s.allies;
+  const b = k => s.bond[k] || 0;
+  let ending = null;
+
+  // 1. Kesin çöküş / bedel koşulları (tüm gecenin birikimi)
+  if(s.chaos >= 88 && !s.flags.anchor && !s.flags.thirdWay && !s.flags.thorGuard && !s.flags.mirror){
+    ending = 'erased';
+  } else if(s.flags.lokiDeal && !s.flags.lokiFriend && !s.flags.lokiRespect && !s.flags.lokiDebt && (s.flags.favored==='loki' || stance==='survive' || s.merhamet<=3)){
+    ending = 'lokiBetrayal';
+  } else if(s.hp <= 22 && stance === 'stand' && (s.civilians >= 14 || s.cesaret >= 5) && A.length < 2){
+    ending = 'lastStand';
+  } else if(s.hp <= 15 && A.length === 0 && stance === 'survive' && s.luck < 2){
+    ending = 'kul';
+  } else if(s.doomAtt >= 3 && !s.flags.kneeled && !s.flags.swapped && A.length === 0 && s.cesaret < 6 && !(s.flags.knowsDoomPlan && s.flags.strangeWarning)){
+    ending = 'doomJudgment';
+  }
+
+  // 2. Gizli sonlar (birden fazla sahnedeki seçimlerin birleşimiyle açılır)
+  if(!ending){
+    if(s.twist==='experiment' && (stance==='read' || s.zeka>=5) && (s.truths>=2 || s.flags.mark || s.flags.echo || s.flags.minute)){
+      ending = 'zeroPoint';
+    } else if(s.flags.mark && (s.flags.echo || s.flags.rememberedPeter || s.flags.lokiFriend || s.flags.pruned || s.flags.minute || s.flags.thirdWay) && (stance==='read' || s.zeka>=5 || s.truths>=3)){
+      ending = 'variable';
+    } else if(A.includes('steve') && (s.flags.steveWisdom || s.flags.shieldHint) && s.merhamet>=6 && s.cesaret>=5 && s.selfish===0 && stance!=='survive'){
+      ending = 'shieldHeir';
+    } else if(!s.flags.kneeled && s.doomAtt>=4 && (s.flags.defiedDoom || (s.flags.knowsDoomPlan && s.flags.strangeWarning) || (s.twist==='mask' && s.zeka>=4)) && stance!=='survive'){
+      ending = 'underMask';
+    }
+  }
+
+  // 3. Hayatta kalma / belirsiz sonlar: bütün gece biriken ağırlıklar yarışır
+  if(!ending){
+    const sc = {};
+    if(s.flags.destroyedWorld){
+      sc.winnerLoses = 52 + s.selfish*5 + (stance==='survive'?12:stance==='read'?6:0) - (s.flags.kneeled?16:0);
+    }
+    if(s.flags.kneeled || s.flags.swapped || (s.doomAtt>=4 && (s.merhamet<=3 || s.flags.favored==='doom' || s.selfish>=2))){
+      sc.doomEnvoy = 28 + s.doomAtt*5 + (s.flags.kneeled?22:0) + (s.flags.swapped?14:0) + (s.flags.favored==='doom'?16:0) + (s.merhamet<=3?10:0) + (stance==='survive'?8:0);
+    }
+    if(A.includes('ff') || s.flags.anchor){
+      if(s.hp <= 15 && s.flags.anchor && stance==='stand'){
+        sc.lastStand = 90;
+      } else {
+        sc.fifthMember = 20 + (s.flags.anchor?24:0) + (s.flags.favored==='ff'?18:0) + b('ff')*6 + s.zeka*2 + (stance==='read'?8:stance==='stand'?4:-6);
+      }
+    }
+    if(A.includes('thor')){
+      sc.asgard = 20 + (s.flags.favored==='thor'?18:0) + (s.flags.worthy?16:0) + (s.flags.thorGuard?10:0) + (s.items.includes('Bifrost Kıvılcımı')?10:0) + b('thor')*6 + s.cesaret*2 + (stance==='stand'?6:0);
+    }
+    if(A.includes('spidey')){
+      sc.neighborhood = 20 + (s.flags.favored==='spidey'?18:0) + (s.flags.rememberedPeter?16:0) + b('spidey')*6 + s.merhamet*2 + Math.min(10, Math.floor(s.civilians/4)) + (stance==='stand'?6:0);
+    }
+    if(A.includes('bucky')){
+      sc.winterSecret = 20 + (s.flags.favored==='bucky'?18:0) + (s.flags.savedVariant?16:0) + (s.flags.swapped?12:0) + (s.flags.variantDown?10:0) + (s.flags.variantKnown?6:0) + b('bucky')*6 + (stance==='survive'?6:stance==='read'?4:0);
+    }
+    if(A.includes('strange') || s.flags.mirror){
+      sc.mirror = 18 + (s.flags.mirror?22:0) + (s.flags.favored==='strange'?16:0) + b('strange')*6 + s.zeka*2 + (stance==='read'?8:stance==='survive'?6:-4);
+    }
+    if((s.flags.lokiDeal || A.includes('loki')) && (s.flags.lokiFriend || s.flags.lokiRespect || s.flags.lokiDebt || s.flags.minute)){
+      sc.timeLoop = 20 + (s.flags.favored==='loki'?18:0) + (s.flags.lokiFriend?16:0) + (s.flags.lokiDebt?12:0) + (s.flags.lokiRespect?10:0) + (s.flags.minute?10:0) + b('loki')*6 + (stance==='read'?6:0);
+    }
+    if(s.civilians >= 14 || s.flags.favored === 'people'){
+      sc.shelterHero = 18 + Math.min(28, s.civilians*0.9) + s.merhamet*3 + (s.flags.favored==='people'?24:0) + (s.flags.leaderRedeemed?10:0) + (s.flags.betrayalExposed?8:0) + (s.flags.savedChild?8:0) - s.selfish*8 + (stance==='stand'?8:-6);
+    }
+    if(A.length >= 2 || (A.length >= 1 && s.cesaret >= 5)){
+      sc.recruited = 20 + A.length*9 + s.cesaret*3 + s.zeka*1.5 + (s.flags.favored && s.flags.favored!=='doom' && s.flags.favored!=='people'?4:0) - s.selfish*6 + (stance==='stand'?10:0);
+    }
+    sc.fugitive = 16 + s.selfish*12 + (A.length===0?22:0) + (s.flags.leftShelter?14:0) + (s.items.includes('Varyant Pusulası')?10:0) + s.luck*3 - Math.min(18, s.civilians*0.5) + (stance==='survive'?16:-8);
+
+    ending = Object.entries(sc).sort((a,b)=>b[1]-a[1])[0][0];
+  }
+
+  s.reasons = buildReasons(s, ending, stance);
+  return { text: BRIDGE[ending](s), ending };
+}
+
+/* ---------- FINALE ---------- */
+SC.finale = s => {
+  const A = s.allies;
+  let doomLine;
+  if(s.met.includes('doom')){
+    doomLine = s.flags.defiedDoom ? '"Taş atan ölümlü," diyor. "Seni unutmadım."' : s.flags.kneeled ? '"Diz çöken," diyor. "Sana bir kez daha soracağım."' : '"Soru soran," diyor. "Cevabını şimdi göreceksin."';
+  } else {
+    doomLine = 'Kalabalığın üstünden süzülüyor, duruyor ve yüzlerce insanın arasından tam olarak sana bakıyor.';
+  }
+  const text = [
+    `Saat ${rnd(0,3)}.${String(rnd(10,59))}. ${s.loc.name} üzerindeki gökyüzü artık bir gökyüzü değil. Çatlak kenarlarından içeri doğru kıvrılıyor; öbür tarafta yüzlerce dünya, aynı anda ve sessizce yanıyor.`,
+    `Ve o geliyor. Yeşil pelerin, demir maske. Kıyamet Günü’nün sahibi. ${doomLine}`,
+    {twist: TWISTS[s.twist].text(s)},
+    A.length ? `Yanında: ${listTR(allyNames())}.` : 'Yanında kimse yok. Sadece sen, cebindekiler ve verdiğin kararlar.',
+    '"Bu dal bitti," diyor Doom. "Ama bu gece yaptığın her şey hâlâ havada asılı. Son bir adımın var — gerisini şimdiye kadar seçtiklerin belirleyecek."'
+  ];
+  if(s.flags.favored==='people') text.splice(4,0,'İki kahramanın arasında kalabalığı seçtin. İkisi de gördü. İkisi de bunu unutmayacak.');
+  else if(s.flags.favored && CHARS[s.flags.favored]) text.splice(4,0,`${CHARS[s.flags.favored].name} diğerlerinden yarım adım önde. Bu gece onunla yürümeyi seçtin.`);
+  const ch = [
+    {t:'İleri adım at. Kimseyi geride bırakma.', tag:'DİRENİŞ', fx:s2=>{ s2.cesaret+=1; s2.merhamet+=1; return resolveFate(s2,'stand'); }},
+    {t:'Dur ve izle. Çatlağın ve Doom’un açığını oku.', tag:'SEZGİ', fx:s2=>{ s2.zeka+=2; s2.truths+=1; return resolveFate(s2,'read'); }},
+    {t:'Kendini ve elindekileri kurtar. Ne pahasına olursa olsun.', tag:'HAYATTA KAL', fx:s2=>{ s2.chaos+=4; s2.selfish+=1; return resolveFate(s2,'survive'); }},
+  ];
+  return { doom:true, title:'Kıyamet Günü', text, choices:ch, finale:true };
+};
+
+/* ================= ENDINGS ================= */
+const ENDINGS = {
+  kul:{title:'Kül Olmak', type:'ÖLÜM', rarity:'Yaygın', text:s=>[
+    `${s.loc.name} üzerindeki çatlak bir kez daha nefes aldı ve sen o nefesin içinde kayboldun. Kayıtlar seni "${s.job.name}, ${s.uni.name}" olarak not etti. Sonra kayıtlar da silindi.`,
+    'Çoklu evrende sayısız sen var. Bu, onlardan biriydi. Belki bir sonraki daha hızlı koşar. Belki daha yavaş. Belki ikisi de yetmez.']},
+  doomJudgment:{title:'Doom’un Hükmü', type:'ÖLÜM', rarity:'Yaygın', text:s=>[
+    'Doom elini kaldırdı. Acı yoktu; sadece yeşil bir ışık ve kusursuz bir sessizlik vardı.',
+    `"Gereksiz," dedi. Çoklu evrenin en kesin kararlarından biri, seni bir dipnot olarak bile kaydetmedi. ${s.flags.defiedDoom?'Ama taşın çarptığı yerde, maskede, minicik bir çizik kaldı. Doom onu hiç tamir ettirmedi.':''}`]},
+  lokiBetrayal:{title:'Yanlış Güven', type:'ÖLÜM', rarity:'Nadir', text:s=>[
+    'Kapı gerçekti. Sadece senin için değildi.',
+    'Sen yeşil ışığa adım atarken Loki arkandan baktı ve bir an, yalnızca bir an, üzgün göründü. "Hikâyelerin bir bedeli var," dedi. Bu sefer bedel sendin.']},
+  lastStand:{title:'Son Siper', type:'ÖLÜM', rarity:'Nadir', text:s=>[
+    `Sen bir kahraman değildin. Ama ${s.loc.landmark} önündeki o son dakikada kahramanların yaptığını yaptın: geri adım atmadın.`,
+    `${Math.max(s.civilians,3)} kişi senin açtığın yoldan geçti. Adını bilen olmayacak. Bu, adının bir anlamı olmadığı demek değil.`]},
+  erased:{title:'Sessiz Silinme', type:'ÖLÜM', rarity:'Nadir', text:s=>[
+    `İnkürsiyon tamamlandı. ${s.uni.name}, öbür dünyaya dokundu ve iki dünya bir sabun köpüğü kadar sessizce, birlikte söndü.`,
+    'Ne patlama oldu ne çığlık. Sadece, bir sonraki saniye, hiç var olmamıştın. Bu dalda zaman yetmedi; seçimlerin, dünyanın kendisinden daha yavaştı.']},
+  shelterHero:{title:'Sığınağın Kalbi', type:'HAYATTA', rarity:'Nadir', text:s=>[
+    `Son portal kapanmadan önce ${s.civilians+40} kişiyi geçirdin. Son geçen sendin; sırtında Doom’un ışığından kalma bir yanık iziyle.`,
+    'Yeni dünyada, yabancı bir gökyüzünün altında insanlar sana adınla değil, "yolu bilen" diye sesleniyor. Bu isim hoşuna gidiyor. Kendi adından daha çok.']},
+  fugitive:{title:'Kaçak', type:'HAYATTA', rarity:'Yaygın', text:s=>[
+    'Arkana bakmadın. Bu seni kurtardı.',
+    `Şimdi başka bir dalda, ${s.loc.name} gibi görünen ama olmayan bir şehirde yaşıyorsun. Geceleri bazen yanan bir gökyüzünün sesiyle uyanıyorsun. Hayattasın. Bazı geceler bu yetiyor. Bazı geceler yetmiyor.`]},
+  recruited:{title:'Kayıt Dosyası: Yedek', type:'HAYATTA', rarity:'Nadir', text:s=>[
+    `Doom’un karşısında durdun ve yalnız değildin. ${s.allies.length?listTR(allyNames())+' seninle birlikte durdu.':'Gökyüzünden inen biri, kim olduğunu hiç söylemeden yanına geldi.'} Doom geri çekildi. Kaybetmedi; geri çekildi. Arada fark var ve bunu herkes biliyor.`,
+    'Bir hafta sonra adın küçük bir dosyaya yazıldı: <em>"Sivil destek. Güvenilir. Panik yapmıyor."</em> Avengers’ın yedek listesi. Bir gün telefonun çalacak.']},
+  doomEnvoy:{title:'Latveria’nın Elçisi', type:'HAYATTA', rarity:'Nadir', text:s=>[
+    'Diz çöktün ve Doom seni kaldırdı.',
+    `Artık yeşil bir pelerin taşıyorsun. Senin sesinle konuşan dünyalar onun gölgesinde hayatta kalıyor. ${s.twist==='chosen'?'Doom seni saklamak istemişti; şimdi saklandığın yer onun yanı.':'Doom seni tuhaf bir şefkatle yanında tutuyor; bir koleksiyoncunun nadir bir parçayı tuttuğu gibi.'} Hayattasın. Güvendesin. Bir daha asla tamamen sen değilsin.`]},
+  timeLoop:{title:'Kayıp Dakika', type:'BELİRSİZ', rarity:'Nadir', text:s=>[
+    'Anahtarı çevirdin. Kapı açıldı ve seni bir dakika öncesine götürdü. Sonra yine bir dakika öncesine.',
+    `Loki sana sonsuzluk vermedi; bir dakika verdi, durmadan. Ama o dakikanın içinde, her seferinde, bir kişiyi daha kurtarmayı öğreniyorsun. ${s.flags.lokiFriend?'Bazen bir döngünün sonunda Loki yanına oturup sana bir hikâye anlatıyor. Bu onun teşekkür etme şekli.':'Loki’nin seni neden buraya koyduğunu hâlâ bilmiyorsun. Bir hediye mi, bir hapishane mi?'}`]},
+  asgard:{title:'Yeni Asgard Sürgünü', type:'HAYATTA', rarity:'Nadir', text:s=>[
+    'Bifrost seni bir renk çığlığı gibi taşıdı. Yeni Asgard’ın soğuk limanında Thor sana bir balta değil, bir kürek verdi: "Burada herkes balık tutar. Kahramanlar da."',
+    s.flags.worthy ? 'Ama Thor’un baltası geceleri, kimse bakmazken, senin kapına doğru hafifçe titriyor.' : 'Akşamları uzun masalarda, sana hiç yaşamadığın savaşları anlatıyorlar. Her seferinde biraz daha abartıyorlar. Sen itiraz etmiyorsun.']},
+  fifthMember:{title:'Beşinci Üye', type:'HAYATTA', rarity:'Çok Nadir', text:s=>[
+    'Cihaz seni dünyana kilitledi ve dünyan ilk kez kıpırdamadı. İnkürsiyon duraksadı. Reed buna "istatistiksel bir mucize" dedi. Ben buna "inatçılık" dedi.',
+    'Artık krom bir aracın arka koltuğunda, dört kişinin arasında senin de bir yerin var. Ve üniformanda, kimsenin açıklayamadığı bir 5 rakamı duruyor.']},
+  winterSecret:{title:'Kış Askerinin Sırrı', type:'HAYATTA', rarity:'Nadir', text:s=>[
+    s.flags.savedVariant ? 'Varyantın şimdi başka bir şehirde, başka bir isimle yaşıyor. Bunu yalnızca sen ve Bucky biliyorsunuz.' :
+    s.flags.swapped ? 'Doom’un kayıtlarında hâlâ sadık bir ajan olarak görünüyorsun. Bucky seni bu görüntünün içinde saklıyor; bir gün işe yarayacak.' :
+    s.flags.variantDown ? 'Bucky varyantının dosyasını yaktı. "Kimse bilmeyecek," dedi. Senin unutmana izin vermiyor ama başkasının hatırlamasına da.' :
+    'Bucky seni kaosun içinden, sadece onun bildiği yollardan çıkardı. Kimse nereye gittiğinizi bilmiyor.',
+    '"Bazen birinin yüzünü taşımak onun olmak demek değildir," dedi. "Bunu bilirim." Aranızda artık bir sır var. Bucky sırları iyi saklar.']},
+  neighborhood:{title:'Mahalle Bekçisi', type:'HAYATTA', rarity:'Nadir', text:s=>[
+    `Gitmedin. ${s.loc.name} sokaklarında son ana kadar kaldın; ağ iplikleri, el fenerleri ve inatla.`,
+    `Sabah olduğunda çatlak kapanmıştı. Kimse nasıl olduğunu bilmiyor. Spider-Man biliyor ama kimse onu hatırlamıyor. ${s.flags.rememberedPeter?'Sen hatırlıyorsun. Her cuma, aynı çatıda, ona bir sandviç bırakıyorsun.':'Sen de hatırlamıyorsun aslında. Sadece çatılara bakınca neden gülümsediğini bilmiyorsun.'}`]},
+  winnerLoses:{title:'Kazanan Kaybeder', type:'HAYATTA', rarity:'Nadir', text:s=>[
+    'Kolu bir kez daha çektin. Doom’un dünyası, karşı dünya ve aradaki her şey sessizce söndü.',
+    'Senin dünyan yaşıyor. Herkes sana teşekkür ediyor. Kimse sönen milyarları sormuyor. Sen her gece soruyorsun. Doom’un neden gülümsediğini artık anlıyorsun; ve bu seni korkutuyor.']},
+  mirror:{title:'Ayna Boyutu Mahkûmu', type:'BELİRSİZ', rarity:'Nadir', text:s=>[
+    'Ayna Boyutu’nda hiçbir şey yanmıyor. Hiçbir şey değişmiyor da.',
+    `Gerçek dünyayı bir camın ardından izliyorsun: ${s.loc.name} iyileşiyor, yeniden kuruluyor, seni unutuyor. Strange bir gün seni çıkaracağına söz verdi. Burada zaman olmadığı için o gün hep yarın.`]},
+  variable:{title:'Sen Bir Değişkensin', type:'GİZLİ', rarity:'Gizli', text:s=>[
+    'Çatlağa dokunduğun anda anladın: Doom’un aradığı istatistiksel hata sendin. Bütün evrenlerde aynı dakikada ölen kişi burada ölmediği için çoklu evren bu dalda dikiş yerini kaybetmişti.',
+    'Elini çektiğinde çatlak seninle birlikte kapandı. Artık hiçbir evrene ait değilsin. Tam da bu yüzden, hepsine girebilirsin.']},
+  shieldHeir:{title:'Kalkanın Varisi', type:'GİZLİ', rarity:'Gizli', text:s=>[
+    'Savaşın sonunda Steve, enkazın içinden bir şey çıkardı: çizik, yuvarlak, ağır. Bu evrenin kalkanı.',
+    '"Bunu birine vermem gerektiğini söylemiştim," dedi. "Süper asker olması gerekmiyor. Sadece kimi geride bırakmayacağını bilmesi gerekiyor." Kalkanı taşıyamayacak kadar ağır buldun. O da gülümsedi: "İlk günüm de öyleydi."']},
+  underMask:{title:'Maskenin Altında', type:'GİZLİ', rarity:'Gizli', text:s=>[
+    'Ellerine baktın, maskesine değil. Maskeye uzandığında Doom izin verdi.',
+    'Altındaki yüzü gördün. Kim olduğunu kimseye söylemeyeceksin; çünkü o yüzü görünce Doom’un neden bütün evrenleri yaktığını anladın ve bir an, yalnızca bir an, ona hak verdin. Doom seni bıraktı. Bir tanığa ihtiyacı vardı.']},
+  zeroPoint:{title:'Sıfır Nokta', type:'GİZLİ', rarity:'Efsanevi', text:s=>[
+    'Gözlemciye baktın. Ekranın öbür tarafına. Doom da baktı. "Demek sensin," dedi; sana değil, sana bakan kişiye.',
+    'Protokol K-616 burada sona eriyor. Bu deneydeki denek sen değildin. Seçimleri izleyen, ölümleri sayan ve bir sonraki evreni merakla bekleyen kişiydi denek: bu satırları okuyan kişi. Sonuç: <b>Hayatta. Şimdilik.</b>']},
+};
+const ENDING_ORDER = ['kul','doomJudgment','lokiBetrayal','lastStand','erased','fugitive','shelterHero','recruited','doomEnvoy','asgard','fifthMember','winterSecret','neighborhood','winnerLoses','timeLoop','mirror','variable','shieldHeir','underMask','zeroPoint'];
+const TYPECLS = {'ÖLÜM':'death','HAYATTA':'alive','BELİRSİZ':'unk','GİZLİ':'secret'};
+
+/* ================= RENDER ================= */
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  $('#'+id).classList.add('on');
+  $('#app').classList.toggle('gaming', id==='s-game');
+  try{ window.scrollTo({top:0,behavior:'auto'}); }catch(e){ window.scrollTo(0,0); }
+}
+function updStart(){
+  const d = store.get('sad_endings',[]);
+  $('#discCount').textContent = `${d.length}/${ENDING_ORDER.length}`;
+  $('#runCount').textContent = store.get('sad_runs',0);
+}
+
+const LABELS = {act1:'ÇATLAK', A:'ANOMALİ', E:'TEMAS', B:'KIRILMA', F:'BAĞ', C:'KESİŞME', X:'AV', finale:'KIYAMET GÜNÜ'};
+
+function getScene(id){
+  const [k,v] = id.includes(':') ? id.split(':') : [id,null];
+  let sc;
+  if(k==='act1') sc = SC.act1(S);
+  else if(k==='A') sc = EVA[v](S);
+  else if(k==='E'){ if(!S.met.includes(v)) S.met.push(v); sc = ENC[v](S); }
+  else if(k==='B') sc = EVB[v](S);
+  else if(k==='F') sc = (FOLLOW[v]||FOLLOW.steve)(S);
+  else if(k==='C') sc = crossScene(S);
+  else if(k==='X') sc = EVX[v](S);
+  else sc = SC.finale(S);
+  sc.label = LABELS[k]||'SAHNE';
+  return sc;
+}
+
+function updHUD(){
+  $('#hCode').textContent = S.code;
+  $('#hChap').textContent = `SAHNE ${S.step}/${S.queue.length}`;
+  const segs = $('#segs'); segs.innerHTML='';
+  S.queue.forEach((q,i)=>{ const e=document.createElement('i'); if(i<S.step-1) e.className='done'; else if(i===S.step-1) e.className='now'; segs.appendChild(e); });
+  const hp = Math.max(0,S.hp);
+  const pct = S.maxHp ? hp/S.maxHp*100 : 0;
+  $('#bHp').style.width = pct+'%';
+  $('#bHp').className = pct<=28?'crit':pct<=55?'warn':'';
+  $('#vHp').textContent = hp;
+  document.body.classList.toggle('critical', pct<=28 && hp>0);
+  const ch = clamp(S.chaos,0,100);
+  $('#bCh').style.width = ch+'%'; $('#vCh').textContent = Math.round(ch)+'%';
+  const stat=(id,v)=>{ const n=clamp(v,0,10); const el=$(id); if(el) el.style.width=n*10+'%'; return n; };
+  $('#vC').textContent = stat('#mC',S.cesaret);
+  $('#vZ').textContent = stat('#mZ',S.zeka);
+  $('#vM').textContent = stat('#mM',S.merhamet);
+  $('#vBag').textContent = S.items.length + S.allies.length;
+}
+
+const NOTES = [
+  'GÖZLEMCİ NOTU: Denek tereddüt etti. Tereddüt, bu dalda hayatta kalanların ortak özelliği.',
+  'GÖZLEMCİ NOTU: Nabız yükseldi. Kayıt devam ediyor.',
+  'GÖZLEMCİ NOTU: Bu sahnenin 3 olası varyantı daha var. Denek hiçbirini görmeyecek.',
+  'GÖZLEMCİ NOTU: Yeşil kanal aktif. Biri daha izliyor.',
+  'GÖZLEMCİ NOTU: İnkürsiyon sayacı hızlanıyor. Kararlar yavaş.',
+];
+
+function trip(e){ console.error(e); toast('Bu adım takıldı. Sayfayı yenilemen yeterli.'); }
+function renderScene(sc){
+  try { renderSceneBody(sc); }
+  catch(e){ busy=false; trip(e); }
+}
+function renderSceneBody(sc){
+  busy = false;
+  S.currentScene = sc;
+  document.body.classList.toggle('doom', !!sc.doom);
+  const el = $('#scene'); el.classList.remove('in'); void el.offsetWidth; el.classList.add('in');
+  $('#kick').textContent = `SAHNE ${String(S.step).padStart(2,'0')} · ${sc.label}`;
+  $('#title').textContent = sc.title;
+  const c = $('#contact');
+  if(sc.char){ const C=CHARS[sc.char]; c.className='contact on '+C.c; c.innerHTML=`<small>TEMAS KAYDI · ${S.uni.name}</small><strong>${C.full}</strong><span>${C.cls}</span>`; blip(sc.char==='doom'?70:220,.3,'triangle',.05); }
+  else { c.className='contact'; c.innerHTML=''; }
+  const body = $('#body'); body.innerHTML='';
+  const paras = [...sc.text];
+  if(!sc.finale && S.step>1 && chance(.22)) paras.push({note:pick(NOTES)});
+  paras.forEach((p,i)=>{
+    const e=document.createElement('p');
+    if(typeof p==='object'){ if(p.twist){ e.className='twist'; e.innerHTML=p.twist; } else { e.className='note'; e.innerHTML=p.note; } }
+    else e.innerHTML=p;
+    e.style.animationDelay=(0.25+i*0.35)+'s';
+    body.appendChild(e);
+  });
+  const box = $('#choices'); box.innerHTML=''; box.className='choices';
+  const res = $('#result'); res.className='result'; res.innerHTML='';
+  const base = 0.4 + paras.length*0.35;
+  const letters='ABCDEFGHIJKL';
+  sc.choices.forEach((ch,i)=>{
+    const b=document.createElement('button');
+    b.className='choice'+(ch.secret?' secret':'');
+    const tcls = ['YÜKSEK RİSK','ÖLÜMCÜL','SAVAŞ','HAYATTA KAL'].includes(ch.tag)?'high':['GİZLİ','???','SEZGİ'].includes(ch.tag)?'secret':['ORTA RİSK','ANLAŞMA','İKNA','ZEKA','BELİRSİZ','BAĞ','DİRENİŞ'].includes(ch.tag)?'mid':'';
+    b.innerHTML=`<span class="k">${letters[i]}</span><span><span class="t">${ch.t}</span><span class="tag ${tcls}">${ch.tag||'SEÇİM'}</span></span>`;
+    b.style.animationDelay=(base+i*0.1)+'s';
+    b.addEventListener('click',()=>choose(ch,b));
+    box.appendChild(b);
+  });
+  updHUD();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function snap(){ return {hp:S.hp, c:S.cesaret, z:S.zeka, m:S.merhamet, ch:S.chaos, civ:S.civilians, da:S.doomAtt, items:[...S.items], allies:[...S.allies]}; }
+
+function choose(ch, btn){
+  if(busy) return; busy = true;
+  try { chooseBody(ch, btn); }
+  catch(e){ busy=false; trip(e); }
+}
+function chooseBody(ch, btn){
+  blip(520,.06,'square',.04);
+  btn.classList.add('picked'); $('#choices').classList.add('locked');
+  const before = snap();
+  const sc = S.currentScene || {title:'', char:null};
+  S.cause = null;
+  if(ch.tag==='BENCİL') S.selfish++;
+  if(['ZEKA','???','GİZLİ','SEZGİ'].includes(ch.tag)) S.truths++;
+  if(['MERHAMET','SAVAŞ','DİRENİŞ'].includes(ch.tag)) S.heroic++;
+  let r = ch.fx(S) || {};
+  if(typeof r === 'string') r = {text:r};
+  S.history.push({step:S.step, title:sc.title, label:ch.t, tag:ch.tag||''});
+  if(S.civilians > before.civ && !['MERHAMET','SAVAŞ','DİRENİŞ'].includes(ch.tag)) S.heroic++;
+  if(sc.char){
+    const added = S.allies.includes(sc.char) && !before.allies.includes(sc.char);
+    const removed = !S.allies.includes(sc.char) && before.allies.includes(sc.char);
+    if(removed) S.bond[sc.char] = (S.bond[sc.char]||0) - 2;
+    else if(added) S.bond[sc.char] = (S.bond[sc.char]||0) + 1;
+    else if(ch.tag==='BENCİL') S.bond[sc.char] = (S.bond[sc.char]||0) - 1;
+    else if(S.allies.includes(sc.char)) S.bond[sc.char] = (S.bond[sc.char]||0) + 1;
+  }
+  let extra = '';
+  S.chaos = clamp(S.chaos,0,100);
+  if(S.hp<=0){
+    if(S.items.includes('Koruma Rünü') && !r.ending){
+      remItem('Koruma Rünü'); S.hp = 12; flash('green');
+      extra = 'Bileğindeki rün turuncu bir ışıkla yanıp sönüyor ve kayboluyor. Bir anlığına ölmüştün. Şimdi değilsin. Strange’in hesabı tuttu.';
+    } else if(!r.ending){ r.ending = S.cause || 'kul'; }
+  }
+  S.hp = Math.min(S.hp, S.maxHp);
+  setTimeout(()=>{ try{ showResult(r,before,extra); }catch(e){ busy=false; trip(e); } }, 420);
+}
+
+function showResult(r, b, extra){
+  const res = $('#result');
+  const d = [];
+  const diff = (v,label,cls)=>{ if(v) d.push(`<span class="${cls||(v<0?'neg':'pos')}">${label} ${v>0?'+':''}${v}</span>`); };
+  diff(Math.max(0,S.hp)-b.hp,'CAN');
+  diff(S.cesaret-b.c,'CESARET'); diff(S.zeka-b.z,'ZEKA'); diff(S.merhamet-b.m,'MERHAMET');
+  const dc = Math.round(S.chaos-b.ch); if(dc) d.push(`<span class="${dc>0?'neg':'gr'}">İNKÜRSİYON ${dc>0?'+':''}${dc}%</span>`);
+  if(S.civilians-b.civ>0) d.push(`<span class="pos">SİVİL +${S.civilians-b.civ}</span>`);
+  if(S.doomAtt>b.da) d.push(`<span class="gr">DOOM’UN İLGİSİ ↑</span>`);
+  S.items.filter(i=>!b.items.includes(i)).forEach(i=>d.push(`<span class="am">+ ${i}</span>`));
+  b.items.filter(i=>!S.items.includes(i)).forEach(i=>d.push(`<span class="neg">− ${i}</span>`));
+  S.allies.filter(a=>!b.allies.includes(a)).forEach(a=>d.push(`<span class="gr">MÜTTEFİK: ${CHARS[a].name}</span>`));
+  b.allies.filter(a=>!S.allies.includes(a)).forEach(a=>d.push(`<span class="neg">AYRILDI: ${CHARS[a].name}</span>`));
+  const ending = r.ending;
+  const dead = ending && ENDINGS[ending].type==='ÖLÜM';
+  res.innerHTML = `<h4>${ending?(dead?'// SİNYAL KAYBOLDU':'// SONUÇ'):'// SONUÇ'}</h4><p>${r.text||''}</p>${extra?`<p class="rune">${extra}</p>`:''}<div class="deltas">${d.join('')}</div><button class="cta${ending?' gold':''}" id="btnNext">${ending?'Sonuç dosyasını aç':'Devam et'} <span>→</span></button>`;
+  res.className='result on';
+  updHUD();
+  if(dead){ flash('red'); vib([80,60,160]); }
+  $('#btnNext').addEventListener('click',()=>{ blip(330,.05,'square',.03); ending ? endGame(ending) : goNext(); });
+  setTimeout(()=>res.scrollIntoView({behavior:'smooth',block:'start'}),80);
+}
+
+function goNext(){
+  try { goNextBody(); }
+  catch(e){ busy=false; trip(e); }
+}
+function goNextBody(){
+  if(S.step>0) S.chaos += Math.max(2, Math.round(S.diff.chaos * 0.68)) + rnd(0,2);
+  if(S.chaos>=100){ S.chaos=100; return endGame('erased'); }
+  if(S.step>=S.queue.length) return;
+  const id = S.queue[S.step]; S.step++; S.sceneNo++;
+  renderScene(getScene(id));
+}
+
+/* ================= END ================= */
+function archetype(){
+  const c=S.cesaret, z=S.zeka, m=S.merhamet;
+  if(S.doomAtt>=6 && m<=3) return ['Doom’un Gözdesi','Kararlarının soğukluğu yeşil kanalda not edildi. Latveria seni bir aday olarak görüyor.'];
+  if(S.flags.destroyedWorld) return ['Dünya Yakan','Bir dünyayı kurtarmak için diğerini söndürdün. Tarih seni ya kahraman ya da canavar olarak yazacak.'];
+  if(Math.max(c,z,m)-Math.min(c,z,m)<=1) return ['Sıradan Mucize','Ne kahraman ne korkak. Tam olarak bir insan; ve bu gece, bunun yeterli olabileceği kanıtlandı.'];
+  if(m>=c && m>=z) return ['Koruyucu','Kendi hayatını, başkalarının hayatından sonra düşündün. Çoklu evrende nadir bir kalibrasyon.'];
+  if(c>=z) return ['Gözü Kara','Korkuyu bir yakıt gibi yaktın. Bu bazen işe yarar. Bazen seni yakar.'];
+  return ['Stratejist','Her sahneyi bir denklem gibi çözdün. Strange bunu beğenirdi. Doom da beğendi.'];
+}
+function doomLine(){
+  if(S.doomAtt>=7) return 'Doom adını biliyor ve seni şahsen izliyor.';
+  if(S.doomAtt>=4) return 'Yeşil kanalda adına açılmış bir dosya var.';
+  if(S.doomAtt>=1) return 'Doom seni bir kez fark etti. Bir kez yeterli olabilir.';
+  return 'Doom seni hiç fark etmedi. Bu, belki de en büyük başarın.';
+}
+
+let lastShare = '';
+function endGame(id){
+  busy = true;
+  try { endGameRun(id); }
+  catch(e){ trip(e); }
+}
+function endGameRun(id){
+  const E = ENDINGS[id];
+  if(!E){ trip('Son bulunamadı'); return; }
+  const disc = store.get('sad_endings',[]);
+  const isNew = !disc.includes(id);
+  if(isNew){ disc.push(id); store.set('sad_endings',disc); }
+  const tb = {'ÖLÜM':0,'HAYATTA':400,'BELİRSİZ':500,'GİZLİ':1200}[E.type];
+  const raw = Math.max(0,S.hp)*3 + (clamp(S.cesaret,0,10)+clamp(S.zeka,0,10)+clamp(S.merhamet,0,10))*25 + S.civilians*4 + S.allies.length*80 + S.items.length*30 + S.sceneNo*40 + tb + (id==='erased'?0:(100-S.chaos)*2);
+  const score = Math.round(raw*S.diff.mult);
+  const best = store.get('sad_best',0); if(score>best) store.set('sad_best',score);
+  const cls = TYPECLS[E.type];
+  document.body.classList.toggle('doom', cls==='secret');
+  $('#eCode').textContent = S.code;
+  $('#eType').className = 'badge '+cls; $('#eType').textContent = E.type;
+  $('#eRar').textContent = 'NADİRLİK: '+E.rarity.toUpperCase();
+  $('#eNew').innerHTML = isNew ? '<span class="newtag">YENİ SON</span>' : '';
+  $('#eNum').textContent = `SON ${String(ENDING_ORDER.indexOf(id)+1).padStart(2,'0')} / ${ENDING_ORDER.length} · ARŞİV: ${disc.length}/${ENDING_ORDER.length}`;
+  $('#eTitle').className = 'end-title '+(cls==='death'?'death':cls==='secret'?'secret':'');
+  $('#eTitle').textContent = E.title;
+  $('#eBody').innerHTML = E.text(S).map(p=>`<p>${p}</p>`).join('');
+  $('#eMult').innerHTML = `TEHDİT ÇARPANI ×${S.diff.mult}<br>EN İYİ: ${Math.max(best,score)}`;
+  const [an,ad] = archetype();
+  const reasons = (S.reasons && S.reasons.length) ? S.reasons : buildReasons(S, id, S.flags.finalStance);
+  const trailHTML = (S.history||[]).map(h=>`<li><b>S${h.step}</b>${h.label} <span>(${h.title})</span></li>`).join('');
+  const sb = (l,v,g)=>`<div class="sbar ${g?'g':''}"><span>${l}</span><div class="track"><i style="width:${clamp(v,0,10)*10}%"></i></div><b>${clamp(v,0,10)}</b></div>`;
+  $('#eProfile').innerHTML = `
+    <div class="reasons"><h5>BU SONA NASIL GELDİN · ${(S.history||[]).length} KARARIN TOPLAMI</h5><ul>${reasons.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+    <h4>KARAKTER PROFİLİ</h4>
+    <div class="arch">${an}</div><p class="archd">${ad}</p>
+    ${sb('CESARET',S.cesaret)}${sb('ZEKA',S.zeka)}${sb('MERHAMET',S.merhamet)}${sb('ŞANS',S.luck+2,true)}
+    <div class="prow"><label>KİMLİK</label><span>${S.job.name}</span></div>
+    <div class="prow"><label>EVREN</label><span>${S.uni.name} · ${S.uni.sub}</span></div>
+    <div class="prow"><label>KONUM</label><span>${S.loc.name}</span></div>
+    <div class="prow"><label>TEHDİT</label><span>${S.diff.name} · ${S.diff.label}</span></div>
+    <div class="prow"><label>TEMASLAR</label><span>${S.met.map(k=>CHARS[k].name).join(', ')||'—'}</span></div>
+    <div class="prow"><label>BAĞ</label><span>${S.flags.favored==='people'?'İnsanlar':(S.flags.favored&&CHARS[S.flags.favored]?CHARS[S.flags.favored].name:'—')}</span></div>
+    <div class="prow"><label>MÜTTEFİKLER</label><span>${allyNames().join(', ')||'Yok'}</span></div>
+    <div class="prow"><label>ENVANTER</label><span>${S.items.join(', ')||'Boş'}</span></div>
+    <div class="prow"><label>KURTARILAN</label><span>${S.civilians} sivil</span></div>
+    <div class="prow"><label>SON CAN</label><span>${Math.max(0,S.hp)} / ${S.maxHp}</span></div>
+    <div class="prow"><label>İNKÜRSİYON</label><span>%${Math.round(S.chaos)}</span></div>
+    <div class="prow"><label>DOOM DOSYASI</label><span>${doomLine()}</span></div>
+    ${trailHTML?`<div class="prow"><label>KARAR İZİ</label><ul class="trail">${trailHTML}</ul></div>`:''}
+    <p class="obs">GÖZLEMCİ: Denek ${S.sceneNo} sahne boyunca kayıtta kaldı. ${E.type==='ÖLÜM'?'Sinyal kaybedildi; veri arşivlendi.':'Sinyal hâlâ aktif.'} ${S.flags.mark?'Avucundaki işaret hâlâ ölçülebilir durumda.':''}</p>`;
+  lastShare = `SURVIVE: AVENGERS DOOMSDAY (hayran yapımı)\n${E.type}: ${E.title}\n${S.uni.name} · ${S.loc.name} · ${S.job.name}\nArketip: ${an} · Skor: ${score}\nKeşfedilen sonlar: ${disc.length}/${ENDING_ORDER.length}`;
+  show('s-end');
+  drawCard(id).then(c=>{ lastCard=c; const img=$('#shareImg'); if(img) img.src=c.toDataURL('image/jpeg',.9); }).catch(()=>{});
+  if(cls==='secret'){ flash('green'); toast('GİZLİ SON KEŞFEDİLDİ'); blip(880,.4,'sine',.05); }
+  else if(cls==='death') flash('red');
+  else if(isNew) toast('YENİ SON ARŞİVE EKLENDİ');
+  const el=$('#eScore'); const t0=performance.now();
+  (function tick(t){ const p=Math.min(1,(t-t0)/1400); el.textContent=Math.round(score*(1-Math.pow(1-p,3))).toLocaleString('tr-TR'); if(p<1) requestAnimationFrame(tick); })(t0);
+}
+
+/* ================= SHEET ================= */
+function openSheet(title, html){ $('#shTitle').textContent=title; $('#shBody').innerHTML=html; $('#sheet').classList.add('on'); }
+function closeSheet(){ $('#sheet').classList.remove('on'); }
+function archiveHTML(){
+  const d = store.get('sad_endings',[]);
+  const cards = ENDING_ORDER.map((k,i)=>{ const E=ENDINGS[k], u=d.includes(k), cls=TYPECLS[E.type];
+    return `<div class="acard t-${cls} ${u?'':'locked'}"><small>#${String(i+1).padStart(2,'0')} · ${u?E.rarity.toUpperCase():'KİLİTLİ'}</small><strong>${u?E.title:'▒▒▒▒▒▒▒'}</strong><span class="tt" style="color:${cls==='death'?'var(--red2)':cls==='secret'?'var(--green)':cls==='unk'?'var(--amber)':'#ddd'}">${E.type}</span></div>`; }).join('');
+  return `<p class="prog">KEŞFEDİLEN: ${d.length}/${ENDING_ORDER.length} · EN İYİ SKOR: ${store.get('sad_best',0).toLocaleString('tr-TR')}</p><div class="agrid">${cards}</div>`;
+}
+function bagHTML(){
+  const it = S.items.length ? S.items.map(i=>`<div><small>EŞYA</small>${i}${i==='Koruma Rünü'?' <span style="color:var(--amber)">· bir ölümü engeller</span>':''}</div>`).join('') : '<div><small>EŞYA</small>Çantan boş.</div>';
+  const al = S.allies.length ? S.allies.map(a=>`<div><small>MÜTTEFİK</small>${CHARS[a].name}${S.bond[a]>0?` <span style="color:var(--green)">· bağ +${S.bond[a]}</span>`:''}</div>`).join('') : '<div><small>MÜTTEFİK</small>Henüz kimse yok.</div>';
+  const tr = (S.history||[]).length ? `<div><small>KARAR İZİ (${S.history.length})</small><ul class="trail">${S.history.map(h=>`<li><b>S${h.step}</b>${h.label} <span>(${h.title})</span></li>`).join('')}</ul></div>` : '';
+  return `<div class="ilist">${it}${al}<div><small>KURTARILAN SİVİL</small>${S.civilians}</div><div><small>KİMLİK</small>${S.job.name} · ${S.uni.name}</div>${tr}</div>`;
+}
+
+/* ================= ASSIGN ================= */
+function runAssign(){
+  newRun();
+  show('s-assign');
+  $('#aCode').textContent = S.code;
+  const slots = [
+    ['#aUni', UNIVERSES.map(u=>u.name), `${S.uni.name} · ${S.uni.sub}<small>${S.uni.desc}</small>`, 'g'],
+    ['#aLoc', LOCATIONS.map(l=>l.name), S.loc.name, ''],
+    ['#aJob', JOBS.map(j=>j.name), S.job.name, ''],
+    ['#aDiff', DIFFS.map(d=>d.name), `${S.diff.name}<small>${S.diff.label} · Başlangıç canı ${S.hp} · Skor çarpanı ×${S.diff.mult}</small>`, 'r'],
+  ];
+  $('#aBrief').classList.remove('on'); $('#btnBegin').classList.remove('on');
+  slots.forEach(([sel,pool,final,c],i)=>{
+    const el=$(sel); el.className='v'; el.innerHTML='—';
+    const iv=setInterval(()=>{ el.textContent=pick(pool); blip(1200+rnd(0,400),.015,'square',.012); },70);
+    setTimeout(()=>{ clearInterval(iv); el.innerHTML=final; el.className='v set '+c; blip(300,.12,'triangle',.05); vib(15); }, 650+i*420);
+  });
+  setTimeout(()=>{
+    $('#aBrief').innerHTML = `Sen bir süper kahraman değilsin. ${S.uni.name} evreninde, ${S.loc.name} bölgesinde yaşayan sıradan bir ${lower(S.job.name)}${sin(S.job.name)}. Önümüzdeki saatlerde çoklu evren katlanacak. Görevin onu kurtarmak değil; <b>ondan sağ çıkmak</b>.`;
+    $('#aBrief').classList.add('on'); $('#btnBegin').classList.add('on');
+  }, 650+slots.length*420+300);
+}
+
+/* ================= FX: PARTICLES ================= */
+const cv=$('#fx'), cx=cv.getContext('2d'); let W=0,H=0,DPR=1; const parts=[];
+const LITE = document.documentElement.classList.contains('lite');
+function resize(){ DPR=Math.min(LITE?1:1.5, window.devicePixelRatio||1); W=innerWidth; H=innerHeight; cv.width=W*DPR; cv.height=H*DPR; cx.setTransform(DPR,0,0,DPR,0,0); }
+function spawn(init){ const g = chance(document.body.classList.contains('doom')?.55:.16);
+  parts.push({x:Math.random()*W, y:init?Math.random()*H:H+10, vy:-(.2+Math.random()*.7), vx:(Math.random()-.5)*.25, r:.6+Math.random()*1.8, a:.15+Math.random()*.55, g, w:Math.random()*Math.PI*2}); }
+resize(); addEventListener('resize',resize);
+for(let i=0;i<(LITE?14:32);i++) spawn(true);
+function loop(){
+  if(!document.hidden){
+    cx.clearRect(0,0,W,H);
+    const intensity = S ? 1+S.chaos/80 : 1;
+    for(let i=parts.length-1;i>=0;i--){ const p=parts[i]; p.w+=.02; p.x+=p.vx+Math.sin(p.w)*.2; p.y+=p.vy*intensity;
+      if(p.y<-10){ parts.splice(i,1); spawn(false); continue; }
+      cx.beginPath(); cx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      cx.fillStyle = p.g ? `rgba(75,227,147,${p.a})` : `rgba(205,182,122,${p.a})`;
+      cx.shadowBlur = 8; cx.shadowColor = p.g ? '#4be393' : '#cdb67a'; cx.fill(); }
+    cx.shadowBlur=0;
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ================= AUDIO ================= */
+let AC=null, drone=null, soundOn=false;
+function blip(f,d,type,v){ if(!soundOn||!AC) return; try{ const o=AC.createOscillator(), g=AC.createGain(); o.type=type||'square'; o.frequency.value=f; g.gain.setValueAtTime(v||.04,AC.currentTime); g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+(d||.08)); o.connect(g).connect(AC.destination); o.start(); o.stop(AC.currentTime+(d||.08)+.02); }catch(e){} }
+function startDrone(){ try{ const g=AC.createGain(); g.gain.value=0; const lp=AC.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=320;
+  const o1=AC.createOscillator(), o2=AC.createOscillator(), lfo=AC.createOscillator(), lg=AC.createGain();
+  o1.type='sawtooth'; o1.frequency.value=55; o2.type='sine'; o2.frequency.value=82.4; lfo.frequency.value=.08; lg.gain.value=120;
+  lfo.connect(lg).connect(lp.frequency); o1.connect(lp); o2.connect(lp); lp.connect(g).connect(AC.destination);
+  o1.start(); o2.start(); lfo.start(); g.gain.linearRampToValueAtTime(.045,AC.currentTime+2); drone={g,nodes:[o1,o2,lfo]}; }catch(e){} }
+function stopDrone(){ if(!drone) return; try{ drone.g.gain.linearRampToValueAtTime(0,AC.currentTime+.6); const n=drone.nodes; setTimeout(()=>n.forEach(o=>{try{o.stop()}catch(e){}}),700); }catch(e){} drone=null; }
+$('#btnSound').addEventListener('click',()=>{
+  soundOn=!soundOn;
+  if(soundOn){ try{ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); startDrone(); }catch(e){ soundOn=false; } }
+  else stopDrone();
+  const snd=$('#sndTxt'); if(snd) snd.textContent = soundOn?'AÇIK':'SES';
+  $('#btnSound').classList.toggle('on',soundOn);
+});
+
+/* ================= TICKER ================= */
+setInterval(()=>{ if(!$('#s-game').classList.contains('on')) return; $('#ticker').innerHTML=`<span>${pick(TICKER)}</span>`; }, 5200);
+
+/* ================= BIND ================= */
+const BOND_LINE = {
+  steve:'Kimseyi geride bırakmayan bir hat. Haritası kırmızı kalemle çizili.',
+  spidey:'Kimsenin hatırlamadığı çocuk. Çatılar, ağlar, mahalle.',
+  thor:'Yanlış yönden gelen gök gürültüsü. Çatlağı bir süreliğine kapatır.',
+  bucky:'Senin yüzünü taşıyan bir av. Tetik onda, karar sende.',
+  strange:'On dört milyon versiyon görmüş bir büyücü. Sana bir düzeltme borçlu olabilir.',
+  ff:'Başka bir on yıldan gelen dört kişi. Bir çapaya ihtiyaçları var.',
+  loki:'Bir kapı satar. Fiyatı, bir sonraki kararın. Bazen fiyat yoktur.',
+  doom:'Seni çoktan görmüş olan maske. Bu gece neden ölmediğini soracak.',
+};
+let picked = [];
+function renderBonds(){
+  picked = [];
+  const box = $('#bonds'); box.innerHTML = '';
+  $('#btnBonds').disabled = true;
+  ['steve','spidey','thor','bucky','strange','ff','loki','doom'].forEach(k=>{
+    const C = CHARS[k];
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'bcard'; b.dataset.k = k;
+    b.innerHTML = `<span class="k">${C.cls.split('·')[0].trim()}</span><h3>${C.name}</h3><p>${BOND_LINE[k]}</p>`;
+    b.addEventListener('click', ()=>toggleBond(k));
+    box.appendChild(b);
+  });
+}
+function toggleBond(k){
+  const i = picked.indexOf(k);
+  if(i>=0) picked.splice(i,1);
+  else { if(picked.length>=2) picked.shift(); picked.push(k); }
+  document.querySelectorAll('.bcard').forEach(c=>{
+    const n = picked.indexOf(c.dataset.k);
+    c.classList.toggle('sel', n>=0);
+    const old = c.querySelector('.ord'); if(old) old.remove();
+    if(n>=0){ const s=document.createElement('span'); s.className='ord'; s.textContent=n===0?'ÖNCE':'SONRA'; c.appendChild(s); }
+  });
+  $('#btnBonds').disabled = picked.length!==2;
+}
+$('#btnEnter').addEventListener('click',()=>{ blip(180,.25,'sawtooth',.05); flash('red'); runAssign(); });
+$('#btnBegin').addEventListener('click',()=>{ renderBonds(); show('s-bonds'); });
+$('#btnBonds').addEventListener('click',()=>{
+  if(picked.length!==2) return;
+  armContacts(picked[0], picked[1]);
+  show('s-game');
+  $('#ticker').innerHTML=`<span>[GÖZLEMCİ] ${S.code} kayda alındı. Aradığı: ${CHARS[S.primary].name}, ${CHARS[S.secondary].name}.</span>`;
+  goNext();
+});
+$('#btnAgain').addEventListener('click',()=>{ document.body.classList.remove('doom'); flash('red'); runAssign(); });
+$('#btnArchive').addEventListener('click',()=>openSheet('Son Arşivi',archiveHTML()));
+$('#btnArch2').addEventListener('click',()=>openSheet('Son Arşivi',archiveHTML()));
+$('#btnBag').addEventListener('click',()=>openSheet('Çanta & Müttefikler',bagHTML()));
+$('#shClose').addEventListener('click',closeSheet);
+$('#sheet').addEventListener('click',e=>{ if(e.target.id==='sheet') closeSheet(); });
+function stripTags(t){ return String(t||'').replace(/<[^>]+>/g,''); }
+function wrapText(x, text, maxW){
+  const words=String(text).split(/\s+/); const lines=[]; let line='';
+  words.forEach(w=>{ const t=line?line+' '+w:w; if(x.measureText(t).width>maxW && line){ lines.push(line); line=w; } else line=t; });
+  if(line) lines.push(line); return lines;
+}
+let lastCard=null;
+async function drawCard(id){
+  try{ await Promise.race([Promise.all(['900 108px Cinzel','700 58px Cinzel','italic 400 36px Newsreader','500 22px "JetBrains Mono"'].map(f=>document.fonts.load(f))), new Promise(r=>setTimeout(r,1200))]); }catch(e){}
+  const E=ENDINGS[id], W=1080, H=1920;
+  const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+  const sp=v=>{ try{ x.letterSpacing=v; }catch(e){} };
+  let g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,'#04140b'); g.addColorStop(.55,'#020905'); g.addColorStop(1,'#010302');
+  x.fillStyle=g; x.fillRect(0,0,W,H);
+  g=x.createRadialGradient(540,1500,10,540,1500,860); g.addColorStop(0,'rgba(75,227,147,.38)'); g.addColorStop(.4,'rgba(31,157,92,.14)'); g.addColorStop(1,'rgba(0,0,0,0)');
+  x.fillStyle=g; x.fillRect(0,0,W,H);
+  x.lineWidth=2;
+  [[120,'.16'],[210,'.11'],[300,'.07']].forEach(([m,a])=>{ x.strokeStyle=`rgba(205,182,122,${a})`; x.beginPath(); x.moveTo(m,H); x.lineTo(m,760); x.quadraticCurveTo(m,330+m*.6,540,250+m*.8); x.quadraticCurveTo(W-m,330+m*.6,W-m,760); x.lineTo(W-m,H); x.stroke(); });
+  for(let i=0;i<4200;i++){ x.fillStyle=`rgba(255,255,255,${Math.random()*.045})`; x.fillRect(Math.random()*W,Math.random()*H,1.4,1.4); }
+  x.textAlign='center';
+  x.textBaseline='alphabetic';
+  const idx=ENDING_ORDER.indexOf(id)+1;
+  const rar=`${E.type.toLocaleUpperCase('tr-TR')} · ${E.rarity.toLocaleUpperCase('tr-TR')} · ${String(idx).padStart(2,'0')}/20`;
+  x.font='700 58px Cinzel'; sp('1px');
+  const titleLines=wrapText(x,E.title.toLocaleUpperCase('tr-TR'),940).slice(0,3);
+  const quote=E.text(S).map(p=>stripTags(p)).filter(Boolean).join(' ');
+  x.font='italic 400 36px Newsreader'; sp('0px');
+  const qlines=wrapText(x,quote,920).slice(0,9);
+  const [an]=archetype();
+  const cols=[['ARKETİP',an],['SİVİL',String(S.civilians)],['MÜTTEFİK',String(S.allies.length)]];
+  const titleH=titleLines.length*70, quoteH=qlines.length*48, idH=150, boxH=128;
+  const gap=44;
+  const total=150+70+titleH+gap+quoteH+gap+idH+gap+boxH+gap+70;
+  let y=Math.max(120, Math.round((H-total)/2)+110);
+  let grd=x.createLinearGradient(0,y-90,0,y+10); grd.addColorStop(0,'#fbf6e6'); grd.addColorStop(.5,'#e2cf98'); grd.addColorStop(1,'#a8904f');
+  x.fillStyle=grd; x.font='900 108px Cinzel'; sp('4px'); x.fillText('SURVIVE',540,y);
+  x.fillStyle='#4be393'; x.font='600 26px "JetBrains Mono"'; sp('8px'); x.fillText('AVENGERS · DOOMSDAY',540,y+48);
+  y+=108;
+  x.font='600 22px "JetBrains Mono"'; sp('4px'); const bw=x.measureText(rar).width+56;
+  x.strokeStyle=E.type==='GİZLİ'?'#cdb67a':E.type==='ÖLÜM'?'#e0474f':'#4be393'; x.lineWidth=2; x.strokeRect(540-bw/2,y,bw,52);
+  x.fillStyle=x.strokeStyle; x.fillText(rar,540,y+34);
+  y+=52+gap+58;
+  x.fillStyle='#f8f2dc'; x.font='700 58px Cinzel'; sp('1px');
+  titleLines.forEach(l=>{ x.fillText(l,540,y); y+=70; });
+  y+=gap-10;
+  x.fillStyle='#d7efe0'; x.font='italic 400 36px Newsreader'; sp('0px');
+  qlines.forEach(l=>{ x.fillText(l,540,y); y+=48; });
+  y+=gap;
+  x.fillStyle='#ffffff'; x.font='700 44px Cinzel'; sp('0px'); x.fillText(S.code,540,y);
+  x.fillStyle='#cdb67a'; x.font='500 22px "JetBrains Mono"'; sp('3px');
+  x.fillText(`${S.job.name} · ${S.uni.name}`.toLocaleUpperCase('tr-TR'),540,y+42);
+  x.fillText(S.loc.name.toLocaleUpperCase('tr-TR'),540,y+76);
+  const by=y+108, bwid=300, bgap=24, bx0=540-(bwid*3+bgap*2)/2;
+  cols.forEach((cc,i)=>{ const bx=bx0+i*(bwid+bgap);
+    x.fillStyle='rgba(4,16,9,.75)'; x.fillRect(bx,by,bwid,boxH); x.strokeStyle='rgba(205,232,214,.18)'; x.strokeRect(bx,by,bwid,boxH);
+    x.fillStyle='rgba(205,232,214,.65)'; x.font='500 18px "JetBrains Mono"'; sp('3px'); x.fillText(cc[0],bx+bwid/2,by+42);
+    x.fillStyle='#cdb67a'; sp('0px'); let fsz=34; x.font=`700 ${fsz}px Cinzel`;
+    while(x.measureText(cc[1]).width>bwid-28 && fsz>20){ fsz-=2; x.font=`700 ${fsz}px Cinzel`; }
+    x.fillText(cc[1],bx+bwid/2,by+92);
+  });
+  x.fillStyle='#4be393'; x.font='italic 400 40px Newsreader'; sp('0px');
+  x.fillText('Sen hangi dalda kalırsın?',540,by+boxH+64);
+  return c;
+}
+async function shareCard(){
+  if(!lastCard) return;
+  try{
+    const blob=await new Promise(r=>lastCard.toBlob(r,'image/jpeg',.92));
+    const file=new File([blob],'survive-doomsday.jpg',{type:'image/jpeg'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:'SURVIVE: Avengers Doomsday', text:lastShare}); return; }
+  }catch(e){ if(e && e.name==='AbortError') return; }
+  copyShare();
+}
+function copyShare(){
+  const done=()=>toast('SONUÇ PANOYA KOPYALANDI');
+  const fb=()=>{ try{ const t=document.createElement('textarea'); t.value=lastShare; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); }catch(e){ toast('KOPYALANAMADI'); } };
+  try{ navigator.clipboard.writeText(lastShare).then(done,fb); }catch(e){ fb(); }
+}
+$('#btnShare').addEventListener('click',shareCard);
+$('#btnCopy').addEventListener('click',copyShare);
+$('#btnDl').addEventListener('click',()=>{
+  if(!lastCard) return;
+  const a=document.createElement('a'); a.download='survive-doomsday.jpg'; a.href=lastCard.toDataURL('image/jpeg',.92); document.body.appendChild(a); a.click(); a.remove(); toast('KART İNDİRİLDİ');
+});
+updStart();
+const _show = show;
+document.addEventListener('visibilitychange',()=>{ if(AC&&soundOn){ document.hidden?AC.suspend():AC.resume(); } });
+// refresh start stats whenever returning
+window.__SAD = {getState:()=>S, endings:ENDINGS, order:ENDING_ORDER};
+})();
+</script>
+</body>
+</html>
