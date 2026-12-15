@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#030a06">
-<title>SURVIVE: Avengers Doomsday</title>
+<title>İki Evren Çarpışıyor</title>
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<meta name="description" content="Her oyunda başka bir evren, başka bir şehir ve başka bir son. Doctor Doom çoklu evreni katlıyor; sen sıradan bir insansın.">
-<meta property="og:title" content="SURVIVE: Avengers Doomsday">
-<meta property="og:description" content="Gece kısa kısa sürer. Bir cümle başlar, sonunu sen yazarsın.">
+<meta name="description" content="İki evren çarpışıyor. Sen neyi feda edeceksin? Her kararın bir sonucu var. Herkes kurtulamayacak.">
+<meta property="og:title" content="İki Evren Çarpışıyor">
+<meta property="og:description" content="Sen neyi feda edeceksin? Her kararın bir sonucu var. Herkes kurtulamayacak.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,10 +86,10 @@ body.shake #app{animation:shake .35s}
 
 #s-start{justify-content:center;padding:8px 0 0}
 .hero{position:relative}
-.mega{font-family:var(--display);font-weight:900;font-size:clamp(64px,17vw,138px);line-height:.9;letter-spacing:.02em;margin:18px 0 6px;
+.mega{font-family:var(--display);font-weight:900;font-size:clamp(34px,8.4vw,72px);line-height:.92;letter-spacing:.01em;margin:18px 0 6px;
   background:linear-gradient(180deg,#fbf6e6 0%,#e7d6a3 40%,#cdb67a 62%,#6f6035 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 14px 40px rgba(75,227,147,.18));animation:rise 1.2s .1s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.mega-sub{font-family:var(--display);font-weight:700;font-size:clamp(18px,5vw,30px);letter-spacing:.32em;color:var(--green);text-shadow:0 0 24px rgba(75,227,147,.35);animation:rise 1.2s .25s both}
+.mega-sub{font-family:var(--display);font-weight:700;font-size:clamp(18px,4.6vw,32px);letter-spacing:.06em;color:var(--green);text-shadow:0 0 24px rgba(75,227,147,.35);animation:rise 1.2s .25s both}
 .lede{font-size:clamp(17px,4.4vw,20px);line-height:1.62;color:#dfe6dc;margin:24px 0 26px;animation:rise 1.2s .4s both}
 .lede em{color:var(--gold);font-style:italic}
 .cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:15px 24px;font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#03120a;
@@ -220,6 +220,20 @@ body.doom .kicker{color:var(--gold)}
 .contact small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--mute);margin-bottom:4px}
 .contact strong{display:block;font-family:var(--display);font-size:22px;font-weight:700;color:#f7f0d8}
 .contact span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--mute);margin-top:4px}
+.plate{height:96px;border-radius:8px;margin:0 0 14px;position:relative;overflow:hidden;border:1px solid rgba(205,232,214,.2)}
+.plate i{position:absolute;inset:0}
+.plate b{position:absolute;left:12px;bottom:10px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:#f4efe0;text-transform:uppercase;text-shadow:0 1px 8px #000}
+.plate.crack i{background:radial-gradient(90% 80% at 50% 130%, rgba(75,227,147,.35), transparent 55%), linear-gradient(180deg,#102018,#070d0a), linear-gradient(108deg, transparent 42%, rgba(243,227,180,.95) 49%, rgba(75,227,147,.8) 51%, transparent 58%)}
+.plate.door i{background:linear-gradient(90deg, #14241c 0 46%, rgba(243,227,180,.9) 46% 48%, #0c1612 48% 100%)}
+.plate.door i::after{content:"";position:absolute;left:18%;right:18%;top:16px;height:8px;background:rgba(243,227,180,.35)}
+.plate.roof i{background:linear-gradient(180deg, transparent 0 58%, rgba(255,255,255,.55) 58% 60%, transparent 60%), radial-gradient(8px 8px at 72% 28%, #f4efe0, transparent 70%), linear-gradient(180deg,#121820,#070d0a)}
+.plate.storm i{background:linear-gradient(180deg,#101820,#070d0a), linear-gradient(118deg, transparent 18%, rgba(190,220,255,.9) 20%, transparent 24%), linear-gradient(100deg, transparent 62%, rgba(243,227,180,.7) 64%, transparent 68%)}
+.plate.steel i{background:linear-gradient(90deg, rgba(224,71,79,.55), transparent 28%), repeating-linear-gradient(90deg, transparent 0 18px, rgba(205,232,214,.12) 18px 19px), linear-gradient(135deg,#1a140f,#070d0a)}
+.plate.gold i{background:radial-gradient(18px 28px at 50% 58%, rgba(243,227,180,.85), transparent 70%), linear-gradient(180deg,#1a160e,#070d0a)}
+.plate.lab i{background:linear-gradient(180deg, transparent 62%, rgba(160,200,255,.7) 62% 66%, transparent 66%), repeating-linear-gradient(90deg, transparent 0 28px, rgba(180,210,255,.25) 28px 29px), linear-gradient(180deg,#101418,#070d0a)}
+.plate.green i{background:radial-gradient(30% 80% at 78% 80%, rgba(75,227,147,.7), transparent 60%), linear-gradient(90deg, transparent 40%, rgba(243,227,180,.45) 40% 42%, transparent 42%), linear-gradient(180deg,#0c1410,#070d0a)}
+.plate.mask i{background:radial-gradient(22px 14px at 50% 48%, rgba(205,182,122,.9), transparent 72%), linear-gradient(180deg,#12180f 0 42%, #070d0a 42%)}
+.plate.cross i{background:linear-gradient(115deg, rgba(75,227,147,.28) 0 42%, transparent 42%), linear-gradient(245deg, rgba(205,182,122,.4) 0 42%, #070d0a 42%)}
 .body p{margin:0 0 14px;opacity:0;animation:pin .7s forwards}
 .body p:last-child{margin-bottom:0}
 @keyframes pin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -342,18 +356,18 @@ body.doom .kicker{color:var(--gold)}
   <section class="screen on" id="s-start">
     <div class="hero">
       <p class="eyebrow"><span class="dot"></span>Hayran yapımı · çoklu evren deneyi</p>
-      <h1 class="mega">SURVIVE</h1>
-      <p class="mega-sub">AVENGERS · DOOMSDAY</p>
-      <p class="lede">Süper gücün yok. Kalkanın yok. Bir mahallen ve çatlamakta olan bir gökyüzü var. Her girişte başka bir evren açılır. Kimi arayacağını sen seçersin. Görev tek: <em>hayatta kal.</em></p>
+      <h1 class="mega">İKİ EVREN<br>ÇARPIŞIYOR.</h1>
+      <p class="mega-sub">SEN NEYİ FEDA EDECEKSİN?</p>
+      <p class="lede">Her kararın bir sonucu var. Herkes kurtulamayacak. Her girişte başka bir evren açılır. Üç hikâye seçersin. Hepsini bitiremezsin.</p>
       <div class="start-actions">
         <button class="cta" id="btnEnter">Çoklu evrene gir <span>→</span></button>
         <button class="ghost" id="btnResume" hidden>Kaldığın geceden devam et</button>
         <button class="ghost" id="btnNights">Gece kayıtları</button>
       </div>
       <div class="pillars">
-        <div><h6>Cümleyi sen bitirirsin</h6><p>Biri yarım bir cümle bırakır. Sonunu sen yazarsın. Gece böyle, kısa kısa, uzar.</p></div>
-        <div><h6>Her seçim sonucu yazar</h6><p>Sonuç tek bir final kararına değil, gece boyunca verdiğin tüm seçimlere bağlıdır.</p></div>
-        <div><h6>20 son</h6><p>Dördü gizli. Yalnızca belirli işaretler, belirli yalanlar ve belirli cesaretler açar.</p></div>
+        <div><h6>Üç ayrı hikâye</h6><p>Her karakterin kendi sırrı, kendi kavgası var. Biri düşünce diğeri başka konuşur.</p></div>
+        <div><h6>Gece hatırlar</h6><p>Bir kararın bedeli hemen çıkmayabilir. Güven, sadakat ve kayıplar sonraki sahnede durur.</p></div>
+        <div><h6>Sayılmaz</h6><p>Ölürsen biter. Hikâyeler kapanırsa da biter. Kaç sahne olduğu baştan belli değildir.</p></div>
       </div>
     </div>
     <footer class="foot"><span>OYNANAN: <b id="runCount">0</b></span><span>Resmî olmayan hayran kurgusu. Karakterler hak sahiplerine aittir.</span></footer>
@@ -362,7 +376,7 @@ body.doom .kicker{color:var(--gold)}
   <section class="screen" id="s-assign">
     <p class="eyebrow" style="margin-top:8px"><span class="dot"></span>Dal seçiliyor</p>
     <h2 class="h2">Dosyan açılıyor</h2>
-    <p class="sub">Çoklu evren senin için bir dünya ve bir şehir seçiyor. Kimi arayacağını birazdan sen seçeceksin: bir kişi.</p>
+    <p class="sub">Çoklu evren senin için bir dünya seçiyor. Sonra üç hikâye seçeceksin. Hepsini kurtaramazsın.</p>
     <div class="file">
       <div class="stamp">ONAYLANDI</div>
       <p class="eyebrow">Kod adı</p>
@@ -373,15 +387,15 @@ body.doom .kicker{color:var(--gold)}
       <div class="slot"><label>Tehdit</label><div class="v" id="aDiff">—</div></div>
     </div>
     <p class="brief" id="aBrief"></p>
-    <button class="cta block" id="btnBegin">Kahramanı seç <span>→</span></button>
+    <button class="cta block" id="btnBegin">Üç hikâyeyi seç <span>→</span></button>
   </section>
 
   <section class="screen" id="s-bonds">
     <p class="eyebrow" style="margin-top:8px"><span class="dot"></span>Temas</p>
-    <h2 class="h2">Bu gece kimi arıyorsun?</h2>
-    <p class="sub">Bir kişi seç. Onunla karşılaşırsın, gece sana geri döner ve son sahnede yanında durup durmayacağına sen karar verirsin.</p>
+    <h2 class="h2">Bu gece kimi tutacaksın?</h2>
+    <p class="sub">Üç kişi seç. Hikâyeleri ayrı. Birine ayırdığın dakika, diğerinin kapanmasını geciktirir. Doctor Doom, seçmesen de bu göğün sahibi.</p>
     <div class="bonds" id="bonds"></div>
-    <button class="cta block" id="btnBonds" disabled>Bu gece onunla başla <span>→</span></button>
+    <button class="cta block" id="btnBonds" disabled>Üç kişi seç · 0/3</button>
   </section>
 
   <section class="screen" id="s-game">
@@ -391,6 +405,7 @@ body.doom .kicker{color:var(--gold)}
         <div class="hud-stats">
           <span id="hChap">SAHNE 1/7</span>
           <button class="filebtn" id="btnBag">DOSYA<b id="vBag">0</b></button>
+          <button class="filebtn" id="btnJournal">GÜNLÜK</button>
         </div>
       </div>
       <button type="button" class="bondline" id="btnRel"><span id="hBond">BAĞ · —</span><span class="relgo">İLİŞKİLER</span></button>
@@ -408,6 +423,7 @@ body.doom .kicker{color:var(--gold)}
       <p class="kicker" id="kick"></p>
       <h3 class="title" id="title"></h3>
       <div class="contact" id="contact"></div>
+      <div class="plate" id="plate" hidden><i></i><b></b></div>
       <div class="body" id="body"></div>
       <div class="choices" id="choices"></div>
     </article>
@@ -624,22 +640,77 @@ function newRun(){
   S.primary = null; S.secondary = null; S.queue = [];
 }
 function armContacts(a){
-  S.primary=a; S.secondary=null;
+  const list = Array.isArray(a) ? a.slice() : [a];
+  S.primary = list[0]; S.secondary = null;
+  if(list.length>=2){
+    S.cast = list;
+    S.trust = {}; S.loyal = {}; S.secrets = []; S.losses = []; S.status = {};
+    S.arcAt = {}; S.arcDone = {}; S.crossed = []; S.touched = {};
+    S.sinceFork = 0; S.doomAt = 0; S.nextArc = null;
+    list.forEach(k=>{ S.trust[k]=0; S.loyal[k]=0; S.status[k]='aranıyor'; S.arcAt[k]=0; });
+    if(!list.includes('doom')) S.status.doom='uzakta';
+    S.spine = []; S.gap = 0; S.sayBag = [];
+    const span = {low:[20,34], mid:[16,30], high:[14,26], zero:[12,22]};
+    const r = span[S.diff.id] || [16,30];
+    S.span = rnd(r[0], r[1]);
+    S.queue = [];
+    return;
+  }
   const Bs = shuffle(Object.keys(EVB));
   const As = shuffle(Object.keys(EVA));
-  const says = shuffle(Object.keys(SAY));
-  const say = () => 'S:'+says.pop();
-  S.queue = [
-    'act1', say(), say(),
-    'A:'+As[0], say(),
-    'E:'+a, say(), say(),
-    'B:'+Bs[0], say(),
-    'A:'+As[1], say(),
-    'F:'+a, say(), say(),
-    'B:'+Bs[1], say(),
-    'C:pair', say(),
-    'finale'
-  ];
+  S.spine = ['act1','A:'+As[0],'E:'+list[0],'B:'+Bs[0],'A:'+As[1],'F:'+list[0],'B:'+Bs[1],'C:pair'];
+  S.gap = 0;
+  S.sayBag = [];
+  const span = {low:[28,48], mid:[24,42], high:[18,34], zero:[14,26]};
+  const r = span[S.diff.id] || [24,42];
+  S.span = rnd(r[0], r[1]);
+  S.queue = [];
+}
+function takeSay(){
+  if(!S.sayBag || !S.sayBag.length) S.sayBag = shuffle(Object.keys(SAY));
+  return 'S:'+S.sayBag.pop();
+}
+function nightCloses(){
+  if(S.spine && S.spine.length) return false;
+  if((S.gap||0) > 0) return false;
+  const n = S.sceneNo||0;
+  if(n < 12) return false;
+  if(S.hp <= Math.round(S.maxHp * 0.18)) return true;
+  if(S.chaos >= 88) return true;
+  if(n >= (S.span || 28)) return true;
+  return false;
+}
+function nextId(){
+  if(S.cast && S.cast.length) return nextThread();
+  if(S.spine && S.spine.length){
+    if(S.gap>0){ S.gap--; return takeSay(); }
+    const beat = S.spine.shift();
+    S.gap = S.spine.length ? rnd(1,2) : rnd(2,4);
+    return beat;
+  }
+  if(S.gap>0){ S.gap--; return takeSay(); }
+  if(nightCloses()) return 'finale';
+  return takeSay();
+}
+function ensureNext(){
+  if(S.step < S.queue.length) return;
+  if(S.queue.includes('finale')) return;
+  S.queue.push(nextId());
+}
+function pressNight(sc){
+  if(!S.span || S.sceneNo < 13) return sc;
+  sc.choices = sc.choices.map(ch=>{
+    const fx = ch.fx;
+    const risky = ch.tag==='YÜKSEK RİSK' || ch.tag==='BENCİL' || ch.tag==='HAYATTA KAL';
+    return Object.assign({}, ch, {fx(s){
+      const out = fx(s);
+      const base = Math.min(6, Math.max(0, (s.sceneNo-12)*0.28));
+      const bite = Math.round((base + (risky?2:0)) * s.diff.dmg);
+      if(bite>0) s.hp -= bite;
+      return out;
+    }});
+  });
+  return sc;
 }
 
 /* ================= SCENES ================= */
@@ -1262,6 +1333,8 @@ function crossScene(s){
 /* ---------- FATE RESOLVER (tüm seçimlerin toplamı) ---------- */
 function buildReasons(s, ending, stance){
   const out = [];
+  if((s.losses||[]).length) out.push(s.losses[0]);
+  if((s.secrets||[]).length) out.push(`Gece boyunca ${s.secrets.length} sır öğrendin. Final onları da saydı.`);
   if(s.flags.mark) out.push('İlk sahnede çatlağa yaklaştın; avucundaki yeşil işaret bütün gece nabız attı.');
   if(s.flags.destroyedWorld) out.push('Karşı dünyayı feda ederek kolu çektin — bu karar bütün gecenin ağırlığını değiştirdi.');
   if(s.flags.thirdWay) out.push('İki dünyayı da yok etmeyi reddedip cihazı yeniden programladın.');
@@ -1593,7 +1666,7 @@ function updStart(){
   const btn = $('#btnResume');
   if(btn){
     btn.hidden = !live;
-    if(live) btn.textContent = live.pendingEnd ? 'Kapanmamış dosyayı aç' : `Kaldığın geceden devam et · sahne ${Math.min((live.step||0)+1, live.queue.length)}`;
+    if(live) btn.textContent = live.pendingEnd ? 'Kapanmamış dosyayı aç' : `Kaldığın geceden devam et · sahne ${(live.step||0)+1}`;
   }
 }
 
@@ -1829,27 +1902,508 @@ function rememberHero(sc){
   return sc;
 }
 
+function giveTrust(s,k,n){
+  s.trust = s.trust || {};
+  s.trust[k] = (s.trust[k]||0)+n;
+  s.bond[k] = (s.bond[k]||0)+n;
+  if(s.met && !s.met.includes(k)) s.met.push(k);
+  if(s.status && s.status[k]==='aranıyor') s.status[k]='karşılaştın';
+}
+function giveLoyal(s,k,n){ s.loyal = s.loyal || {}; s.loyal[k]=(s.loyal[k]||0)+n; }
+function learn(s,id,text){ s.secrets=s.secrets||[]; if(!s.secrets.some(x=>x.id===id)) s.secrets.push({id,text}); }
+function fell(s,k,why){
+  if(!CHARS[k]) return;
+  s.status[k]='dead'; s.arcDone[k]=true; remAlly(k);
+  s.losses=s.losses||[]; if(!s.losses.includes(why)) s.losses.push(why);
+}
+function advance(s,k){
+  const i=(s.arcAt[k]||0)+1; s.arcAt[k]=i;
+  s.touched=s.touched||{}; s.touched[k]=(s.touched[k]||0)+1;
+  if(s.met && !s.met.includes(k)) s.met.push(k);
+  if(s.status && s.status[k]==='aranıyor') s.status[k]='karşılaştın';
+  if(i>=(ARC[k]||[]).length){ s.arcDone[k]=true; if(s.status[k]!=='dead') s.status[k]='kapandı'; }
+}
+function opt(k,t,tag,fx){ return {t, tag, fx:s=>{ advance(s,k); return fx(s); }}; }
+function hold(k,t,tag,fx){ return {t, tag, fx}; }
+function pack(k,title,plate,lines,choices){
+  return {char:k, title, plate, cap:CHARS[k]?CHARS[k].name:'', label:'İZ', text:lines, choices};
+}
+const ARC = {
+  steve:[
+    s=>pack('steve','Eksik çizgi','door',[
+      `${s.loc.shelter} kapısı. Steve Rogers haritayı yere koyuyor.`,
+      '<em>"Üçüncü çizgi yok. Birini sildim."</em>',
+      'Kapıda insanlar var. Haritada olmayan bir isim de.'
+    ],[
+      opt('steve','Kapıyı tut. İsmi sorma.','MERHAMET',s2=>{ giveTrust(s2,'steve',2); giveLoyal(s2,'steve',1); s2.civilians+=6; s2.flags.steveWisdom=true; s2.merhamet+=1; return 'Kapı açık kalıyor. Steve birini içeri çekiyor. "İsmi sonra," diyor.'; }),
+      opt('steve','…silinen ismi sor.','SEZGİ',s2=>{ giveTrust(s2,'steve',1); learn(s2,'map','Steve haritanın üçüncü çizgisini sildi.'); s2.zeka+=1; return 'Kalem duruyor. "Duydun. Bunu yüksek sesle söyleme. Henüz değil."'; }),
+      opt('steve','Kapıyı bırak.','BENCİL',s2=>{ giveLoyal(s2,'steve',-2); s2.selfish++; s2.flags.snubbed='steve'; return 'Kapı senin arkandan daralıyor. Steve seslenmiyor.'; })
+    ]),
+    s=>{
+      const knows=(s.secrets||[]).some(x=>x.id==='map');
+      return pack('steve', knows?'Yalanın bedeli':'Taşınamayan','door',[
+        knows?'Steve seni kenara çekiyor.':'Steve koşamayan bir kadını gösteriyor.',
+        knows?'<em>"Söylersen hat bozulur. Susarsan o kişi dışarıda kalır."</em>':'<em>"Onu ben taşıyamam. Kapıyı da bırakamam."</em>',
+        'İkisi birden olmuyor.'
+      ],[
+        knows
+          ? opt('steve','İsmi yüksek sesle söyle.','ZEKA',s2=>{ giveTrust(s2,'steve',-1); s2.zeka+=1; s2.civilians+=2; return 'Sıra bozuluyor. Üç kişi yine de çıkıyor. "Doğruydu," diyor Steve. "Keşke değildi."'; })
+          : opt('steve','Kadını sen taşı.','MERHAMET',s2=>{ giveLoyal(s2,'steve',2); s2.flags.shieldHint=true; s2.civilians+=4; s2.merhamet+=1; return 'Kadın omzunda. Steve kapıyı tutuyor. "Söz böyle tutuluyor."'; }),
+        knows
+          ? opt('steve','Sus. Birini içeri al.','MERHAMET',s2=>{ giveLoyal(s2,'steve',2); s2.flags.shieldHint=true; s2.civilians+=5; s2.merhamet+=1; return 'İsmi yutuyorsun. Steve bir kişiyi daha alıyor. Yalan duruyor. Kapı da.'; })
+          : opt('steve','Silinen çizgiyi sor.','SEZGİ',s2=>{ learn(s2,'map','Steve haritanın üçüncü çizgisini sildi.'); giveTrust(s2,'steve',1); s2.zeka+=1; return '"Sildim. O çizgi birini ölüme götürüyordu. Sen de sakla."'; }),
+        opt('steve','İkisini de ona bırak.','BENCİL',s2=>{ giveLoyal(s2,'steve',-1); s2.selfish++; return 'Steve başını sallıyor. Kapıya dönüyor. Sana ikinci kez bakmıyor.'; })
+      ]);
+    },
+    s=>{
+      const gone=(s.cast||[]).find(k=>k!=='steve' && s.status[k]==='dead');
+      return pack('steve','Son söz','door',[
+        gone?`${CHARS[gone].name} yok. Steve bunu yeni duyuyor.`:'Çatlağın öte yanında, Steve’in söz verdiği biri var.',
+        gone?'<em>"Onu ben tutamadım."</em>':'<em>"Kapıyı kapatırsam sözüm kırılır."</em>',
+        'Bu, onun hikâyesinin son adımı.'
+      ],[
+        opt('steve', gone?'Yanında kal.':'Söz verdiği kişiyi al.','DİRENİŞ',s2=>{ giveLoyal(s2,'steve',2); giveTrust(s2,'steve',1); addAlly('steve'); s2.flags.favored='steve'; s2.cesaret+=1; if(!gone){ s2.civilians+=3; if(risky(.35)) hurt(8);} return gone?'Steve omzunu seninkine değdiriyor. Avı bırakmıyor. Seni de bırakmıyor.':'Kişi kapıdan geçiyor. Steve’in çizgisi tamam. Sen biraz kanıyorsun.'; }),
+        opt('steve','Kapıyı kapat.','HAYATTA KAL',s2=>{ s2.civilians+=4; giveTrust(s2,'steve',-1); if(!gone){ s2.losses=s2.losses||[]; s2.losses.push('Steve’in söz verdiği kişi kapının öte yanında kaldı.'); } return 'Kapı kapanıyor. İçeridekiler nefes alıyor. Steve haritayı bir daha açmıyor.'; }),
+        opt('steve','Kararı ona bırak.','BAĞ',s2=>{ giveTrust(s2,'steve',1); addAlly('steve'); return '"Yeter," diyor. "Bu sefer ben seçeyim." Kapı, onun ölçüsünde, duruyor.'; })
+      ]);
+    }
+  ],
+  spidey:[
+    s=>pack('spidey','Kimsenin bilmediği ad','roof',[
+      'Sokak lambasında taze bir ip. Aşağıda bir çocuk, yukarı bakıyor.',
+      '<em>"Adını bir tek ben biliyorum,"</em> diyor. "Söyleyeyim mi?"',
+      'Çatılarda kırmızı-mavi bir leke var. Kimse durmuyor.'
+    ],[
+      opt('spidey','…adını sor.','SEZGİ',s2=>{ learn(s2,'peter','Çocuk, Spider-Man’in adını söyledi: Peter.'); giveTrust(s2,'spidey',2); s2.zeka+=1; return 'Çocuk fısıldıyor. İp bir kez geriliyor. Yukarıdaki, duymuş gibi, duruyor.'; }),
+      opt('spidey','Çocuğu koştur. Adı kalsın.','MERHAMET',s2=>{ giveLoyal(s2,'spidey',1); s2.civilians+=2; s2.merhamet+=1; return 'Çocuk bir eteğe karışıyor. İp duruyor. Ad söylenmedi. Bu da bir koruma.'; }),
+      opt('spidey','Duymamış gibi yürü.','BENCİL',s2=>{ giveTrust(s2,'spidey',-1); s2.selfish++; return 'Çocuk susuyor. İp gevşiyor. Çatı boşalıyor.'; })
+    ]),
+    s=>{
+      const knows=(s.secrets||[]).some(x=>x.id==='peter');
+      return pack('spidey','Çatı kenarı','roof',[
+        'Spider-Man kenarda oturuyor. Maske çıkmıyor.',
+        knows?'<em>"O adı bir daha söyleme. Ya da söyle. İkisi de bir kapı."</em>':'<em>"Beni tanımıyorsun. İyi. Tanıyanlar da unutuyor."</em>',
+        'Aşağıda bir sokak dolusu insan var.'
+      ],[
+        knows
+          ? opt('spidey','…Peter. Aşağı in.','BAĞ',s2=>{ s2.flags.rememberedPeter=true; giveTrust(s2,'spidey',2); addAlly('spidey'); return 'Maske bir parmak kayıyor, geri geliyor. "Tamam," diyor. "Bir kişi yeter."'; })
+          : opt('spidey','Sokağı tut. Adını bilmesem de.','MERHAMET',s2=>{ giveLoyal(s2,'spidey',2); s2.civilians+=5; s2.merhamet+=1; return 'İpler sokağın üstüne iniyor. Kimse kimin tuttuğunu görmüyor. O, senin istediğini duyuyor.'; }),
+        opt('spidey','İnsanları sen çek, o çatıda kalsın.','DİRENİŞ',s2=>{ s2.civilians+=4; giveLoyal(s2,'spidey',1); s2.cesaret+=1; return 'Aşağı iniyorsun. Yukarıdan bir ip bileğini yakalıyor, bırakıyor. Ortak bir cümle gibi.'; }),
+        opt('spidey','Seni tanımıyorum.','BENCİL',s2=>{ giveTrust(s2,'spidey',-2); return '"Biliyorum," diyor. Ve bu sefer gerçekten gidiyor.'; })
+      ]);
+    },
+    s=>{
+      const doorFell=(s.cast||[]).includes('steve') && s.status.steve==='dead';
+      return pack('spidey','Tek kablo','roof',[
+        doorFell?'Steve’in kapısı düşmüş. Spider-Man bunu çatıdan görüyor.':'Bir otobüs, çatlağın kenarında, tek kabloyla duruyor.',
+        '<em>"Birini tutarım. İkisini değil."</em>',
+        'Bu onun gecesinin son seçimi.'
+      ],[
+        opt('spidey','Sokağı tut.','MERHAMET',s2=>{ giveLoyal(s2,'spidey',2); s2.civilians+=6; s2.merhamet+=1; addAlly('spidey'); return 'Kablo geriliyor. İnsanlar iniyor. O, çatıda kalıyor. Mahalle, bu gece, duruyor.'; }),
+        opt('spidey','Benimle gel.','BAĞ',s2=>{ giveTrust(s2,'spidey',2); addAlly('spidey'); s2.flags.favored='spidey'; return 'İpi bileğine sarıyor ve iniyor. "Bir sokak eksik kalacak," diyor. "Sen eksik kalma."'; }),
+        opt('spidey','Kabloyu bırak.','HAYATTA KAL',s2=>{ giveTrust(s2,'spidey',-1); s2.selfish++; s2.chaos+=2; return 'Kablo boşalıyor. O da boşalıyor. İkiniz de başka çatılara gidiyorsunuz.'; })
+      ]);
+    }
+  ],
+  thor:[
+    s=>pack('thor','Yanlış gök','storm',[
+      `${s.loc.landmark} üstünde gök gürültüsü yerden geliyor.`,
+      'Thor dizinin üstünde. Avucunda bir kıvılcım. <em>"Bu köprü bizim değil."</em>',
+      'Kıvılcım ya sığınağı aydınlatır ya çatlağı daraltır. İkisini birden yapmaz.'
+    ],[
+      opt('thor','Kıvılcımı al.','ZEKA',s2=>{ addItem('Bifrost Kıvılcımı'); giveTrust(s2,'thor',1); s2.zeka+=1; return 'Kıvılcım cebinde soğumuyor. Thor başını sallıyor. "Ölümlü eller. Belki doğru olan budur."'; }),
+      opt('thor','Önce sığınağı göster.','MERHAMET',s2=>{ s2.flags.thorGuard=true; giveLoyal(s2,'thor',2); s2.civilians+=4; s2.merhamet+=1; return 'Thor baltasını sığınağın eşiğine koyuyor. Moloz kayıyor. Gök hâlâ yanlış. İnsanlar değil.'; }),
+      opt('thor','Bu senin göğün değil.','BENCİL',s2=>{ giveTrust(s2,'thor',-1); return 'Thor gülmüyor. "Biliyorum," diyor. Kıvılcım avucunda sönmeye yüz tutuyor.'; })
+    ]),
+    s=>pack('thor','Tek köprü','storm',[
+      'Kıvılcım ikinizi de aydınlatıyor.',
+      '<em>"Bir kapı,"</em> diyor Thor. "Ya çatlak kapanır. Ya buradakiler görür. Seç."',
+      'Gök, cevabı senden bekliyor.'
+    ],[
+      opt('thor','Çatlağı daralt.','DİRENİŞ',s2=>{ s2.chaos=Math.max(0,s2.chaos-8); giveTrust(s2,'thor',1); s2.flags.worthy=true; s2.cesaret+=1; return 'Kıvılcım göğe gidiyor. Çatlak bir parmak daralıyor. Sığınak karanlıkta kalıyor. Thor bunu affetmiyor. Anlıyor.'; }),
+      opt('thor','Sığınağı aydınlat.','MERHAMET',s2=>{ s2.flags.thorGuard=true; giveLoyal(s2,'thor',2); s2.civilians+=8; s2.merhamet+=2; return 'Yanlış renkli, ince bir gökkuşağı eşiğe iniyor. İnsanlar çıkışı görüyor. Çatlak yerinde.'; }),
+      opt('thor','Kıvılcımı geri ver. Yürü.','HAYATTA KAL',s2=>{ s2.selfish++; giveLoyal(s2,'thor',-1); return 'Thor kıvılcımı yumrukluyor. "O zaman ben seçerim," diyor. Sen çoktan köşeyi dönmüşsün.'; })
+    ]),
+    s=>{
+      const lokiHere=(s.cast||[]).includes('loki') && s.status.loki!=='dead';
+      const lokiDead=(s.cast||[]).includes('loki') && s.status.loki==='dead';
+      return pack('thor', lokiDead?'Kapanan gök':'Kardeş','storm',[
+        lokiDead?'Loki yok. Fırtına bir anda doğru yönden geliyor, sonra susuyor.':lokiHere?'Loki bu sokakta. Thor bunu kokluyor.':'Thor baltasını indiriyor. "Bu dünyanın kalbi atıyor mu?"',
+        lokiDead?'<em>"Ben geç kaldım."</em>':lokiHere?'<em>"Onun kapısıyla benim köprüm aynı anda durmaz."</em>':'<em>"Yanımda durursan gök senin de göğün olur."</em>',
+        'Thor’un hikâyesi bu cümlede kapanıyor.'
+      ],[
+        opt('thor','Thor’un yanında dur.','DİRENİŞ',s2=>{ giveLoyal(s2,'thor',2); giveTrust(s2,'thor',1); addAlly('thor'); s2.flags.favored='thor'; s2.cesaret+=1; return 'Gök gürültüsü sonunda yukarıdan geliyor. Thor gülümsemiyor. Ama seni sayıyor.'; }),
+        lokiHere
+          ? opt('thor','Kardeşin de bu sokakta.','SEZGİ',s2=>{ learn(s2,'thorloki','Thor, Loki’nin kapısıyla kendi köprüsünün aynı anda durmayacağını söyledi.'); giveTrust(s2,'thor',-1); giveTrust(s2,'loki',1); return 'Thor’un çenesi kilitleniyor. "O zaman biri eksik kalacak," diyor. Hangisi, daha belli değil.'; })
+          : opt('thor','Kalbi sor. Cevabı bekle.','BAĞ',s2=>{ giveTrust(s2,'thor',1); s2.cesaret+=1; addAlly('thor'); return '"Atıyor," diyorsun. Thor buna inanıyor. Bu gece bu kadar yetiyor.'; }),
+        opt('thor','Limana in. Göğü ona bırak.','HAYATTA KAL',s2=>{ s2.selfish++; giveLoyal(s2,'thor',-1); return 'Fırtına arkanda kalıyor. Thor tek başına, yanlış göğün altında.'; })
+      ]);
+    }
+  ],
+  bucky:[
+    s=>pack('bucky','Aynı yüz','steel',[
+      'Nişangâhın ucunda senin yüzün var. Tetiğin sahibi Bucky.',
+      '<em>"Kıpırdama. Bu avın hedefi sen olmayabilirsin."</em>',
+      'Hangar karanlık. İçeride bir nefes daha var.'
+    ],[
+      opt('bucky','Ellerini kaldır.','DÜŞÜK RİSK',s2=>{ s2.flags.variantKnown=true; giveTrust(s2,'bucky',1); addAlly('bucky'); return 'Silah inmiyor, ama parmak gevşiyor. "Nefesin doğru," diyor. "Öteki de senin yüzün."'; }),
+      opt('bucky','Koş.','YÜKSEK RİSK',s2=>{ giveTrust(s2,'bucky',-1); hurt(8); s2.cesaret+=1; return 'Kurşun omzunu sıyırıyor. Bucky peşinden gelmiyor. "Yanlış hedef," diye bir cümle duyuyorsun.'; }),
+      opt('bucky','Bu yüzü tanıyorum. Yardım ederim.','İKNA',s2=>{ s2.flags.huntVariant=true; giveTrust(s2,'bucky',1); s2.zeka+=1; addAlly('bucky'); addItem('Taktik Telsiz'); return 'Telsiz sana geliyor. "Benden önce ateş etme. Ve ona bakarken kendini görme."'; })
+    ]),
+    s=>pack('bucky','Hangar','steel',[
+      'Varyant senin paltonda, senin ağzınla duruyor.',
+      'Bucky fısıldıyor. <em>"Birimiz çekecek."</em>',
+      'Üç nefes. Üç karar.'
+    ],[
+      opt('bucky','Ateş etme. Konuş.','MERHAMET',s2=>{ s2.flags.savedVariant=true; giveLoyal(s2,'bucky',2); giveTrust(s2,'bucky',1); s2.merhamet+=1; return 'Varyant silahı bırakıyor. Bucky uzun süre bakıyor. "Senin yüzün," diyor. "İyi ki ateş etmedin."'; }),
+      opt('bucky','Sen ateşle.','YÜKSEK RİSK',s2=>{ s2.flags.variantDown=true; fellLine(s2,'Senin yüzünü taşıyan kişi hangarda düştü.'); s2.cesaret+=1; giveTrust(s2,'bucky',-1); return 'Ses kısa. Varyant düşüyor. Bucky silahı indirmiyor. Sana da teşekkür etmiyor.'; }),
+      opt('bucky','Paltonu değiştir. Onun yerine geç.','ZEKA',s2=>{ s2.flags.swapped=true; learn(s2,'swap','Varyantın yerini aldın.'); s2.zeka+=1; s2.doomAtt+=1; return 'Palto soğuk. Doom’un kanalı bir saniye senin kulağında. Bucky bunu görüyor ve susuyor.'; })
+    ]),
+    s=>{
+      const steveUp=(s.cast||[]).includes('steve') && s.status.steve!=='dead' && (s.flags.shieldHint||s.flags.steveWisdom);
+      const shot=s.flags.variantDown;
+      return pack('bucky', steveUp?'İki hat':'Avın sonu','steel',[
+        steveUp?'Steve hâlâ kapıda. Bucky telsizi indiriyor.':'Bucky tetiği bırakmıyor, çekmiyor da.',
+        shot?'<em>"Ateş ettin. Bunu unutmam."</em>':steveUp?'<em>"Onu çağırırsan av biter. Çağırmazsan ben bitiririm."</em>':'<em>"Bu gece biri eksik kalacak. Sen seçme, ben seçerim."</em>',
+        'Bucky’nin hikâyesi burada kapanıyor.'
+      ],[
+        steveUp
+          ? opt('bucky','Steve’i çağır. Birlikte bitirin.','BAĞ',s2=>{ giveLoyal(s2,'bucky',2); giveLoyal(s2,'steve',1); addAlly('bucky'); s2.flags.favored='bucky'; return 'İki adam aynı kapıda duruyor. Biri haritasız, biri silahsız değil. Av, ikisinin arasında, bitiyor.'; })
+          : opt('bucky','Onunla kal. Avı birlikte kapat.','DİRENİŞ',s2=>{ giveLoyal(s2,'bucky',1); addAlly('bucky'); s2.flags.favored='bucky'; s2.cesaret+=1; return 'Merdivenler ikinizi de yutuyor. Yukarıda tek bir nefes kalıyor. O da senin değil.'; }),
+        opt('bucky', shot?'Özür dile, sonra ayrıl.':'Bunu ona bırak.','MERHAMET',s2=>{ if(shot) giveLoyal(s2,'bucky',-1); else giveTrust(s2,'bucky',1); return shot?'Bucky özrü duyuyor. Kabul etmiyor. Ama silahı, senin sırtına, çevirmiyor.':'Başını sallıyor. "İyi. Biri baksın. Ben bakmayı unutuyorum."'; }),
+        opt('bucky','Bu senin savaşın.','BENCİL',s2=>{ giveTrust(s2,'bucky',-1); s2.selfish++; return 'Metal parmak telsizde bir kez tıklıyor. Sonra sadece karanlık.'; })
+      ]);
+    }
+  ],
+  strange:[
+    s=>pack('strange','Bir doğru cümle','gold',[
+      'Strange bileğini açıyor. Turuncu bir halka, sonra hiçbir şey.',
+      '<em>"Ölümünün dakikasını gördüm. Duymak ister misin?"</em>',
+      'Doom’un adı da o halkanın kenarında.'
+    ],[
+      opt('strange','…duy.','SEZGİ',s2=>{ learn(s2,'minute','Strange, ölümünün dakikasını söyledi.'); s2.flags.strangeWarning=true; giveTrust(s2,'strange',1); s2.zeka+=1; s2.truths+=1; return 'Cümle kısa. Midene oturuyor. "Bunu Doom’a söyleme," diyor. "O dakikaları sever."'; }),
+      opt('strange','Duymak istemiyorum.','DİRENİŞ',s2=>{ giveLoyal(s2,'strange',1); s2.cesaret+=1; return 'Halka kapanıyor. "Bazı kapılar kapalı kalsın," diyor Strange. Buna saygı duyuyor.'; }),
+      opt('strange','Doom ne düzeltiyor? Onu sor.','ZEKA',s2=>{ s2.flags.knowsDoomPlan=true; s2.doomAtt+=1; s2.zeka+=1; giveTrust(s2,'strange',1); return '"Taht için buduyor," diyor. "Dünyaları. Bunu bilmek seni kurtarmaz. Ama kör de bırakmaz."'; })
+    ]),
+    s=>{
+      const gone=(s.cast||[]).find(k=>s.status[k]==='dead');
+      return pack('strange','Harcanacak kapı','gold',[
+        gone?`Strange’in halkası ${CHARS[gone].name}’in düştüğü yere açılıyor.`:'Strange bir kapı tutuyor. Henüz bir yere açılmıyor.',
+        gone?'<em>"Bakmak, geri getirmek değildir."</em>':'<em>"Bu kapıyı bir kez açarım. Kime?"</em>',
+        'Kapı, birinin hikâyesini değiştirir.'
+      ],[
+        opt('strange', gone?'Bak. Geri getirme.':'Kapıyı çatlağa aç.','SEZGİ',s2=>{ if(gone) learn(s2,'seenloss',`${CHARS[gone].name} gerçekten düştü. Strange bunu gösterdi.`); else { s2.chaos=Math.max(0,s2.chaos-4); giveTrust(s2,'strange',2);} s2.zeka+=1; return gone?'Görüyorsun. Strange halkayı kapatıyor. "Artık uyduramazsın," diyor.':'Çatlak bir nefes daralıyor. Strange yorulmuş görünüyor. Kapı harcandı. Doğru yere.'; }),
+        opt('strange','Kapıyı sakla.','DİRENİŞ',s2=>{ giveLoyal(s2,'strange',1); s2.cesaret+=1; return '"İyi," diyor. "Her kapı açılmak zorunda değil."'; }),
+        opt('strange','Kapıyı bana aç.','BAĞ',s2=>{ giveTrust(s2,'strange',1); s2.flags.mirror=true; return 'Bir saniye başka bir sokaktasın. Sonra yine buradasın. Avucunda soğuk bir mühür var.'; })
+      ]);
+    },
+    s=>pack('strange','Ayna','gold',[
+      'Mühür cam gibi. Strange onu sana bırakıyor, almıyor.',
+      '<em>"Maskeye değil. Ellere bak. Bunu daha önce de söyledim, söylemediysem de geçerlidir."</em>',
+      'Strange’in hikâyesi bu seçimle kapanıyor.'
+    ],[
+      opt('strange','Mührü al.','BAĞ',s2=>{ s2.flags.mirror=true; addAlly('strange'); giveTrust(s2,'strange',2); s2.flags.favored='strange'; return 'Cam avucunda. Strange başını eğiyor. "Gördüğüm son bu değildi. İyi."'; }),
+      opt('strange','Mührü kır.','DİRENİŞ',s2=>{ s2.chaos+=4; s2.cesaret+=1; if(s2.flags.strangeWarning) s2.flags.thirdWay=true; return 'Cam tuz gibi dağılıyor. Strange gülümsüyor, yorgun. "O dakikayı bozdun. Belki."'; }),
+      opt('strange','Ellerine bakmasını söyle. Doom’a.','ZEKA',s2=>{ s2.flags.strangeWarning=true; s2.flags.defiedDoom=true; s2.zeka+=1; s2.doomAtt+=1; return '"Söylerim," diyor. "O duymaz. Ama sen duyduğunu hatırla."'; })
+    ])
+  ],
+  ff:[
+    s=>pack('ff','Çapa','lab',[
+      'Krom bir gölge sokağın üstünde duruyor. Reed Richards camdan eğiliyor.',
+      '<em>"Bu evrende doğmuş birine ihtiyacımız var. Acıtır."</em>',
+      'Dört kişi. Bir yer. Sen.'
+    ],[
+      opt('ff','Ölçün.','ZEKA',s2=>{ giveTrust(s2,'ff',1); s2.zeka+=1; return 'Cihaz göğsünde bir kez vızıldıyor. Reed not alıyor. "Tutuyor," diyor. Henüz kilit değil.'; }),
+      opt('ff','Başka birini ölçün. Ben değil.','MERHAMET',s2=>{ giveLoyal(s2,'ff',-1); s2.merhamet+=1; s2.civilians+=1; return 'Reed başını sallıyor. "Olmaz. Korku çapayı gevşetir." Yine de kalabalığa daha yumuşak bakıyor.'; }),
+      opt('ff','Hayır.','BENCİL',s2=>{ giveTrust(s2,'ff',-2); return 'Krom gölge yükseliyor. Sue, camın ardında, bir şey söylemeden elini indiriyor.'; })
+    ]),
+    s=>pack('ff','Kilit','lab',[
+      'Cihaz bu sefer ciddi. Reed özür dilemiyor.',
+      '<em>"Kilitlenirsen bu dal senin kalbine göre durur. Kilitlenmezsen biz gideriz."</em>',
+      'Sue, Reed’in arkasından bakıyor. Aynı cümleye inanmıyor.'
+    ],[
+      opt('ff','Çapa ol.','DİRENİŞ',s2=>{ s2.flags.anchor=true; hurt(10); giveLoyal(s2,'ff',2); addAlly('ff'); s2.cesaret+=1; return 'Acı kısa ve net. Dört kişi bir anda daha yavaş nefes alıyor. Dünya da.'; }),
+      opt('ff','Sığınağı kilitle. Beni değil.','MERHAMET',s2=>{ s2.civilians+=6; giveLoyal(s2,'ff',1); s2.merhamet+=1; return 'Reed cihazı eşiğe koyuyor. Sığınak bir nefes daha tutuyor. Sen serbestsin. Onlar değil, tam olarak.'; }),
+      opt('ff','Kimseyi kilitleme.','HAYATTA KAL',s2=>{ s2.selfish++; giveTrust(s2,'ff',-1); return 'Cihaz kapanıyor. Krom ışık buluta karışmaya hazırlanıyor.'; })
+    ]),
+    s=>pack('ff','Dört','lab',[
+      'Sue camı açıyor. Reed susuyor.',
+      '<em>"Kalabiliriz,"</em> diyor Sue. <em>"Ya da bu dalı bırakırız. İkisini birden söyleme."</em>',
+      'Fantastik Dörtlü’nün hikâyesi senin cümleni bekliyor.'
+    ],[
+      opt('ff','Kalın.','BAĞ',s2=>{ giveLoyal(s2,'ff',2); addAlly('ff'); s2.flags.favored='ff'; return 'Sue başını sallıyor. Reed itiraz etmiyor. Dört kişi bu göğün altında kalıyor.'; }),
+      opt('ff','Gidin. Bu dal sizi yer.','MERHAMET',s2=>{ giveTrust(s2,'ff',1); s2.losses=s2.losses||[]; s2.losses.push('Fantastik Dörtlü bu dalı bıraktı. Sağ çıktılar.'); return 'Krom ışık yükseliyor. Kimse düşmüyor. Sadece eksiliyorlar.'; }),
+      opt('ff','Çapa bensem, karar da benim.','DİRENİŞ',s2=>{ if(s2.flags.anchor){ addAlly('ff'); giveLoyal(s2,'ff',1);} s2.cesaret+=1; return s2.flags.anchor?'Reed cihazı bir kez daha kilitliyor. "O zaman seninle," diyor.':'Karar sende kalıyor. Onlar havada, yarım, bekliyor.'; })
+    ])
+  ],
+  loki:[
+    s=>{
+      const others=(s.cast||[]).filter(k=>k!=='loki' && s.status[k]!=='dead');
+      const choices=[];
+      if(others[0]) choices.push(opt('loki',`…${CHARS[others[0]].name}’in adıyla öde.`,'ANLAŞMA',s2=>{
+        s2.flags.lokiDeal=true; s2.flags.sold=others[0]; giveTrust(s2,'loki',1); giveLoyal(s2,others[0],-1);
+        return `Loki adı tekrar ediyor, tatmış gibi. ${CHARS[others[0]].name} bunu duymuyor. Henüz. Kapı aralanıyor.`;
+      }));
+      choices.push(opt('loki','…kendi adımla öde.','BAĞ',s2=>{ s2.flags.lokiDeal=true; s2.flags.lokiDebt=true; giveTrust(s2,'loki',2); return 'Loki bir an ciddiyetini kaybediyor. "Pahalı," diyor. "Ve dürüst." Kapı senin adınla açılıyor.'; }));
+      choices.push(opt('loki','Ödemiyorum.','DİRENİŞ',s2=>{ giveTrust(s2,'loki',-1); s2.cesaret+=1; return 'Kapı kapanıyor. Loki gülümsüyor. "Herkes müşteri değil."'; }));
+      return pack('loki','Fiyat','green',[
+        'Loki bir kapının önünde. Kapı henüz hiçbir yere açılmıyor.',
+        '<em>"Fiyat bir ad. Başkasının ya da senin."</em>',
+        'Gülümseme, fiyatın üstünü örtüyor.'
+      ], choices.slice(0,3));
+    },
+    s=>pack('loki','Yarım kapı','green',[
+      'Kapı açılıyor. Ardındaki sokak bu sokak. Ama bir cümle yanlış.',
+      '<em>"Yalanı görürsen saygı duyarım. Geçersen borç büyür."</em>',
+      'Loki kenarda, seyirci gibi.'
+    ],[
+      opt('loki','Yalanı söyle.','ZEKA',s2=>{ s2.flags.lokiRespect=true; giveTrust(s2,'loki',1); s2.zeka+=1; return 'Loki alkışlamıyor. Bu, ondan alkıştan daha doğru bir ses. "İyi göz," diyor.'; }),
+      opt('loki','Geç.','HAYATTA KAL',s2=>{ s2.flags.minute=true; s2.chaos+=3; giveLoyal(s2,'loki',1); return 'Bir dakika kazanıyorsun. Sokak aynı, saat değil. Loki anahtarı cebine değil, senin cebine koyuyor.'; }),
+      opt('loki','Fiyatı geri istiyorum.','DİRENİŞ',s2=>{
+        if(s2.flags.sold){ giveLoyal(s2,s2.flags.sold,1); giveTrust(s2,'loki',-2); return `${CHARS[s2.flags.sold].name}’in adı geri geliyor. Loki alınmış değil. Sıkılmış. "İade yok," diyor. Yine de adı bırakıyor.`; }
+        giveTrust(s2,'loki',-1); return '"İade yok," diyor. Kapı suratına kapanıyor.';
+      })
+    ]),
+    s=>{
+      const soldDead=s.flags.sold && s.status[s.flags.sold]==='dead';
+      return pack('loki','Yeşil anahtar','green',[
+        soldDead?`${CHARS[s.flags.sold].name} düştü. Loki anahtarı havada çeviriyor.`:'Anahtar sen dokunmadan dönüyor.',
+        soldDead?'<em>"Fiyat tahsil edildi. Ben istemedim. Sen koydun."</em>':'<em>"Arkadaşlık da bir anlaşmadır. Daha pahalısı."</em>',
+        'Loki’nin hikâyesi bu anahtarda bitiyor.'
+      ],[
+        opt('loki','Anahtarı arkadaş olarak al.','BAĞ',s2=>{ if(!soldDead){ s2.flags.lokiFriend=true; addAlly('loki'); giveTrust(s2,'loki',2); s2.flags.favored='loki'; return 'Loki yorgun görünüyor. Bir kez, satış yok. "Kal," diyor. Bu sefer kapı senden yana.'; } giveTrust(s2,'loki',-1); return 'Elini çekiyor. "O adın üstüne arkadaşlık olmaz." Anahtar soğuyor.'; }),
+        opt('loki','Anlaşma soğuk kalsın.','ANLAŞMA',s2=>{ s2.flags.lokiDeal=true; giveLoyal(s2,'loki',1); return 'Anahtar cebinde. Loki eğiliyor. "Dürüst bir soğukluk. Bunu severim."'; }),
+        opt('loki','Anahtarı bırak.','DİRENİŞ',s2=>{ giveTrust(s2,'loki',-1); s2.cesaret+=1; return 'Anahtar yere düşmüyor. Loki’nin avucuna geri uçuyor. "Peki," diyor. "Başka müşteri bulunur."'; })
+      ]);
+    }
+  ],
+  doom:[
+    s=>pack('doom','Gereksiz','mask',[
+      'Sirenler susuyor. Doom kalabalığın içinden seni buluyor.',
+      '<em>"Bu saatte, çoğu evrende, gereksizsin. Burada kimi sileceğiz?"</em>',
+      'Soru sana. Cevap da.'
+    ],[
+      opt('doom','Kimseyi.','DİRENİŞ',s2=>{ s2.flags.defiedDoom=true; s2.cesaret+=2; s2.doomAtt+=2; giveTrust(s2,'doom',-1); return 'Sessizlik uzuyor. "Not edildi," diyor. Bu bir iltifat değil.'; }),
+      opt('doom','…beni say.','HAYATTA KAL',s2=>{ s2.doomAtt+=1; s2.selfish++; giveLoyal(s2,'doom',1); return '"Mütevazı," diyor. "Ve işe yaramaz." Yine de dosyana bir satır ekleniyor.'; }),
+      opt('doom','Neyi düzeltiyorsun?','ZEKA',s2=>{ s2.flags.knowsDoomPlan=true; s2.zeka+=1; s2.doomAtt+=1; giveTrust(s2,'doom',1); return '"Tahtı. Dünyalar fazla. Ben az değilim." Cümle bittiğinde sirenler geri geliyor.'; })
+    ]),
+    s=>{
+      const others=(s.cast||[]).filter(k=>k!=='doom' && s.status[k]!=='dead');
+      const choices=others.slice(0,2).map(k=>opt('doom',`…${CHARS[k].name} silinsin.`,'YÜKSEK RİSK',s2=>{
+        fell(s2,k,`${CHARS[k].name} Doom’un düzeltmesinde silindi. Bunu sen söyledin.`);
+        s2.doomAtt+=2; giveLoyal(s2,'doom',2); s2.flags.kneeled=true; s2.selfish++;
+        return `${CHARS[k].name} bir nefes içinde yok. Doom başını eğiyor. "Kabul edildi." Kalanlar bunu duyacak.`;
+      }));
+      choices.push(opt('doom','Kimse silinmesin. Çatlağı daralt.','DİRENİŞ',s2=>{ s2.flags.defiedDoom=true; s2.chaos=Math.max(0,s2.chaos-6); s2.cesaret+=1; giveTrust(s2,'doom',-1); return 'Doom susuyor. "Eksik cevap." Çatlak yarım nefes daralıyor. Kimse silinmedi.'; }));
+      return pack('doom','Düzeltme','mask',[
+        'Doom elini açıyor. Avucunda bu sokak, küçük.',
+        '<em>"Birini sil. Gerisi daha düzgün durur."</em>',
+        others.length? others.map(k=>CHARS[k].name).join(' ve ')+' hâlâ bu karede.':'Silecek kimse kalmadı. Sadece çatlak.'
+      ], choices.slice(0,3));
+    },
+    s=>pack('doom','Maske','mask',[
+      'Doom maskeyi çıkarmıyor. Elleri titriyor.',
+      '<em>"Son soru bu. Cevabı zaten verdin. Yine de söyle."</em>',
+      'Onun hikâyesi senin gecene bağlanıp kapanıyor.'
+    ],[
+      opt('doom','Ellerine bak. Maskeye değil.','SEZGİ',s2=>{ s2.flags.strangeWarning=true; s2.zeka+=1; giveTrust(s2,'doom',1); if(!s2.flags.kneeled) s2.flags.defiedDoom=true; return 'Titreme durmuyor. Doom bunu fark ettiğini anlıyor. İlk kez, bir adım atmıyor.'; }),
+      opt('doom','Diz çök.','ANLAŞMA',s2=>{ s2.flags.kneeled=true; s2.doomAtt+=2; giveLoyal(s2,'doom',2); s2.merhamet-=1; return '"Kalk," diyor. "Diz, başlangıçtır." Alnında yeşil bir sıcaklık kalıyor.'; }),
+      opt('doom','Arkanı dön.','DİRENİŞ',s2=>{ giveTrust(s2,'doom',-2); s2.cesaret+=1; s2.flags.defiedDoom=true; return 'Pelerin kıpırdamıyor. Sen kıpırdıyorsun. Doom bakmaya devam ediyor.'; })
+    ])
+  ]
+};
+function fellLine(s,why){ s.losses=s.losses||[]; if(why && !s.losses.includes(why)) s.losses.push(why); }
+const CROSS = {
+  sb:s=>pack('steve','Kapı ve av','cross',[
+    'Steve’in kapısı ile Bucky’nin avı aynı sokakta bitiyor.',
+    s.flags.variantDown?'<em>"Ateş edilmiş,"</em> diyor Steve. Bucky cevap vermiyor.':'<em>"Onu indirirsen hat da iner,"</em> diyor Steve.',
+    'İkisi de seni tanıyor. İkisi de farklı bir söz duydu.'
+  ],[
+    hold('steve','İkisine de kapıda yer aç.','MERHAMET',s2=>{ giveLoyal(s2,'steve',1); giveLoyal(s2,'bucky',1); addAlly('steve'); addAlly('bucky'); return 'Kapı iki adamı da alıyor. Av, eşiğin dışında, bitiyor.'; }),
+    hold('bucky', s.flags.variantDown?'Steve’e gerçeği söyle.':'Bucky’nin avını sakla.','SEZGİ',s2=>{ if(s2.flags.variantDown){ giveTrust(s2,'steve',-1); learn(s2,'toldsteve','Steve, hangardaki ateşi senden duydu.'); return 'Steve haritayı katlıyor. "Bunu bilmek kapıyı tutmayı zorlaştırır." Yine de tutuyor.'; } giveTrust(s2,'bucky',1); return 'Av bir süre daha sadece Bucky’nin. Steve kapıyı, bilmeden, tutuyor.'; }),
+    hold('steve','Birini seçmek zorunda değilim.','BENCİL',s2=>{ giveLoyal(s2,'steve',-1); giveLoyal(s2,'bucky',-1); return 'İkisi de sana bakıyor. Sonra birbirlerine. Sen aradan çıkmışsın.'; })
+  ]),
+  tl:s=>pack('thor','Köprü ve kapı','cross',[
+    'Thor’un kıvılcımı, Loki’nin anahtarına değiyor. İkisi de tıslıyor.',
+    '<em>"Bir gök yeter,"</em> diyor Thor. Loki: <em>"Bir yalan da."</em>',
+    'İkisi birden açık kalırsa sokak yarılır.'
+  ],[
+    hold('thor','Köprü kalsın.','DİRENİŞ',s2=>{ giveLoyal(s2,'thor',1); giveTrust(s2,'loki',-1); s2.chaos=Math.max(0,s2.chaos-4); return 'Anahtar soğuyor. Kıvılcım göğe gidiyor. Loki eğiliyor: "Kardeş her zamanki gibi."'; }),
+    hold('loki','Kapı kalsın.','ANLAŞMA',s2=>{ giveLoyal(s2,'loki',1); giveTrust(s2,'thor',-1); s2.flags.lokiDeal=true; return 'Kıvılcım sönüyor. Kapı aralanıyor. Thor fırtınayı yutuyor, söylemeden.'; }),
+    hold('thor','İkisini de kapat.','ZEKA',s2=>{ s2.zeka+=1; giveTrust(s2,'thor',1); giveTrust(s2,'loki',1); s2.flags.thirdWay=true; return 'İki kardeş aynı anda susuyor. Sokak, bir nefes, tek parça.'; })
+  ]),
+  sd:s=>pack('strange','Duyulmaması gereken','cross',[
+    'Strange ile Doom aynı kaldırımda. İkisi de seni biliyor.',
+    s.flags.sold?'<em>"Bir ad sattın,"</em> diyor Strange. Doom duymuş.':'<em>"Ona dakikayı söyleme,"</em> diyor Strange.',
+    'Bu kavşak, iki hikâyeyi birden eğer.'
+  ],[
+    hold('strange','Strange’in yanına geç.','DİRENİŞ',s2=>{ giveLoyal(s2,'strange',1); s2.flags.defiedDoom=true; s2.doomAtt+=1; return 'Halka açılıyor, Doom’un önünde kapanıyor. Doom bunu hakaret sayıyor. Strange, koruma.'; }),
+    hold('doom','Doom’a duyduğunu anlat.','ANLAŞMA',s2=>{ s2.doomAtt+=2; s2.flags.knowsDoomPlan=true; giveTrust(s2,'strange',-2); return 'Strange arkasını dönüyor. Doom dinliyor. "Eksik," diyor. Yine de memnun.'; }),
+    hold('strange','İkisine de sus.','SEZGİ',s2=>{ s2.zeka+=1; learn(s2,'quiet','Strange ile Doom’un kavşağında sustun.'); return 'Sessizlik uzuyor. İkisi de bunu bir cevap sayıyor. Farklı cevaplar.'; })
+  ]),
+  pf:s=>pack('spidey','Çapa olabilecek çocuk','cross',[
+    'Reed, çocuğa bakıyor. Spider-Man ipi geriyor.',
+    '<em>"O da bu evrenden,"</em> diyor Reed. Spider-Man: <em>"O çocuk. Çapa değil."</em>',
+    'Birinin hikâyesi diğerinin bedeni olmak üzere.'
+  ],[
+    hold('spidey','Çocuk çapa olmaz.','MERHAMET',s2=>{ giveLoyal(s2,'spidey',2); giveTrust(s2,'ff',-1); s2.flags.savedChild=true; s2.merhamet+=1; return 'Reed cihazı indiriyor. Spider-Man bir kez, minnetle, susuyor.'; }),
+    hold('ff','Beni ölç. Çocuğu değil.','DİRENİŞ',s2=>{ s2.flags.anchor=true; hurt(8); addAlly('ff'); giveLoyal(s2,'spidey',1); return 'Acı sende. Çocuk koşuyor. İp, onun arkasından, bir sokak daha tutuyor.'; }),
+    hold('ff','Reed karar versin.','BENCİL',s2=>{ giveTrust(s2,'spidey',-1); s2.selfish++; return 'Reed karar vermiyor. Bu da bir karar. Çocuk, ikinizin de utancında, uzaklaşıyor.'; })
+  ])
+};
+const DOOM_BEATS = [
+  s=>{
+    const sec=(s.secrets||[])[0];
+    return {
+      char:'doom', title:'Dosya', plate:'mask', cap:'DOOM', label:'TEHDİT', doom:true,
+      text:[
+        'Sirenler bir saniye susuyor.',
+        sec?`<em>"${sec.text} Bunu da dosyaya koydum."</em>`:'<em>"Seni henüz tanımıyorum. Bu geçici."</em>',
+        'Doktor Doom, seçtiğin hikâyelerin arasından geçip gidiyor.'
+      ],
+      choices:[
+        {t:'Dosyayı yırt.', tag:'DİRENİŞ', fx:s2=>{ s2.flags.defiedDoom=true; s2.cesaret+=1; s2.doomAtt+=1; return 'Yeşil bir sayfa havada yanıyor. Doom bakıyor. "Cesur," diyor. "Ve ölçülebilir."'; }},
+        {t:'Dosyada ne yazdığını sor.', tag:'ZEKA', fx:s2=>{ s2.flags.knowsDoomPlan=true; s2.zeka+=1; s2.doomAtt+=1; return '"Dünyalar fazla," diyor. "Ben düzeltirim." Cümle bu kadar. Yetiyor.'; }},
+        {t:'Yolundan çekil.', tag:'HAYATTA KAL', fx:s2=>{ s2.selfish++; return 'Pelerin değmiyor. Bu, bir bağış. Dosya duruyor.'; }}
+      ]
+    };
+  },
+  s=>({
+    char:'doom', title:'Düzeltilen sokak', plate:'mask', cap:'DOOM', label:'TEHDİT', doom:true,
+    text:[
+      s.civilians>=8?`${s.loc.spot} hâlâ dolu. Doom buna bakıyor.`:`${s.loc.spot} boşalmış. Doom buna da bakıyor.`,
+      s.civilians>=8?'<em>"Kalabalık. Dağınık. Yine de yaşıyor."</em>':'<em>"Temiz. Ve geç. Sen temizlemedin."</em>',
+      'Bir sokak, bütün gecenin şahidi.'
+    ],
+    choices:[
+      {t:'Bu sokağı ona verme.', tag:'DİRENİŞ', fx:s2=>{ s2.flags.defiedDoom=true; s2.civilians+=2; s2.cesaret+=1; return 'İnsanlar geriliyor, kaçmıyor. Doom not alıyor. Sokak yerinde.'; }},
+      {t:'Kimleri saydığını söyle.', tag:'ZEKA', fx:s2=>{ s2.zeka+=1; s2.doomAtt+=1; return 'Sayıyı duyunca başını eğiyor. "Eksik," diyor. Ama siliyor da.'; }},
+      {t:'Sokağı bırak.', tag:'BENCİL', fx:s2=>{ s2.selfish++; s2.chaos+=3; return 'Yeşil bir ışık eşikleri yalıyor. Herkes çıkmıyor.'; }}
+    ]
+  })
+];
+function clashScene(){
+  const names=(S.cast||[]).map(k=>CHARS[k].name);
+  return {
+    title:'İki gök', plate:'crack', cap:S.loc?S.loc.name:'', label:'AÇILIŞ',
+    text:[
+      `${S.loc.name}. Gökyüzü ikiye ayrılıyor.`,
+      `Biri ${S.uni.name}. Biri Doom’un düzelttiği hâli.`,
+      names.length?`Bu dakikada yanında: ${listTR(names)}. Hepsi seni istiyor.`:'Herkes bir başkasına bakıyor.'
+    ],
+    choices:[
+      {t:'İnsanları çek.', tag:'MERHAMET', fx:s=>{ s.civilians+=4; s.merhamet+=1; return 'Birkaç kişi senin sesinle eşiğe ulaşıyor. Kahramanlar bunu görüyor. Henüz kimse teşekkür etmiyor.'; }},
+      {t:`İlk yüz: ${CHARS[S.cast[0]].name}.`, tag:'BAĞ', fx:s=>{ s.nextArc=s.cast[0]; giveTrust(s,s.cast[0],1); return `${CHARS[s.cast[0]].name} başını çeviriyor. Diğerleri bekliyor. Dakika ona gidiyor.`; }},
+      {t:'Yeşil ışığa bak.', tag:'ZEKA', fx:s=>{ s.doomAtt+=1; s.zeka+=1; return 'Işık da sana bakıyor. Doktor Doom, henüz inmeden, seni saydı.'; }}
+    ]
+  };
+}
+function forkScene(keys){
+  const ks=(keys||[]).filter(k=>CHARS[k] && S.status[k]!=='dead' && !S.arcDone[k]).slice(0,3);
+  const use = ks.length?ks:(S.cast||[]).slice(0,3);
+  return {
+    title:'Bu dakika kimin?', plate:'cross', cap:'FEDÂ', label:'SEÇİM',
+    text:[
+      'İki iş birden açık.',
+      use.map(k=>CHARS[k].name).join(', ')+'.',
+      'Birine verirsen diğeri bekler. Beklemek de bir sonuç.'
+    ],
+    choices: use.map(k=>({
+      t:`${CHARS[k].name} ile kal.`, tag:'BAĞ',
+      fx:s=>{ s.nextArc=k; giveLoyal(s,k,1); giveTrust(s,k,1); return `${CHARS[k].name} başını kaldırıyor. Diğerleri bunu görüyor. Dakika artık onun.`; }
+    }))
+  };
+}
+function openArcs(){
+  if(!S || !S.cast) return [];
+  return S.cast.filter(k => !S.arcDone[k] && S.status[k]!=='dead' && (S.arcAt[k]||0) < ((typeof ARC!=='undefined' && ARC[k]) ? ARC[k].length : 0));
+}
+function pendingCross(){
+  const pairs=[['sb','steve','bucky'],['tl','thor','loki'],['sd','strange','doom'],['pf','spidey','ff']];
+  for(const [id,a,b] of pairs){
+    if((S.crossed||[]).includes(id)) continue;
+    if(!S.cast.includes(a)||!S.cast.includes(b)) continue;
+    if(S.status[a]==='dead'||S.status[b]==='dead') continue;
+    if((S.arcAt[a]||0)<1||(S.arcAt[b]||0)<1) continue;
+    return id;
+  }
+  return null;
+}
+function threadCloses(){
+  const n=S.sceneNo||0;
+  const open=openArcs();
+  if(!open.length && n>=6) return true;
+  if(n<8) return false;
+  if(S.hp<=Math.round(S.maxHp*0.18)) return true;
+  if(S.chaos>=88) return true;
+  if(n>=(S.span||24)) return true;
+  return false;
+}
+function nextThread(){
+  const n=S.sceneNo||0;
+  if(n===0 && !(S.queue||[]).includes('O:clash')) return 'O:clash';
+  if(S.nextArc){
+    const k=S.nextArc; S.nextArc=null;
+    if(openArcs().includes(k)) return 'R:'+k+':'+(S.arcAt[k]||0);
+  }
+  if(threadCloses()) return 'finale';
+  const cross=pendingCross();
+  if(cross){ S.crossed=S.crossed||[]; S.crossed.push(cross); return 'K:'+cross; }
+  if(n>0 && n%5===0 && (S.doomAt||0)<DOOM_BEATS.length){
+    const i=S.doomAt||0; S.doomAt=i+1; return 'D:'+i;
+  }
+  const open=openArcs();
+  if(open.length>=2 && (S.sinceFork||0)>=2){ S.sinceFork=0; return 'P:'+open.join('.'); }
+  S.sinceFork=(S.sinceFork||0)+1;
+  if(!open.length) return 'finale';
+  const k=open.slice().sort((a,b)=>((S.touched[a]||0)-(S.touched[b]||0)) || ((S.arcAt[a]||0)-(S.arcAt[b]||0)))[0];
+  return 'R:'+k+':'+(S.arcAt[k]||0);
+}
+function focusHero(){
+  const live=(S.cast||[]).filter(k=>S.status[k]!=='dead');
+  const pool=live.length?live:(S.cast||[]);
+  if(!pool.length) return;
+  S.primary=pool.slice().sort((a,b)=>((S.trust[b]||0)+(S.loyal[b]||0))-((S.trust[a]||0)+(S.loyal[a]||0)))[0];
+}
 function getScene(id){
-  const [k,v] = id.includes(':') ? id.split(':') : [id,null];
+  const parts = String(id).split(':');
+  const k = parts[0];
+  const v = parts.slice(1).join(':');
   let sc;
-  if(k==='act1') sc = SC.act1(S);
+  if(k==='O') sc = clashScene();
+  else if(k==='R'){ const [who,idx]=v.split(':'); sc = (ARC[who]&&ARC[who][+idx]) ? ARC[who][+idx](S) : clashScene(); }
+  else if(k==='P') sc = forkScene(v.split('.'));
+  else if(k==='K') sc = (CROSS[v]||CROSS.sb)(S);
+  else if(k==='D') sc = (DOOM_BEATS[+v]||DOOM_BEATS[0])(S);
+  else if(k==='act1') sc = SC.act1(S);
   else if(k==='A') sc = rememberHero(EVA[v](S));
   else if(k==='E'){ if(!S.met.includes(v)) S.met.push(v); sc = ENC[v](S); }
   else if(k==='B') sc = rememberHero(EVB[v](S));
   else if(k==='F') sc = (FOLLOW[v]||FOLLOW.steve)(S);
   else if(k==='C') sc = crossScene(S);
   else if(k==='X') sc = EVX[v](S);
-  else if(k==='S') sc = (SAY[v]||SAY.radio)(S);
-  else sc = SC.finale(S);
-  sc.label = LABELS[k]||'SAHNE';
+  else if(k==='S') sc = pressNight((SAY[v]||SAY.radio)(S));
+  else { if(S.cast) focusHero(); sc = SC.finale(S); }
+  sc.label = sc.label || LABELS[k] || 'SAHNE';
+  if(S.cast && !sc.finale && (k==='O'||k==='R'||k==='P'||k==='K'||k==='D')) sc = pressNight(sc);
   return sc;
 }
 
 function updHUD(){
   $('#hCode').textContent = S.code;
-  $('#hChap').textContent = `SAHNE ${S.step}/${S.queue.length}`;
+  $('#hChap').textContent = S.span ? `SAHNE ${S.step}` : `SAHNE ${S.step}/${S.queue.length}`;
   const segs = $('#segs'); segs.innerHTML='';
-  S.queue.forEach((q,i)=>{ const e=document.createElement('i'); if(i<S.step-1) e.className='done'; else if(i===S.step-1) e.className='now'; segs.appendChild(e); });
+  if(S.span){
+    const pct = Math.min(1, (S.sceneNo||0) / S.span);
+    for(let i=0;i<8;i++){
+      const e=document.createElement('i');
+      if((i+1)/8 <= pct) e.className='done';
+      else if(i/8 < pct) e.className='now';
+      segs.appendChild(e);
+    }
+  } else {
+    S.queue.forEach((q,i)=>{ const e=document.createElement('i'); if(i<S.step-1) e.className='done'; else if(i===S.step-1) e.className='now'; segs.appendChild(e); });
+  }
   const hp = Math.max(0,S.hp);
   const pct = S.maxHp ? hp/S.maxHp*100 : 0;
   $('#bHp').style.width = pct+'%';
@@ -1864,7 +2418,11 @@ function updHUD(){
   $('#vM').textContent = stat('#mM',S.merhamet);
   $('#vBag').textContent = S.items.length + S.allies.length;
   const bondEl = $('#hBond');
-  if(bondEl && S.primary && CHARS[S.primary]){
+  if(bondEl && S.cast && S.cast.length){
+    const open = openArcs();
+    const done = S.cast.filter(k=>S.arcDone[k]||S.status[k]==='dead').length;
+    bondEl.innerHTML = `Açık iz <b>${open.length}</b> · kapanan <b>${done}</b>`;
+  } else if(bondEl && S.primary && CHARS[S.primary]){
     const hero = relations().find(r=>r.key==='hero');
     bondEl.innerHTML = `${CHARS[S.primary].name} · <b>${hero?hero.st:'—'}</b>`;
   }
@@ -1893,9 +2451,13 @@ function renderSceneBody(sc){
   const c = $('#contact');
   if(sc.char){ const C=CHARS[sc.char]; c.className='contact on '+C.c; c.innerHTML=`<small>TEMAS KAYDI · ${S.uni.name}</small><strong>${C.full}</strong><span>${C.cls}</span>`; blip(sc.char==='doom'?70:220,.3,'triangle',.05); }
   else { c.className='contact'; c.innerHTML=''; }
+  const plate = $('#plate');
+  if(plate){
+    if(sc.plate){ plate.hidden=false; plate.className='plate '+sc.plate; plate.innerHTML=`<i></i><b>${sc.cap||''}</b>`; }
+    else plate.hidden=true;
+  }
   const body = $('#body'); body.innerHTML='';
   const paras = [...sc.text];
-  if(!sc.finale && S.step>1 && chance(.22)) paras.push({note:pick(NOTES)});
   paras.forEach((p,i)=>{
     const e=document.createElement('p');
     if(typeof p==='object'){ if(p.twist){ e.className='twist'; e.innerHTML=p.twist; } else { e.className='note'; e.innerHTML=p.note; } }
@@ -1992,8 +2554,9 @@ function goNext(){
   catch(e){ busy=false; trip(e); }
 }
 function goNextBody(){
+  ensureNext();
   remember(false);
-  if(S.step>0) S.chaos += Math.max(1, Math.round(S.diff.chaos * 0.32));
+  if(S.step>0) S.chaos += Math.max(1, Math.round(S.diff.chaos * 0.22));
   if(S.chaos>=100){ S.chaos=100; return endGame('erased'); }
   if(S.step>=S.queue.length) return;
   const id = S.queue[S.step]; S.step++; S.sceneNo++;
@@ -2042,7 +2605,7 @@ function endGameRun(id){
   nights.unshift({
     id, title:E.title, type:E.type, score, code:S.code,
     uni:S.uni.name, loc:S.loc.name, job:S.job.name, diff:S.diff.name,
-    heroes:[S.primary].filter(k=>CHARS[k]).map(k=>CHARS[k].name),
+    heroes:(S.cast&&S.cast.length?S.cast:[S.primary]).filter(k=>CHARS[k]).map(k=>CHARS[k].name),
     civilians:S.civilians, chaos:Math.round(S.chaos), arch:an0, when:Date.now()
   });
   store.set('sad_nights', nights.slice(0,40));
@@ -2135,9 +2698,34 @@ function peoplePill(s){
   if(s.civilians>0) return ['GÖRDÜ','mid'];
   return ['YABANCI','mid'];
 }
+function trustWord(n, loyal, st){
+  if(st==='dead') return ['ÖLDÜ','cold'];
+  if(st==='kapandı') return ['HİKÂYESİ KAPANDI','mid'];
+  if((n||0)>=3 && (loyal||0)>=2) return ['SADIK','warm'];
+  if((n||0)>=2) return ['GÜVENİYOR','warm'];
+  if((n||0)>=1) return ['ISINIYOR','warm'];
+  if((n||0)<=-2) return ['KIRGIN','cold'];
+  if((n||0)<0) return ['MESAFELİ','cold'];
+  return ['NÖTR','mid'];
+}
 function relations(){
   if(!S) return [];
   const rows = [];
+  if(S.cast && S.cast.length){
+    S.cast.forEach(k=>{
+      if(!CHARS[k]) return;
+      const [st,cls] = trustWord(S.trust[k], S.loyal[k], S.status[k]);
+      const sub = `güven ${S.trust[k]||0} · sadakat ${S.loyal[k]||0}`;
+      rows.push({key:k, name:CHARS[k].name, sub, st, cls});
+    });
+    if(!S.cast.includes('doom')){
+      const [st,cls] = doomPill(S);
+      rows.push({key:'doom', name:'Doctor Doom', sub:'kıyametin sahibi', st, cls});
+    }
+    const [pst,pcls] = peoplePill(S);
+    rows.push({key:'people', name:'Sokaktakiler', sub:S.loc?S.loc.name:'', st:pst, cls:pcls});
+    return rows;
+  }
   const k = S.primary;
   if(k && CHARS[k]){
     const [st,cls] = heroPill(S);
@@ -2187,6 +2775,25 @@ function nightsHTML(){
   if(!nights.length) return `<p class="prog">Henüz kapanmış bir gece yok. Bitirdiğin her gece bu telefonda, bu tarayıcıda kalır.</p>`;
   const rows = nights.map(n=>`<div class="nitem"><small>${nightWhen(n.when)} · ${n.code||''} · ${n.type}</small><b>${n.title}</b><span>${(n.heroes||[]).join(' · ')||'—'} · ${n.uni||''}</span><small>${n.loc||''} · ${n.job||''} · ${n.diff||''} · skor ${Number(n.score||0).toLocaleString('tr-TR')} · ${n.civilians||0} sivil · %${n.chaos||0}</small></div>`).join('');
   return `<p class="prog">${nights.length} GECE BU TARAYICIDA DURUYOR</p>${rows}`;
+}
+function journalHTML(){
+  if(!S || !S.cast) return '<p class="prog">Gece başlayınca tanıştıkların, sırların ve kayıpların burada durur.</p>';
+  const person = k => {
+    const name = CHARS[k] ? CHARS[k].name : k;
+    const [st] = trustWord(S.trust[k], S.loyal[k], S.status[k]);
+    return `<div class="rel"><div class="relw"><i>›</i><div><b>${name}</b><small>güven ${S.trust[k]||0} · sadakat ${S.loyal[k]||0}</small></div></div><span class="rpill ${S.status[k]==='dead'?'cold':'mid'}">${st}</span></div>`;
+  };
+  const open = openArcs().map(k=>CHARS[k].name);
+  const done = S.cast.filter(k=>S.arcDone[k] && S.status[k]!=='dead').map(k=>CHARS[k].name);
+  const dead = S.cast.filter(k=>S.status[k]==='dead').map(k=>CHARS[k].name);
+  const secrets = (S.secrets||[]).map(x=>`<li>${x.text}</li>`).join('') || '<li>Henüz bir sır yok.</li>';
+  const losses = (S.losses||[]).map(x=>`<li>${x}</li>`).join('') || '<li>Henüz bir kayıp yok.</li>';
+  return `<p class="prog">TANIŞTIKLARIN</p>${S.cast.map(person).join('')}
+    <p class="prog">SIRLAR</p><ul class="trail">${secrets}</ul>
+    <p class="prog">KAYIPLAR</p><ul class="trail">${losses}</ul>
+    <p class="prog">KAPANAN HİKÂYELER</p><p class="prog">${done.concat(dead).join(' · ')||'Henüz kapanmadı.'}</p>
+    <p class="prog">AÇIK KALANLAR</p><p class="prog">${open.join(' · ')||'Bu gece takip edilecek iz kalmadı.'}</p>
+    <p class="prog">KARARLAR · ${(S.history||[]).length}</p>`;
 }
 function bagHTML(){
   const it = S.items.length ? S.items.map(i=>`<div><small>EŞYA</small>${i}${i==='Koruma Rünü'?' <span style="color:var(--amber)">· bir ölümü engeller</span>':''}</div>`).join('') : '<div><small>EŞYA</small>Çantan boş.</div>';
@@ -2288,6 +2895,7 @@ function renderBonds(){
   picked = [];
   const box = $('#bonds'); box.innerHTML = '';
   $('#btnBonds').disabled = true;
+  $('#btnBonds').textContent = 'Üç kişi seç · 0/3';
   ['steve','spidey','thor','bucky','strange','ff','loki','doom'].forEach(k=>{
     const C = CHARS[k];
     const b = document.createElement('button');
@@ -2298,20 +2906,26 @@ function renderBonds(){
   });
 }
 function toggleBond(k){
-  picked = picked[0]===k ? [] : [k];
+  const i = picked.indexOf(k);
+  if(i>=0) picked.splice(i,1);
+  else if(picked.length<3) picked.push(k);
   document.querySelectorAll('.bcard').forEach(c=>{
-    c.classList.toggle('sel', c.dataset.k===picked[0]);
+    const n = picked.indexOf(c.dataset.k);
+    c.classList.toggle('sel', n>=0);
     const old = c.querySelector('.ord'); if(old) old.remove();
+    if(n>=0){ const o=document.createElement('span'); o.className='ord'; o.textContent=String(n+1); c.appendChild(o); }
   });
-  $('#btnBonds').disabled = picked.length!==1;
+  const btn = $('#btnBonds');
+  btn.disabled = picked.length!==3;
+  btn.textContent = picked.length===3 ? 'Bu üç hikâyeyle gir →' : `Üç kişi seç · ${picked.length}/3`;
 }
 $('#btnEnter').addEventListener('click',()=>{ blip(180,.25,'sawtooth',.05); flash('red'); runAssign(); });
 $('#btnBegin').addEventListener('click',()=>{ renderBonds(); show('s-bonds'); });
 $('#btnBonds').addEventListener('click',()=>{
-  if(picked.length!==1) return;
-  armContacts(picked[0]);
+  if(picked.length!==3) return;
+  armContacts(picked.slice());
   show('s-game');
-  $('#ticker').innerHTML=`<span>[GÖZLEMCİ] ${S.code} kayda alındı. Aradığı: ${CHARS[S.primary].name}.</span>`;
+  $('#ticker').innerHTML=`<span>[GÖZLEMCİ] ${S.code} kayda alındı. İzler: ${picked.map(k=>CHARS[k].name).join(', ')}.</span>`;
   goNext();
 });
 $('#btnAgain').addEventListener('click',()=>{ document.body.classList.remove('doom'); flash('red'); runAssign(); });
@@ -2333,6 +2947,7 @@ $('#btnArchive').addEventListener('click',()=>openSheet('Son Arşivi',archiveHTM
 $('#btnArch2').addEventListener('click',()=>openSheet('Son Arşivi',archiveHTML()));
 $('#btnBag').addEventListener('click',()=>openSheet('Çanta & Müttefikler',bagHTML()));
 $('#btnRel').addEventListener('click',()=>openSheet('İlişkiler', relHTML()));
+$('#btnJournal').addEventListener('click',()=>openSheet('Hikâye Günlüğü', journalHTML()));
 $('#shClose').addEventListener('click',closeSheet);
 $('#sheet').addEventListener('click',e=>{ if(e.target.id==='sheet') closeSheet(); });
 function stripTags(t){ return String(t||'').replace(/<[^>]+>/g,''); }
