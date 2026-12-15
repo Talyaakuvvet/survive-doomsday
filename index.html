@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="description" content="Her oyunda başka bir evren, başka bir şehir ve başka bir son. Doctor Doom çoklu evreni katlıyor; sen sıradan bir insansın.">
 <meta property="og:title" content="SURVIVE: Avengers Doomsday">
-<meta property="og:description" content="Sekiz sahne. Bir kahraman seç. Sonu, gece boyunca verdiğin bütün kararlar yazar.">
+<meta property="og:description" content="Gece kısa kısa sürer. Bir cümle başlar, sonunu sen yazarsın.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -351,7 +351,7 @@ body.doom .kicker{color:var(--gold)}
         <button class="ghost" id="btnNights">Gece kayıtları</button>
       </div>
       <div class="pillars">
-        <div><h6>Sekiz sahne, tek bağ</h6><p>Bir kahraman seçersin. Ortadaki sahnelerde de kaybolmaz; bağın üstte, gözünün önünde durur.</p></div>
+        <div><h6>Cümleyi sen bitirirsin</h6><p>Biri yarım bir cümle bırakır. Sonunu sen yazarsın. Gece böyle, kısa kısa, uzar.</p></div>
         <div><h6>Her seçim sonucu yazar</h6><p>Sonuç tek bir final kararına değil, gece boyunca verdiğin tüm seçimlere bağlıdır.</p></div>
         <div><h6>20 son</h6><p>Dördü gizli. Yalnızca belirli işaretler, belirli yalanlar ve belirli cesaretler açar.</p></div>
       </div>
@@ -626,8 +626,20 @@ function newRun(){
 function armContacts(a){
   S.primary=a; S.secondary=null;
   const Bs = shuffle(Object.keys(EVB));
-  const A = pick(Object.keys(EVA));
-  S.queue = ['act1','A:'+A,'E:'+a,'B:'+Bs[0],'F:'+a,'B:'+Bs[1],'C:pair','finale'];
+  const As = shuffle(Object.keys(EVA));
+  const says = shuffle(Object.keys(SAY));
+  const say = () => 'S:'+says.pop();
+  S.queue = [
+    'act1', say(), say(),
+    'A:'+As[0], say(),
+    'E:'+a, say(), say(),
+    'B:'+Bs[0], say(),
+    'A:'+As[1], say(),
+    'F:'+a, say(), say(),
+    'B:'+Bs[1], say(),
+    'C:pair', say(),
+    'finale'
+  ];
 }
 
 /* ================= SCENES ================= */
@@ -1585,7 +1597,165 @@ function updStart(){
   }
 }
 
-const LABELS = {act1:'ÇATLAK', A:'ANOMALİ', E:'TEMAS', B:'KIRILMA', F:'BAĞ', C:'AYRILIK', X:'AV', finale:'KIYAMET GÜNÜ'};
+const SAY = {
+  radio:s=>({
+    title:'Cümleyi bitir',
+    text:[
+      'Telefonun hoparlöründen, kesik kesik, resmî bir ses geliyor. Cümlesi yarıda kalıyor.',
+      '<em>"Bulunduğunuz bölge temas alanıdır. Lütfen…"</em>',
+      'Hat düşüyor. Cümleyi sen tamamlıyorsun, kendi kendine.'
+    ],
+    choices:[
+      {t:'…panik yapmayın. Ben de yapmadım.', tag:'DÜŞÜK RİSK', fx:s=>{ s.cesaret-=1; s.chaos+=2; return 'Cümleyi bitiriyorsun ve bu, bir yalan. Etrafındaki herkes panik yapıyor. Sen de, sadece daha sessiz.'; }},
+      {t:`…${CHARS[s.primary].name} oradadır. Onu bulun.`, tag:'BAĞ', fx:s=>{ s.bond[s.primary]=(s.bond[s.primary]||0)+1; s.cesaret+=1; return `Cümleyi onun adıyla bitiriyorsun. Yanındaki biri başını kaldırıyor: "Onu mu arıyorsun? Bir sokak ötede birini gördüm." Bağ, bir cümleyle sıkılaşıyor.`; }},
+      {t:'…beni saymayın. Ben gidiyorum.', tag:'BENCİL', fx:s=>{ s.selfish+=1; s.luck+=1; return 'Cümleyi kendin için bitiriyorsun. Kimse itiraz etmiyor. Bu gece itiraz edecek vakit yok.'; }}
+    ]
+  }),
+  crowd:s=>({
+    title:'Cümleyi bitir',
+    text:[
+      `${s.loc.spot} önünde biri kolundan tutuyor. Nefesi kesik.`,
+      '<em>"Bu gece kurtulanlar…"</em>',
+      'Gerisini senden bekliyor.'
+    ],
+    choices:[
+      {t:'…birbirini bırakmayanlar.', tag:'MERHAMET', fx:s=>{ s.merhamet+=1; s.civilians+=3; return 'Adam başını sallıyor ve iki kişiyi daha peşine takıyor. Cümlen, bir anda, bir yol oluyor.'; }},
+      {t:'…koşabilenler. Gerisi kalır.', tag:'BENCİL', fx:s=>{ s.selfish+=1; s.merhamet-=1; return 'Adam elini çekiyor. Cümlen doğru olabilir. Bu, onu daha az acıtmıyor.'; }},
+      {t:`…${CHARS[s.primary].name} ile yürüyenler.`, tag:'BAĞ', fx:s=>{ s.bond[s.primary]=(s.bond[s.primary]||0)+1; return `Adı söyleyince adamın yüzü değişiyor. "O zaman yanlış kişiyi tutmuşum," diyor. "Sen zaten bir cümlenin içindesin."`; }}
+    ]
+  }),
+  self:s=>({
+    title:'Cümleyi bitir',
+    text:[
+      `Bir vitrinde kendi ağzını görüyorsun. Sesin dışarıdan geliyor gibi.`,
+      `<em>"Ben bir ${lower(s.job.name)}${sin(s.job.name)}. Bu gece…"</em>`,
+      'Yansıma susuyor. Son kelime sende.'
+    ],
+    choices:[
+      {t:'…kahraman değilim. Yine de kalıyorum.', tag:'DİRENİŞ', fx:s=>{ s.cesaret+=1; s.merhamet+=1; return 'Yansıma gülümsüyor; senin hiç gülümsemediğin gibi. Cümle camda bir süre asılı kalıyor, sonra siliniyor.'; }},
+      {t:'…sadece sağ çıkmak istiyorum.', tag:'HAYATTA KAL', fx:s=>{ s.chaos+=2; s.selfish+=1; return 'Dürüst bir cümle. Yansıma başını eğiyor. İkiniz de bu cümleyi zaten biliyordunuz.'; }},
+      {t:'…neden hâlâ ölmediğimi öğreneceğim.', tag:'ZEKA', fx:s=>{ s.zeka+=1; s.doomAtt+=1; return 'Cümle biter bitmez telefonun yeşil yanıp sönüyor. Birisi bu cümleyi duymuş. Doom, yarım cümleleri sever.'; }}
+    ]
+  }),
+  hero:s=>({
+    title:'Cümleyi bitir',
+    text:[
+      `${CHARS[s.primary].name} bir sokak ötesinden sesleniyor. Cümlesi rüzgârda kopuyor.`,
+      '<em>"Beni duyuyorsan, şunu bil…"</em>',
+      'Yetişemiyorsun. Cümleyi sen tamamlıyorsun.'
+    ],
+    choices:[
+      {t:'…yanındayım. Bekle.', tag:'BAĞ', fx:s=>{ s.bond[s.primary]=(s.bond[s.primary]||0)+1; s.cesaret+=1; addAlly(s.primary); return 'Bağırıyorsun. Karşı sokaktan, çok kısa, bir cevap geliyor. Kelime değil. Ama seni duyduğu belli.'; }},
+      {t:'…beni bekleme. İnsanlar burada.', tag:'MERHAMET', fx:s=>{ s.merhamet+=1; s.civilians+=4; s.bond[s.primary]=(s.bond[s.primary]||0)-1; return 'Cümleyi kalabalığa çeviriyorsun. O bunu duyuyor. Bir süre sesi gelmiyor. Sonra, uzaktan, bir kapı açılıyor.'; }},
+      {t:'…bu gece sana ait değil.', tag:'BENCİL', fx:s=>{ s.bond[s.primary]=(s.bond[s.primary]||0)-1; s.luck+=1; return 'Cümleyi kendine saklıyorsun. Karşı sokak susuyor. Bu da bir cevap.'; }}
+    ]
+  }),
+  doom:s=>({
+    title:'Cümleyi bitir',
+    doom:true,
+    text:[
+      'Bütün sirenler bir saniye susuyor. O saniyede maskenin ardındaki ses, sadece sana konuşuyor.',
+      '<em>"Sayısız evrende bu saatte ölüyorsun. Burada…"</em>',
+      'Cümleyi bitirmek sana kalmış. Doom dinliyor.'
+    ],
+    choices:[
+      {t:'…ölmüyorum. Alış buna.', tag:'DİRENİŞ', fx:s=>{ s.cesaret+=2; s.doomAtt+=2; s.flags.defiedDoom=true; return 'Sessizlik bir süre daha sürüyor. Sonra, neredeyse bir gülüş: "Not edildi." Sirenler geri geliyor.'; }},
+      {t:'…çünkü sen öyle istedin.', tag:'ZEKA', fx:s=>{ s.zeka+=1; s.doomAtt+=2; s.flags.knowsDoomPlan=true; return '"Yakın," diyor. "Ama eksik." Cümleyi beğenmiş gibi. Bu, rahatlatmıyor.'; }},
+      {t:'…ne dersen o. Bitir sen.', tag:'ANLAŞMA', fx:s=>{ s.doomAtt+=2; s.flags.kneeled=true; s.merhamet-=1; return 'Cümleyi ona geri veriyorsun. "Akıllıca," diyor. Alnında, bir an, yeşil bir sıcaklık. Sonra geçiyor. İz kalıyor.'; }}
+    ]
+  }),
+  child:s=>({
+    title:'Cümleyi bitir',
+    text:[
+      'Enkazın kenarında bir çocuk, ezberlediği cümleyi unutmuş gibi sana bakıyor.',
+      '<em>"Annem dedi ki, kötü adamı görünce…"</em>',
+      'Gerisini bilmiyor. Senden duyacak.'
+    ],
+    choices:[
+      {t:'…kaç. Sakın bakma.', tag:'MERHAMET', fx:s=>{ s.merhamet+=1; s.civilians+=2; s.flags.savedChild=true; return 'Çocuk başını sallıyor ve bir kadının eteğine karışıyor. Cümlen kısa. İşe yarıyor.'; }},
+      {t:'…bana gel. Ben kötü değilim.', tag:'BAĞ', fx:s=>{ s.merhamet+=1; s.chaos+=2; return 'Çocuk bir adım atıyor, sonra duruyor. Cümlene inanmak istiyor. Bu gece inanmak zor.'; }},
+      {t:'…hiçbir şey yapma. Ben hallederim.', tag:'DÜŞÜK RİSK', fx:s=>{ s.cesaret+=1; return 'Çocuk susuyor. Cümle onu bir köşeye oturtuyor. Sen yürüyorsun. Arkandan bakıp bakmadığını görmüyorsun.'; }}
+    ]
+  }),
+  crack:s=>({
+    title:'Cümleyi bitir',
+    text:[
+      'Çatlağın kenarında sesler karışıyor. Bin tane cümle, aynı anda, yarım.',
+      '<em>"Bu dal biterse…"</em>',
+      'Hangisinin senin cümlen olduğunu seçmen gerekiyor.'
+    ],
+    choices:[
+      {t:'…başka bir dalda uyanırım.', tag:'SEZGİ', fx:s=>{ s.zeka+=1; s.chaos+=3; return 'Çatlak bu cümleyi yutuyor ve bir saniye geri veriyor, senin sesinle. Gelecekten mi, geçmişten mi, bilmiyorsun.'; }},
+      {t:'…buradakileri önce çıkarırım.', tag:'MERHAMET', fx:s=>{ s.merhamet+=2; s.civilians+=5; hurt(4); return 'Cümle ağzından çıkarken bir moloz omzunu sıyırıyor. Üç kişi, cümlenin bittiği yere koşuyor.'; }},
+      {t:'…Doom gülümser. Bunu biliyorum.', tag:'ZEKA', fx:s=>{ s.zeka+=1; s.doomAtt+=1; return 'Çatlak susuyor. Bu cümle onu ilgilendirmiyor. Başka birini ilgilendiriyor.'; }}
+    ]
+  }),
+  shelter:s=>({
+    title:'Cümleyi bitir',
+    text:[
+      `${s.loc.shelter} kapısında ${s.leader} bir liste okuyor. Son satır boş.`,
+      '<em>"İçeri sadece şunu diyebilen girer…"</em>',
+      'Liste sana dönüyor.'
+    ],
+    choices:[
+      {t:'…arkamda biri daha var.', tag:'MERHAMET', fx:s=>{ s.merhamet+=1; s.civilians+=4; return `${s.leader} kalemi indiriyor. "O zaman iki kişi," diyor. Kapı ikinize de açılıyor.`; }},
+      {t:'…adım listede yok. Yine de aç.', tag:'İKNA', fx:s=>{ s.zeka+=1; if(s.zeka>=4){ s.civilians+=2; return `${s.leader} bir süre bakıyor, sonra kapıyı aralıyor. "Cümle fena değil," diyor.`; } return `${s.leader} başını sallıyor. "Cümle yetmez." Kapı kapanıyor.`; }},
+      {t:'…ben dışarıda kalırım.', tag:'DİRENİŞ', fx:s=>{ s.cesaret+=1; s.merhamet+=1; return `${s.leader} bunu bir yere not ediyor. Listeye yazılmıyorsun. Kapı arkandakilere açılıyor.`; }}
+    ]
+  }),
+  phone:s=>({
+    title:'Cümleyi bitir',
+    text:[
+      'Bir mesaj düşüyor. Gönderen yok. Tek bir yarım cümle var.',
+      `<em>"${CHARS[s.primary].name} sana şunu söylememi istedi…"</em>`,
+      'Mesaj orada bitiyor. Gerisi sana kalmış gibi.'
+    ],
+    choices:[
+      {t:'…güven. Bu gece bir kez.', tag:'BAĞ', fx:s=>{ s.bond[s.primary]=(s.bond[s.primary]||0)+1; addAlly(s.primary); return 'Cümleyi böyle bitirince ekran bir kez yeşil yanıyor, sonra kararıyor. Güven, bir mesajda garip duruyor. Yine de cebine koyuyorsun.'; }},
+      {t:'…güvenme. Herkes yalan söylüyor.', tag:'ZEKA', fx:s=>{ s.zeka+=1; s.bond[s.primary]=(s.bond[s.primary]||0)-1; return 'Mesajı silmiyorsun. Cümleyi bitirmen yetiyor. Bir dakika sonra aynı numara arıyor ve açmıyorsun.'; }},
+      {t:'…artık çok geç.', tag:'BENCİL', fx:s=>{ s.chaos+=2; return 'Mesaj "iletildi" diyor. Kime, bilmiyorsun. Cümle bir yerde birini durdurmuş olabilir. Ya da hızlandırmış.'; }}
+    ]
+  }),
+  night:s=>({
+    title:'Cümleyi bitir',
+    text:[
+      `${s.comp} yanında yürüyor ve bir süredir susuyor. Sonra, kaldırıma bakarak:`,
+      '<em>"Sabah olursa ilk işim…"</em>'
+    ],
+    choices:[
+      {t:'…adını birine söylemek.', tag:'MERHAMET', fx:s=>{ s.merhamet+=1; s.luck+=1; return `${s.comp} gülümsüyor, yorgun. "O zaman sabahı ben de isterim," diyor. Cümle ikinizin oluyor.`; }},
+      {t:'…bu sokağı hiç görmemiş olmak.', tag:'SEZGİ', fx:s=>{ s.zeka+=1; s.chaos+=1; return 'İkiniz de bir süre konuşmuyorsunuz. Cümle doğru. Bu, yürümeyi durdurmuyor.'; }},
+      {t:'…sağ olduğumu saymak. Başka bir şey değil.', tag:'HAYATTA KAL', fx:s=>{ s.selfish+=1; return `${s.comp} başını sallıyor. "Yeterli bir sabah," diyor. İkiniz de buna inanmıyorsunuz. Yine de cümle duruyor.`; }}
+    ]
+  }),
+  mark:s=>({
+    title:'Cümleyi bitir',
+    text:[
+      s.flags.mark
+        ? 'Avucundaki yeşil çizgi, sen konuşunca, nabız gibi atıyor. Cümleyi o bitirmek istiyor.'
+        : 'Avucun boş. Yine de bir cümle orada başlıyor, derinin altında.',
+      '<em>"Bu işaret demek ki…"</em>'
+    ],
+    choices:[
+      {t:'…beni seçti. Ben onu değil.', tag:'SEZGİ', fx:s=>{ s.flags.mark=true; s.zeka+=1; s.doomAtt+=1; return 'Çizgi bir kez parlıyor. Cümle doğruysa, bu gece sen av değilsin. Dosyasın.'; }},
+      {t:'…bir yara. Geçecek.', tag:'DÜŞÜK RİSK', fx:s=>{ s.cesaret+=1; return 'Çizgi sönmüyor. Cümlen ona yetmiyor. Sen yürümeye devam ediyorsun.'; }},
+      {t:'…Doom’un adının bende yazılışı.', tag:'ZEKA', fx:s=>{ s.zeka+=1; s.doomAtt+=2; s.flags.mark=true; return 'Bunu söyleyince çizgi soğuyor. Beğenilmiş bir cümle gibi. Bu soğukluk uzun sürüyor.'; }}
+    ]
+  }),
+  end:s=>({
+    title:'Cümleyi bitir',
+    text:[
+      'Gökyüzü bir nefes alıyor. Bir sonraki sahne daha büyük. Bu, son küçük cümlen.',
+      `<em>"Bu gece bittiğinde ben…"</em>`
+    ],
+    choices:[
+      {t:'…hâlâ burada olacağım.', tag:'DİRENİŞ', fx:s=>{ s.cesaret+=1; s.merhamet+=1; return 'Cümleyi yüksek sesle söylüyorsun. Birkaç kişi duyuyor. Bu, onları da bağlıyor.'; }},
+      {t:'…ne olduğumu ancak o zaman bileceğim.', tag:'SEZGİ', fx:s=>{ s.zeka+=1; s.truths+=1; return 'Cümle eksik kalıyor, bilerek. Eksik cümleler bu gecede daha uzun yaşıyor.'; }},
+      {t:'…başka bir dalda uyanmış olacağım.', tag:'HAYATTA KAL', fx:s=>{ s.chaos+=3; s.selfish+=1; return 'Çatlak bu cümleyi seviyor. Kenarları bir parmak daha açılıyor.'; }}
+    ]
+  })
+};
+const LABELS = {act1:'ÇATLAK', A:'ANOMALİ', E:'TEMAS', B:'KIRILMA', F:'BAĞ', C:'AYRILIK', X:'AV', S:'SÖZ', finale:'KIYAMET GÜNÜ'};
 const ASIDE = {
   steve:[
     {line:'Bir sokak ötedeki megafondan, bağırmayan bir ses geliyor. Steve Rogers: "Bu bölgede kimse tek başına kalmasın."', t:'Steve’in sesine doğru bir kapı tut.', back:'Kum torbalarının arasında bir kapıyı açık tutuyorsun. Steve seni uzaktan görüyor ve başını bir kez sallıyor. Bağ, bu gece ilk kez bir yere oturuyor.'},
@@ -1669,6 +1839,7 @@ function getScene(id){
   else if(k==='F') sc = (FOLLOW[v]||FOLLOW.steve)(S);
   else if(k==='C') sc = crossScene(S);
   else if(k==='X') sc = EVX[v](S);
+  else if(k==='S') sc = (SAY[v]||SAY.radio)(S);
   else sc = SC.finale(S);
   sc.label = LABELS[k]||'SAHNE';
   return sc;
@@ -1822,7 +1993,7 @@ function goNext(){
 }
 function goNextBody(){
   remember(false);
-  if(S.step>0) S.chaos += Math.max(2, Math.round(S.diff.chaos * 0.68)) + rnd(0,2);
+  if(S.step>0) S.chaos += Math.max(1, Math.round(S.diff.chaos * 0.32));
   if(S.chaos>=100){ S.chaos=100; return endGame('erased'); }
   if(S.step>=S.queue.length) return;
   const id = S.queue[S.step]; S.step++; S.sceneNo++;
