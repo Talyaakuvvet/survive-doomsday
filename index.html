@@ -150,8 +150,33 @@ body.shake #app{animation:shake .35s}
 .hud-stats{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--mute)}
 .filebtn{font-family:var(--mono);font-size:10px;letter-spacing:.18em;border:1px solid rgba(75,227,147,.45);padding:7px 10px;border-radius:3px;color:var(--bone)}
 .filebtn b{color:var(--gold);margin-left:6px}
-.bondline{margin-top:7px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.bondline{margin-top:7px;display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .bondline b{color:var(--bone);font-weight:600}
+.relgo{color:var(--mute);letter-spacing:.16em;flex:none}
+.rel{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.relw{display:flex;gap:8px;align-items:flex-start;min-width:0}
+.relw i{color:var(--gold);font-style:normal;margin-top:3px}
+.relw b{display:block;font-family:var(--display);font-size:18px;font-weight:700;color:#f7f0d8;line-height:1.15}
+.relw small{display:block;margin-top:3px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+.rpill{flex:none;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(205,232,214,.28);color:#c5cec6;border-radius:999px;padding:6px 9px}
+.rpill.warm{color:#bff5d6;border-color:rgba(75,227,147,.7)}
+.rpill.cold{color:#ffc1c4;border-color:rgba(224,71,79,.75)}
+.rpill.doom{color:#f2e3b8;border-color:rgba(205,182,122,.75)}
+.medals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px}
+.medal{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.medal .ring{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%, rgba(32,64,46,.9), #070c09 68%);box-shadow:inset 0 0 0 1px rgba(205,182,122,.8), inset 0 0 0 5px rgba(0,0,0,.4)}
+.medal .ring svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.6}
+.medal.death .ring{box-shadow:inset 0 0 0 1px rgba(224,71,79,.85), inset 0 0 0 5px rgba(0,0,0,.45)}
+.medal.death .ring svg{stroke:#e0474f}
+.medal.alive .ring svg{stroke:#4be393}
+.medal.unk .ring svg{stroke:var(--amber)}
+.medal.secret .ring{border-radius:0;clip-path:polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);box-shadow:none;background:#102018}
+.medal.secret .ring svg{stroke:#4be393}
+.medal small{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-align:center;text-transform:uppercase;color:var(--gold);line-height:1.3;max-width:100%}
+.medal.locked{opacity:.42}
+.medal.locked .ring{box-shadow:inset 0 0 0 1px rgba(205,182,122,.35), inset 0 0 0 5px rgba(0,0,0,.45);background:#070c09}
+.medal.locked.secret .ring{background:#0c100e}
+.medal.locked small{color:var(--dim)}
 .hpwrap{display:flex;align-items:center;gap:9px;margin-top:8px}
 .hplbl{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--mute);flex:none}
 .hpbar{flex:1;height:9px;border-radius:6px;background:rgba(224,71,79,.12);border:1px solid var(--line2);overflow:hidden}
@@ -368,7 +393,7 @@ body.doom .kicker{color:var(--gold)}
           <button class="filebtn" id="btnBag">DOSYA<b id="vBag">0</b></button>
         </div>
       </div>
-      <div class="bondline" id="hBond">BAĞ · —</div>
+      <button type="button" class="bondline" id="btnRel"><span id="hBond">BAĞ · —</span><span class="relgo">İLİŞKİLER</span></button>
       <div class="hpwrap"><span class="hplbl">CAN</span><div class="hpbar"><i id="bHp"></i></div><span class="hppct" id="vHp">100</span></div>
       <div class="meters">
         <div class="mtr inc"><span>İnkürsiyon</span><div class="mt"><i id="bCh"></i></div><b id="vCh">0%</b></div>
@@ -1668,13 +1693,9 @@ function updHUD(){
   $('#vM').textContent = stat('#mM',S.merhamet);
   $('#vBag').textContent = S.items.length + S.allies.length;
   const bondEl = $('#hBond');
-  if(bondEl){
-    const k = S.primary;
-    const b = k ? (S.bond[k]||0) : 0;
-    const word = b>=4?'sağlam':b>=2?'ısınıyor':b>=1?'var':b<=-2?'kopuk':b<0?'gergin':'yeni';
-    const who = k && CHARS[k] ? CHARS[k].name : '—';
-    const near = k && S.allies.includes(k) ? ' · yanında' : '';
-    bondEl.innerHTML = `${who} · bağ <b>${word}</b>${near}`;
+  if(bondEl && S.primary && CHARS[S.primary]){
+    const hero = relations().find(r=>r.key==='hero');
+    bondEl.innerHTML = `${CHARS[S.primary].name} · <b>${hero?hero.st:'—'}</b>`;
   }
 }
 
@@ -1725,6 +1746,7 @@ function renderSceneBody(sc){
     box.appendChild(b);
   });
   updHUD();
+  relSnap = relations().map(r=>({key:r.key, st:r.st}));
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -1785,7 +1807,9 @@ function showResult(r, b, extra){
   const dead = ending && ENDINGS[ending].type==='ÖLÜM';
   res.innerHTML = `<h4>${ending?(dead?'// SİNYAL KAYBOLDU':'// SONUÇ'):'// SONUÇ'}</h4><p>${r.text||''}</p>${extra?`<p class="rune">${extra}</p>`:''}<div class="deltas">${d.join('')}</div><button class="cta${ending?' gold':''}" id="btnNext">${ending?'Sonuç dosyasını aç':'Devam et'} <span>→</span></button>`;
   res.className='result on';
+  const changed = relChange();
   updHUD();
+  if(changed) toast(`${changed.name} · ${changed.st}`);
   if(dead){ flash('red'); vib([80,60,160]); }
   remember(true, ending||null);
   $('#btnNext').addEventListener('click',()=>{ blip(330,.05,'square',.03); ending ? endGame(ending) : goNext(); });
@@ -1903,14 +1927,89 @@ function nightWhen(t){
   try{ return new Date(t).toLocaleString('tr-TR',{day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}); }
   catch(e){ return ''; }
 }
+const MARK = {
+  death:'<svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l14 8M19 8L5 16"/></svg>',
+  alive:'<svg viewBox="0 0 24 24"><path d="M12 3l7 9-7 9-7-9z"/></svg>',
+  unk:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 5v7l4 3"/></svg>',
+  secret:'<svg viewBox="0 0 24 24"><path d="M12 3l2.2 6.4H21l-5.4 4 2.1 6.6L12 16.8 6.3 20l2.1-6.6L3 9.4h6.8z"/></svg>'
+};
+function heroPill(s){
+  const k = s.primary;
+  if(k==='doom') return doomPill(s);
+  const b = (s.bond&&s.bond[k])||0;
+  if(s.flags.snubbed===k && s.flags.favored!==k) return ['KIRGIN','cold'];
+  if(b<=-2) return ['KOPUK','cold'];
+  if(b<0) return ['MESAFELİ','mid'];
+  if(s.flags.favored===k) return ['YANINDA','warm'];
+  if(s.allies.includes(k) && b>=3) return ['ISINIYOR','warm'];
+  if(s.allies.includes(k)) return ['TANIŞIK','warm'];
+  if(s.met.includes(k)) return ['KARŞILAŞTIN','mid'];
+  if(b>=1) return ['İZİNİ GÖRDÜN','mid'];
+  return ['ARANIYOR','mid'];
+}
+function doomPill(s){
+  if(s.flags.defiedDoom) return ['MEYDAN OKUDUN','cold'];
+  if(s.flags.kneeled || s.flags.favored==='doom') return ['HÜKMEDİYOR','doom'];
+  if(s.doomAtt>=6) return ['İZLER','doom'];
+  if(s.doomAtt>=3) return ['NOT ALIYOR','doom'];
+  if(s.doomAtt>=1) return ['FARK ETTİ','mid'];
+  return ['UMURSAMIYOR','mid'];
+}
+function peoplePill(s){
+  if(s.flags.favored==='people') return ['SENİ SEÇTİ','warm'];
+  if(s.flags.leftShelter) return ['TERK ETTİN','cold'];
+  if(s.selfish>=2 && s.civilians<6) return ['UNUTULMUŞ','cold'];
+  if(s.civilians>=18) return ['GÜVENİYOR','warm'];
+  if(s.civilians>=6) return ['TANIYOR','mid'];
+  if(s.civilians>0) return ['GÖRDÜ','mid'];
+  return ['YABANCI','mid'];
+}
+function relations(){
+  if(!S) return [];
+  const rows = [];
+  const k = S.primary;
+  if(k && CHARS[k]){
+    const [st,cls] = heroPill(S);
+    rows.push({key:'hero', name:CHARS[k].name, sub:'bu gece aradığın', st, cls});
+  }
+  if(k!=='doom'){
+    const [st,cls] = doomPill(S);
+    rows.push({key:'doom', name:'Doctor Doom', sub:'kıyametin sahibi', st, cls});
+  }
+  const [pst,pcls] = peoplePill(S);
+  rows.push({key:'people', name:'Sokaktakiler', sub:S.loc?S.loc.name:'', st:pst, cls:pcls});
+  if(S.flags.leaderRedeemed) rows.push({key:'leader', name:S.leader, sub:'sığınak', st:'AFFEDİLDİ', cls:'warm'});
+  else if(S.flags.betrayalExposed) rows.push({key:'leader', name:S.leader, sub:'sığınak', st:'İFŞA ETTİN', cls:'cold'});
+  else if(S.flags.leftShelter) rows.push({key:'leader', name:S.leader, sub:'sığınak', st:'BIRAKTIN', cls:'cold'});
+  if(S.flags.savedChild) rows.push({key:'child', name:'Çocuk', sub:'pusula', st:'KURTARDIN', cls:'warm'});
+  else if(S.flags.compassLead) rows.push({key:'child', name:'Çocuk', sub:'pusula', st:'BİRLİKTE', cls:'mid'});
+  else if((S.items||[]).includes('Doom Pusulası')) rows.push({key:'child', name:'Çocuk', sub:'pusula', st:'BIRAKTIN', cls:'cold'});
+  return rows;
+}
+let relSnap = null;
+function relChange(){
+  const now = relations();
+  let hit = null;
+  if(relSnap){
+    hit = now.find(r=>{
+      const old = relSnap.find(p=>p.key===r.key);
+      return !old || old.st!==r.st;
+    }) || null;
+  }
+  relSnap = now.map(r=>({key:r.key, st:r.st}));
+  return hit;
+}
+function relHTML(){
+  const rows = relations();
+  if(!rows.length) return '<p class="prog">Gece başlayınca ilişkiler burada birikir.</p>';
+  return rows.map(r=>`<div class="rel"><div class="relw"><i>›</i><div><b>${r.name}</b><small>${r.sub}</small></div></div><span class="rpill ${r.cls}">${r.st}</span></div>`).join('');
+}
 function archiveHTML(){
   const d = store.get('sad_endings',[]);
-  const stats = store.get('sad_stats',{});
-  const cards = ENDING_ORDER.map((k,i)=>{ const E=ENDINGS[k], u=d.includes(k), cls=TYPECLS[E.type];
-    const st = stats[k];
-    const meta = u ? `${E.rarity.toUpperCase()}${st?` · ${st.n} GECE · ${Number(st.best||0).toLocaleString('tr-TR')}`:''}` : 'KİLİTLİ';
-    return `<div class="acard t-${cls} ${u?'':'locked'}"><small>#${String(i+1).padStart(2,'0')} · ${meta}</small><strong>${u?E.title:'▒▒▒▒▒▒▒'}</strong><span class="tt" style="color:${cls==='death'?'var(--red2)':cls==='secret'?'var(--green)':cls==='unk'?'var(--amber)':'#ddd'}">${E.type}</span></div>`; }).join('');
-  return `<p class="prog">KEŞFEDİLEN: ${d.length}/${ENDING_ORDER.length} · EN İYİ SKOR: ${store.get('sad_best',0).toLocaleString('tr-TR')}</p><p class="prog">Bu tarayıcıda durur. Instagram ile Safari ayrı dosya tutar.</p><div class="agrid">${cards}</div>`;
+  const cards = ENDING_ORDER.map((k)=>{ const E=ENDINGS[k], u=d.includes(k), cls=TYPECLS[E.type];
+    const icon = MARK[cls]||MARK.alive;
+    return `<div class="medal ${cls} ${u?'':'locked'}"><div class="ring">${u?icon:''}</div><small>${u?E.title:'••••'}</small></div>`; }).join('');
+  return `<p class="prog">KEŞFEDİLEN: ${d.length}/${ENDING_ORDER.length} · EN İYİ SKOR: ${store.get('sad_best',0).toLocaleString('tr-TR')}</p><p class="prog">Yuvarlaklar açık son. Altıgenler gizli son. Kilitliler bu tarayıcıda durur.</p><div class="medals">${cards}</div>`;
 }
 function nightsHTML(){
   const nights = store.get('sad_nights',[]);
@@ -2062,6 +2161,7 @@ $('#btnNights2').addEventListener('click',()=>openSheet('Gece Kayıtları',night
 $('#btnArchive').addEventListener('click',()=>openSheet('Son Arşivi',archiveHTML()));
 $('#btnArch2').addEventListener('click',()=>openSheet('Son Arşivi',archiveHTML()));
 $('#btnBag').addEventListener('click',()=>openSheet('Çanta & Müttefikler',bagHTML()));
+$('#btnRel').addEventListener('click',()=>openSheet('İlişkiler', relHTML()));
 $('#shClose').addEventListener('click',closeSheet);
 $('#sheet').addEventListener('click',e=>{ if(e.target.id==='sheet') closeSheet(); });
 function stripTags(t){ return String(t||'').replace(/<[^>]+>/g,''); }
