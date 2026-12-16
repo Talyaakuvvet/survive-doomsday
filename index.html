@@ -252,6 +252,11 @@ body.doom .kicker{color:var(--gold)}
 .choice.secret .k{color:var(--green);border-color:rgba(75,227,147,.6)}
 .choices.locked .choice{pointer-events:none}
 .choices.locked .choice:not(.picked){opacity:.35}
+.say{display:flex;gap:8px;margin-top:2px}
+.say input{flex:1;min-width:0;background:rgba(0,0,0,.25);border:1px solid var(--line2);border-radius:6px;color:#f2f4ef;padding:13px 14px;font:inherit;font-size:16px}
+.say input::placeholder{color:var(--mute)}
+.say button{border:1px solid rgba(205,182,122,.45);background:var(--panel2);color:var(--gold);padding:0 14px;border-radius:6px;font-family:var(--mono);letter-spacing:.14em;font-size:11px}
+.choices.locked .say{pointer-events:none;opacity:.4}
 .choice.picked{border-color:var(--green);background:rgba(9,30,19,.9);opacity:1}
 .result{display:none}
 .result.on{display:block;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:6px;padding:20px;animation:pin .5s both}
@@ -358,14 +363,14 @@ body.doom .kicker{color:var(--gold)}
       <p class="eyebrow"><span class="dot"></span>Hayran yapımı · çoklu evren deneyi</p>
       <h1 class="mega">İKİ EVREN<br>ÇARPIŞIYOR.</h1>
       <p class="mega-sub">SEN NEYİ FEDA EDECEKSİN?</p>
-      <p class="lede">Her kararın bir sonucu var. Herkes kurtulamayacak. Her girişte başka bir evren açılır. Üç hikâye seçersin. Hepsini bitiremezsin.</p>
+      <p class="lede">Her kararın bir sonucu var. Herkes kurtulamayacak. Her girişte başka bir hayat açılır. Kahramanlar o hayatın içine sonra girer.</p>
       <div class="start-actions">
         <button class="cta" id="btnEnter">Çoklu evrene gir <span>→</span></button>
         <button class="ghost" id="btnResume" hidden>Kaldığın geceden devam et</button>
         <button class="ghost" id="btnNights">Gece kayıtları</button>
       </div>
       <div class="pillars">
-        <div><h6>Üç ayrı hikâye</h6><p>Her karakterin kendi sırrı, kendi kavgası var. Biri düşünce diğeri başka konuşur.</p></div>
+        <div><h6>Önce senin hayatın</h6><p>Meslek değil, geçmiş. Ailen, kaybın, eşyan. Onlar seçilmez; her gecede sana verilir ve sonra hatırlanır.</p></div>
         <div><h6>Gece hatırlar</h6><p>Bir kararın bedeli hemen çıkmayabilir. Güven, sadakat ve kayıplar sonraki sahnede durur.</p></div>
         <div><h6>Sayılmaz</h6><p>Ölürsen biter. Hikâyeler kapanırsa da biter. Kaç sahne olduğu baştan belli değildir.</p></div>
       </div>
@@ -376,18 +381,18 @@ body.doom .kicker{color:var(--gold)}
   <section class="screen" id="s-assign">
     <p class="eyebrow" style="margin-top:8px"><span class="dot"></span>Dal seçiliyor</p>
     <h2 class="h2">Dosyan açılıyor</h2>
-    <p class="sub">Çoklu evren senin için bir dünya seçiyor. Sonra üç hikâye seçeceksin. Hepsini kurtaramazsın.</p>
+    <p class="sub">Bu gece sana bir geçmiş veriliyor. Sen seçmiyorsun. Telefonu açıp açmayacağın, mesaja ne yazacağın ve kapıdan çıkıp çıkmayacağın senin.</p>
     <div class="file">
       <div class="stamp">ONAYLANDI</div>
       <p class="eyebrow">Kod adı</p>
       <div class="code" id="aCode">DENEK #----</div>
       <div class="slot"><label>Evren</label><div class="v" id="aUni">—</div></div>
       <div class="slot"><label>Konum</label><div class="v" id="aLoc">—</div></div>
-      <div class="slot"><label>Kimlik</label><div class="v" id="aJob">—</div></div>
+      <div class="slot"><label>Geçmiş</label><div class="v" id="aJob">—</div></div>
       <div class="slot"><label>Tehdit</label><div class="v" id="aDiff">—</div></div>
     </div>
     <p class="brief" id="aBrief"></p>
-    <button class="cta block" id="btnBegin">Üç hikâyeyi seç <span>→</span></button>
+    <button class="cta block" id="btnBegin">Bu hayata gir <span>→</span></button>
   </section>
 
   <section class="screen" id="s-bonds">
@@ -509,6 +514,96 @@ const LOCATIONS = [
    open:'Tempelhof’un eski pistinde açık hava konseri yarıda kesiliyor. Hoparlörlerden müzik yerine uzak bir radyonun sesi geliyor; başka bir dilde, başka bir yılda yayın yapan bir radyonun. Hangar çatılarının üstünde gökyüzü bir fermuar gibi açılıyor.'},
 ];
 
+const LIVES = [
+  {id:'student', hero:'spidey', work:'Üniversite öğrencisi', kin:'annen', object:'Kampüs kartı',
+    line:'Yirmi iki yaşındasın. Kira gecikmiş, defterin açık, annen her akşam aynı saatte arar.',
+    loss:'Baban iki yıl önce gitti. Annen hâlâ her akşam arıyor.',
+    fx:s=>{s.zeka+=1;},
+    place:s=>`${s.loc.name} içinde kiralık bir oda. Masada bitmemiş bir ödev, yerde ayakkabılar.`,
+    phone:s=>`${s.kinName}, annen. Her akşam bu saatte arar. “Yedin mi?” diye soracak.`,
+    msg:s=>'Annen: “Bugün derse girdin mi? Kapıyı kilitledin mi?”',
+    meet:(s,who)=> who==='spidey'
+      ? `Çatıdaki çocuk senin kampüsünün oradan. Seni kütüphanenin merdiveninden hatırlıyor olabilir. Sen onu hatırlamıyorsun.`
+      : `${CHARS[who].name} seni öğrenci diye görüyor. Bu gece bu, bir küçümseme değil.`},
+  {id:'medic', hero:'steve', work:'Eski sağlık görevlisi', kin:'eski vardiya arkadaşın', object:'Eski telsiz', nurse:true,
+    line:'Sokaklarda çalıştın. Üniformayı bıraktın ama ellerin hâlâ başkasının nabzını arıyor.',
+    loss:'Son vardiyanda birini ambülansa yetiştiremedin. İstifa ettin.',
+    fx:s=>{s.merhamet+=2;},
+    place:s=>`Vardiya bitti sayılır. ${s.loc.spot.charAt(0).toLocaleUpperCase('tr-TR')+s.loc.spot.slice(1)}. Ceketinin cebinde eski telsiz.`,
+    phone:s=>`${s.kinName}. Eski vardiyadan. Bu saatte araması iyi haber değildir.`,
+    msg:s=>'“Merkez yine seni soruyor. Dönme. Ama bu sefer dönmeni isteyen ben değilim.”',
+    meet:(s,who)=> who==='steve'
+      ? `Steve önlüğünün izine bakıyor. “Yaraları sen sararsın,” diyor. “Kapıyı ben tutarım. Karıştırmayız.”`
+      : `${CHARS[who].name} ellerine bakıyor. “Sen bunu daha önce yaptın,” diyor. Sormuyor, tespit ediyor.`},
+  {id:'stark', hero:'ff', work:'Stark taşeronu mühendisi', kin:'proje şefin', object:'Personel kartı', tech:true,
+    line:'Stark’ın bu şehirdeki taşeronunda çalışıyorsun. Rozetin hâlâ boynunda.',
+    loss:'Proje kapanınca ekibin dağıldı. Kartın hâlâ geçiyor. Nereye, bilmiyorsun.',
+    fx:s=>{s.zeka+=2;},
+    place:s=>`Atölye, ${s.loc.landmark} tarafında. Masada Stark logolu bir kart, soğumuş bir çay.`,
+    phone:s=>`${s.kinName}, proje şefin. İşten çıktığından beri ilk kez arıyor.`,
+    msg:s=>'“Kartını kullanma. Bu akşam değil. Biri sordu.”',
+    meet:(s,who)=> who==='ff'
+      ? `Reed kartındaki logoyu görüyor. “Stark taşeronu. Demek bu evrende doğmuş birisin. Bize lazım olan bu.”`
+      : who==='doom'
+        ? `Doom kartı tanıyor. “Stark’ın artığı,” diyor. “Dosyan bende daha düzgün durur.”`
+        : `${CHARS[who].name} rozete bakıyor, sana değil. “O firma bu gece kimseyi korumaz.”`},
+  {id:'gang', hero:'bucky', work:'Sokak bağlantısı', kin:'sokaktaki ortağın', object:'Borç yazılı bir kâğıt',
+    line:'Bu mahallede adın bir çeteyle birlikte anılıyor. Borçlu olduğun kişi bu akşam da sokakta.',
+    loss:'Abini o hesapla kaybettin. Kâğıt hâlâ cebinde.',
+    fx:s=>{s.cesaret+=1; s.luck+=1;},
+    place:s=>`${s.loc.spot.charAt(0).toLocaleUpperCase('tr-TR')+s.loc.spot.slice(1)}. Arka masa. Çay soğuk. Cebinde bir isim ve bir rakam.`,
+    phone:s=>`${s.kinName}. Ortak. Bu saatte ararsa ya borç ister ya haber getirir.`,
+    msg:s=>'“Bu gece dışarı çıkma. Yeşil ışığı görenler eve girmiyor.”',
+    meet:(s,who)=> who==='bucky'
+      ? `Bucky cebindeki kâğıdı görüyor. “Borç,” diyor. “Ben de bir borçla yürüdüm. Ateş etmeden önce onu koy.”`
+      : `${CHARS[who].name} seni temiz biri sanmıyor. Bu, sana kızdığı anlamına gelmiyor.`},
+  {id:'support', hero:'steve', work:'Eski Avengers destek personeli', kin:'eski telsiz operatörün', object:'Eski kulaklık',
+    line:'Bir süre onların telsizini tuttun. Sonra ayrıldın. Kulaklık çekmecede.',
+    loss:'O gece hattı sen kapattın. Kimi kurtarmadığını hâlâ bilmiyorsun.',
+    fx:s=>{s.zeka+=1; s.cesaret+=1;},
+    place:s=>`${s.loc.name} içinde sıradan bir daire. Çekmecede, kullanmadığın bir kulaklık.`,
+    phone:s=>`Eski hat. ${s.kinName}. “Kanal açık,” diyecek. Bıraktığın işin sesi.`,
+    msg:s=>'“Kod hâlâ sende. Bu gece biri onu soracak. Ben söylemedim.”',
+    meet:(s,who)=> who==='steve'
+      ? `Steve duruyor. “Lojistik,” diyor. “Geçen sefer telsizi sen tutuyordun. Hattı neden kapattığını sormayacağım. Henüz.”`
+      : `${CHARS[who].name} seni sivillerden ayırıyor. “Sen içerideydin,” diyor. “Kısa süre. Yeter.”`},
+  {id:'migrant', hero:'thor', work:'Ailesini kaybetmiş bir göçmen', kin:'kardeşin', object:'Aile fotoğrafı',
+    line:'Bu şehre tek başına geldin. Fotoğraftakilerin çoğu artık yok.',
+    loss:'Sınırda dağıldınız. Kardeşinin numarasını hâlâ çeviriyorsun. Bazen açılıyor.',
+    fx:s=>{s.merhamet+=1; s.cesaret+=1;},
+    place:s=>`${s.loc.name} içinde bir oda. Bavul hâlâ dolu, sanki yarın gidecekmişsin gibi.`,
+    phone:s=>`${s.kinName}. Kardeşinin numarası. Bazen o açar, bazen bir yabancı.`,
+    msg:s=>'Bilinmeyen bir numara: “Buradayız. Işık yeşil olunca çıkma.”',
+    meet:(s,who)=> who==='thor'
+      ? (s.flags.kept==='leave'
+        ? `Thor odaya bakıyor. Fotoğraf yok. “Kaybı olanlar göğü daha çabuk duyar,” diyor. “Yanımda durursan, köprüyü sana sorarım.”`
+        : `Thor fotoğrafa bakmıyor. “Kaybı olanlar göğü daha çabuk duyar,” diyor. “Yanımda durursan, köprüyü sana sorarım.”`)
+      : `${CHARS[who].name} bavuluna bakıyor. “Gidecek bir yerin var mı?” diye sormuyor. Sormaması da bir nezaket.`},
+  {id:'tech', hero:'strange', work:'Gizli tesis teknisyeni', kin:'laboratuvar sorumlusu', object:'Laboratuvar anahtarı', tech:true,
+    line:'Adı dosyada geçmeyen bir tesiste gece vardiyası tutuyorsun. Anahtar sende.',
+    loss:'Geçen ay bir oda kapatıldı. İçindekini sana söylemediler.',
+    fx:s=>{s.zeka+=2; s.chaos+=2;},
+    place:s=>`Tesis, ${s.loc.landmark} tarafında, yerin altında. Nöbetin bitmek üzere. Anahtar hâlâ belinde.`,
+    phone:s=>`${s.kinName}, laboratuvar sorumlusu. Bu hatta bağırmaz. Bağırırsa iş büyüktür.`,
+    msg:s=>'“Kat 3’ü kilitle. Kartını Doom’un yeşil kanalı okumasın.”',
+    meet:(s,who)=> who==='strange'
+      ? `Strange anahtara bakıyor. “O kapı,” diyor. “Doom da aynı anahtarı istiyor. Sende olması bir tesadüf değil.”`
+      : who==='doom'
+        ? `Doom anahtarı tanıyor. “Benim tesisim,” diyor. “Sen sadece vardiyadasın. Anahtarı bırakırsan yaşarsın.”`
+        : `${CHARS[who].name} anahtarı görüyor ve bir adım geri duruyor. “Onu bu gece kimseye gösterme.”`},
+  {id:'blank', hero:'strange', work:'Geçmişini hatırlamayan biri', kin:'bilmediğin bir numara', object:'Üzerinde adın olmayan anahtar',
+    line:'Adın var. Geçmişin yok. Cebinde bir anahtar, telefonda bir numara.',
+    loss:'Hatırladığın son şey bir koridor ve yeşil bir ışık.',
+    fx:s=>{s.truths+=1; s.chaos+=3;},
+    place:s=>`${s.loc.name} içinde bir otel odası. Bavul boş. Aynada yüzün tanıdık, isim değil.`,
+    phone:s=>'Kayıtlı olmayan bir numara. Daha önce açtın mı, bilmiyorsun.',
+    msg:s=>'“Adın bu değil. Bu gece biri doğru olanı söyleyecek. İnanmadan önce sor.”',
+    meet:(s,who)=> who==='strange'
+      ? `Strange uzun bakıyor. “Adın sende yok,” diyor. “Bende bir dosya var. Açmamı ister misin, yoksa bu gece adsız mı yürüyeceksin?”`
+      : who==='doom'
+        ? `Doom başını eğiyor. “Seni ben boşalttım,” diyor. “Hatırlaman için değil. Hatırlamaman için.”`
+        : `${CHARS[who].name} sana adınla seslenmiyor. Çünkü sen de söylemedin.`}
+];
 const JOBS = [
   {name:'Motor kuryesi', fx:s=>{s.cesaret+=2;}, line:'Şehrin bütün arka sokaklarını ezbere biliyorsun.', route:true},
   {name:'Acil servis hemşiresi', fx:s=>{s.merhamet+=2;}, line:'On iki saatlik vardiyadan yeni çıktın; ellerin hâlâ başkalarının acısını tanıyor.', nurse:true},
@@ -588,6 +683,7 @@ function packRun(){
   finally { S.currentScene = cur; }
   o.uniId = S.uni && S.uni.id;
   o.jobName = S.job && S.job.name;
+  o.lifeId = S.lifeId || (S.life && S.life.id);
   o.diffId = S.diff && S.diff.id;
   o.locId = S.loc && S.loc.id;
   delete o.currentScene;
@@ -596,10 +692,18 @@ function packRun(){
 function reviveRun(o){
   S = o;
   S.uni = UNIVERSES.find(u=>u.id===o.uniId) || S.uni;
-  S.job = JOBS.find(j=>j.name===o.jobName) || S.job;
+  S.life = LIVES.find(l=>l.id===o.lifeId) || null;
+  S.job = S.life ? {name:S.life.work, line:S.life.line, fx:()=>{}, nurse:!!S.life.nurse, tech:!!S.life.tech} : (JOBS.find(j=>j.name===o.jobName) || S.job);
   S.diff = DIFFS.find(d=>d.id===o.diffId) || S.diff;
   S.loc = LOCATIONS.find(l=>l.id===o.locId) || S.loc;
   S.currentScene = null;
+  S.memory = S.memory || {};
+  S.feel = S.feel || {};
+  S.between = S.between || {};
+  S.world = S.world || [];
+  S.worldSeen = S.worldSeen || {};
+  S.stashed = S.stashed || [];
+  S.clock = S.clock || 0;
 }
 function remember(held, pendingEnd){
   if(!S || !S.queue) return;
@@ -623,7 +727,7 @@ function newRun(){
   let dsum=0; const dw={}; DIFFS.forEach((d,i)=>dw[i]=d.w);
   const diff = DIFFS[+wpick(dw)];
   S = {
-    uni:pick(UNIVERSES), loc:pick(LOCATIONS), job:pick(JOBS), diff,
+    uni:pick(UNIVERSES), loc:pick(LOCATIONS), diff,
     hp:diff.hp, maxHp:diff.hp, cesaret:2, zeka:2, merhamet:2, luck:0,
     chaos:rnd(4,14), doomAtt:0, civilians:0, allies:[], met:[], items:[], flags:{},
     bond:{doom:0,loki:0,thor:0,spidey:0,strange:0,steve:0,bucky:0,ff:0},
@@ -632,9 +736,15 @@ function newRun(){
     code:`DENEK #${rnd(1000,9999)}-${pick(['K','V','X','Z','R','Q'])}`,
     step:0, sceneNo:0, cause:null, runs,
     leader:pick(LEADERS), comp:pick(COMPANIONS),
+    voice:{soft:0,sharp:0,quiet:0}, kinName:pick(['Eda','Mert','Leyla','Can','Hakan','Sofia','Yusuf']),
+    memory:{}, feel:{}, between:{}, world:[], worldSeen:{}, clock:0, stashed:[],
   };
+  S.life = pick(LIVES); S.lifeId = S.life.id;
+  S.kin = S.life.kin;
+  S.job = {name:S.life.work, line:S.life.line, fx:()=>{}, nurse:!!S.life.nurse, tech:!!S.life.tech};
   const tw={}; for(const k in TWISTS) tw[k]=TWISTS[k].w; S.twist=wpick(tw);
-  S.job.fx(S); S.uni.mod(S);
+  if(S.life) S.life.fx(S); else if(S.job.fx) S.job.fx(S);
+  S.uni.mod(S);
   for(const k in S.loc.w) S.weights[k]+=S.loc.w[k];
   S.maxHp = Math.max(S.maxHp, S.hp);
   S.primary = null; S.secondary = null; S.queue = [];
@@ -1910,6 +2020,220 @@ function giveTrust(s,k,n){
   if(s.status && s.status[k]==='aranıyor') s.status[k]='karşılaştın';
 }
 function giveLoyal(s,k,n){ s.loyal = s.loyal || {}; s.loyal[k]=(s.loyal[k]||0)+n; }
+const MIND = {
+  steve:{aim:'Kapıyı tutmak', fear:'Birini daha geride bırakmak'},
+  spidey:{aim:'Sokaktakini indirmek', fear:'Kimsenin adını hatırlamaması'},
+  thor:{aim:'Köprüyü açık tutmak', fear:'Göğün bir daha susması'},
+  bucky:{aim:'Avı bitirmek', fear:'Yanlış kişiye ateş etmek'},
+  strange:{aim:'Doğru kapıyı kapatmak', fear:'Yanlış geleceği seçmek'},
+  ff:{aim:'Çatlağı ölçmek', fear:'Ölçünün Doom’a gitmesi'},
+  loki:{aim:'Bir isimle pazarlık etmek', fear:'Elinde koz kalmaması'},
+  doom:{aim:'Evreni düzeltmek', fear:'Düzeltmenin yarım kalması'}
+};
+const ITEM_FOR = {
+  'Kampüs kartı':['spidey'],
+  'Eski telsiz':['steve'],
+  'Personel kartı':['ff','doom'],
+  'Borç yazılı bir kâğıt':['bucky','loki'],
+  'Eski kulaklık':['steve'],
+  'Aile fotoğrafı':['thor'],
+  'Laboratuvar anahtarı':['strange','doom'],
+  'Üzerinde adın olmayan anahtar':['strange','doom']
+};
+function esc(t){ return String(t||'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function feel(s,k,d){
+  if(!k || k==='kin' || !CHARS[k]) return;
+  s.feel = s.feel || {};
+  const f = s.feel[k] = s.feel[k] || {fear:0, suspicion:0, warmth:0};
+  ['fear','suspicion','warmth'].forEach(key=>{ if(d[key]) f[key]=clamp((f[key]||0)+d[key], 0, 6); });
+}
+function noteDeed(s, who, kind, text){
+  if(!who) return;
+  s.memory = s.memory || {};
+  const arr = s.memory[who] = s.memory[who] || [];
+  const line = String(text||'').slice(0,140);
+  if(arr.some(m=>m.kind===kind && m.text===line)) return;
+  arr.push({kind, text:line, step:s.step||0, clock:s.clock||0});
+  if(arr.length>8) arr.shift();
+}
+function readIntent(raw){
+  const t = lower(raw||'').trim();
+  if(!t) return null;
+  const has = (...w)=>w.some(x=>t.includes(x));
+  if(has('sakla','gizle','gösterme')) return 'hide';
+  if(has('incele','bak buna','şuna bak','neye benziyor')) return 'look';
+  if(has('inanmıyorum','şüphe','yalan söyl','güvenmiyorum')) return 'doubt';
+  if(has('yalan','uydur','kandır','sözde')) return 'lie';
+  if(has('söz ver','sözümü','dönerim','tutarım','yanındayım')) return 'promise';
+  if(has('öldür','çekil','vuracağım','tehdit')) return 'threat';
+  if(has('yardım','birlikte','tutayım','korurum','seninleyim gel')) return 'help';
+  if(has('güveniyorum','sana güven','inanıyorum')) return 'trust';
+  if(has('kaçıyorum','bırak beni','gidiyorum')) return 'flee';
+  if(has('al bunu','sana ver','veriyorum','bu senin')) return 'give';
+  if(has('bekle','sonra konuş','acele etme','dur bir')) return 'delay';
+  if(t.includes('?') || has('neden','nasıl','kimsin','ne oldu','ne oluyor')) return 'question';
+  return 'speak';
+}
+function namedItem(s, text){
+  const t = lower(text||'');
+  return (s.items||[]).find(n=>t.includes(lower(n).slice(0, Math.min(8, n.length))));
+}
+function applyIntent(s, who, intent){
+  if(who==='kin'){
+    if(intent==='promise'||intent==='help'||intent==='trust') s.merhamet+=1;
+    if(intent==='lie'||intent==='flee'||intent==='threat') s.selfish+=1;
+    if(intent==='question') s.zeka+=1;
+    return;
+  }
+  if(!CHARS[who]) return;
+  const d = {
+    promise:{warmth:1, suspicion:-1}, lie:{suspicion:2, warmth:-1}, doubt:{suspicion:1},
+    threat:{fear:2, warmth:-1}, help:{warmth:2}, trust:{warmth:2, suspicion:-1},
+    flee:{warmth:-1, suspicion:1}, give:{warmth:1}, delay:{suspicion:1}, speak:{warmth:1}
+  }[intent] || {};
+  feel(s, who, d);
+  if(intent==='help'||intent==='trust'||intent==='promise'||intent==='give') giveTrust(s, who, 1);
+  if(intent==='threat'||intent==='flee'||intent==='lie') giveTrust(s, who, -1);
+  if(intent==='lie'||intent==='betray') giveLoyal(s, who, -1);
+  if(intent==='question') s.zeka+=1;
+  if(intent==='trust' && who==='doom') s.doomAtt+=1;
+  if(intent==='threat' && who==='doom') s.flags.defiedDoom=true;
+}
+function replyTo(who, intent, text, s){
+  const name = who==='kin' ? s.kinName : (CHARS[who] ? CHARS[who].name : 'Karşındaki');
+  const said = `“${esc(text)}”`;
+  if(intent==='hide'){
+    const held = namedItem(s, text) || (s.items||[])[0];
+    if(!held) return 'Saklayacak bir şeyin yok.';
+    s.stashed = s.stashed || [];
+    if(!s.stashed.includes(held)) s.stashed.push(held);
+    return `${held} cebinin dibine iniyor. ${name} görmüyor.`;
+  }
+  if(intent==='look'){
+    const held = namedItem(s, text) || (s.items||[])[0];
+    if(!held) return 'Bakacak bir eşyan yok. Cümlen havada kalıyor.';
+    learn(s, 'look-'+held, `${held} hâlâ sende. Bu gece biri onu tanıyabilir.`);
+    return `${held} avucunda. Sıradan durmuyor. ${name} bakışını oraya kaydırıyor.`;
+  }
+  if(intent==='give'){
+    const held = namedItem(s, text);
+    if(held && who!=='kin'){
+      remItem(held);
+      s.stashed = (s.stashed||[]).filter(x=>x!==held);
+      noteDeed(s, who, 'give', held);
+      return `${name} ${esc(held)} alıyor. “Bunu hatırlarım,” diyor.`;
+    }
+  }
+  if(who==='kin'){
+    if(intent==='promise') return `${name} susuyor. “Sözü duydum,” diyor. “Tut.”`;
+    if(intent==='lie'||intent==='flee') return `${name} sesini alçaltıyor. “Bana bunu söyleme.”`;
+    if(intent==='question') return `${name} cevap vermiyor. “Şimdi soru sırası değil.”`;
+    if(intent==='delay') return `${name} bekliyor. Hat, beklemeyi sevmiyor.`;
+    return `${name} cümleni duyuyor. ${said} Bir şey eklemiyor. Bu gece bunu hatırlayacak.`;
+  }
+  const sus = ((s.feel||{})[who]||{}).suspicion||0;
+  if(intent==='lie' && (sus>=1 || (s.zeka||0)<5)) return `${name} cümleyi bitirmene izin vermiyor. “Bu yalan,” diyor.`;
+  if(intent==='lie') return `${name} başını sallıyor. İnandı. Şimdilik.`;
+  if(intent==='promise') return `${name} sözü tekrar etmiyor. “Duydum,” diyor.`;
+  if(intent==='threat') return who==='doom' ? 'Doom eğlenmiş gibi duruyor. “Tehdit, bir ricadır.”' : `${name} geri atmıyor. “Bunu bir daha söyleme.”`;
+  if(intent==='help') return `${name} omzunu düşürüyor. “O zaman yanımda dur. Konuşmak yetmez.”`;
+  if(intent==='doubt') return `${name} bunu bekliyormuş gibi bakıyor. “Şüphen yerinde.”`;
+  if(intent==='question') return `${name} soruyu duyuyor. Hepsini cevaplamıyor. “Yanlış zaman.”`;
+  if(intent==='trust') return `${name} bir an için sesini alçaltıyor. “Bunu hak ettim mi, bilmiyorum.”`;
+  if(intent==='flee') return `${name} seni tutmuyor. “Git. Bunu ikimiz de hatırlarız.”`;
+  if(intent==='delay') return `${name} bekliyor. Saat senin lehine işlemiyor.`;
+  const bits = {
+    steve:`Steve cümleyi bir emir gibi duymuyor. ${said}`,
+    loki:`Loki gülümsüyor. “Güzel cümle.” ${said}`,
+    doom:`Doom başını eğmiyor. “Kayda geçti.” ${said}`,
+    thor:`Thor göğü değil, seni dinliyor. ${said}`,
+    spidey:`Spider-Man maskenin altından, “Bunu ciddiye alıyorum,” diyor. ${said}`,
+    strange:`Strange cümleyi tartıyor. “Bu, olası bir kapı.” ${said}`,
+    bucky:`Bucky kısa kesiyor. “Duydum.” ${said}`,
+    ff:`Reed başkalarına bakıyor, sonra sana. “Bunu denkleme yazıyorum.” ${said}`
+  };
+  return bits[who] || `${name} dinliyor. ${said}`;
+}
+function mentionOthers(s, who, intent, text){
+  if(who==='kin' || !s.cast) return;
+  s.between = s.between || {};
+  s.cast.forEach(k=>{
+    if(k===who || !CHARS[k]) return;
+    const first = lower(CHARS[k].name.split(' ')[0]);
+    if(!lower(text).includes(first)) return;
+    noteDeed(s, k, (intent==='lie'||intent==='threat')?'betray':'speak', `${CHARS[who].name} yanında adın geçti.`);
+    const key=[who,k].sort().join('|');
+    s.between[key]=(s.between[key]||0)+((intent==='threat'||intent==='lie')?-1:1);
+  });
+}
+function tickWorld(s, here){
+  s.worldSeen = s.worldSeen || {};
+  const clock = s.clock||0;
+  const away = (s.cast||[]).filter(k=>k!==here && s.status && s.status[k]!=='dead');
+  if(clock>=22 && !s.worldSeen.shelter){
+    s.worldSeen.shelter = true;
+    return `${s.loc.shelter} dolmaya başladı. ${s.leader} kapıyı tutuyor. Sen orada değilsin.`;
+  }
+  if(clock>=38){
+    const k = away.find(id=>(s.arcAt[id]||0)===0 && !s.worldSeen['move_'+id]);
+    if(k){
+      s.worldSeen['move_'+k] = true;
+      s.flags['alone_'+k] = true;
+      if(k==='loki'){ s.chaos+=2; return 'Loki senin olmadığın yerde bir isim sattı. Kime sattığını henüz bilmiyorsun.'; }
+      if(k==='doom'){ s.doomAtt+=1; return 'Doom bir sokağı kapattı. Seni sormadı.'; }
+      if(k==='steve') return 'Steve bir kapının önünde durmaya karar verdi. Seni beklemedi.';
+      if(k==='bucky') return 'Bucky iz sürmeye devam etti. Av, senin haberin olmadan yürüyor.';
+      if(k==='thor') return 'Thor göğü tek başına yokladı. Kıvılcım bir an yandı, sonra söndü.';
+      if(k==='strange') return 'Strange bir kapıyı kapattı. Hangi kapı olduğunu söylemedi.';
+      if(k==='spidey'){ s.civilians+=2; return 'Spider-Man iki kişiyi raylardan indirdi. Seni aramadı.'; }
+      if(k==='ff') return 'Fantastik Dörtlü çatlağı ölçmeye başladı. Sonuç senden önce Doom’a gidebilir.';
+    }
+  }
+  if(clock>=60 && !s.worldSeen.pair && away.length>=2){
+    const [a,b] = away;
+    s.worldSeen.pair = true;
+    s.between = s.between || {};
+    const key=[a,b].sort().join('|');
+    s.between[key]=(s.between[key]||0)-1;
+    return `${CHARS[a].name} ile ${CHARS[b].name} senin olmadığın yerde tartıştı. İkisi de haklı çıktığını sanıyor.`;
+  }
+  if(clock>=74 && s.flags.phone==='mute' && !s.worldSeen.kinlost){
+    s.worldSeen.kinlost = true;
+    return `${s.kinName} aramayı kesti. Bu gece bir daha çalmayabilir.`;
+  }
+  return null;
+}
+function memoryLine(who){
+  if(!who || who==='kin' || !CHARS[who]) return '';
+  const mem = ((S.memory||{})[who]||[]);
+  if(S.flags && S.flags['alone_'+who] && !mem.length) return `${CHARS[who].name} seni beklemeden kendi kararını vermişti. Bunu yüzünden okuyorsun.`;
+  if(!mem.length) return '';
+  const last = mem[mem.length-1];
+  if(last.kind==='lie') return `${CHARS[who].name} yalanını hatırlıyor.`;
+  if(last.kind==='promise') return `${CHARS[who].name} sözünü hatırlıyor.`;
+  if(last.kind==='help'||last.kind==='trust') return `${CHARS[who].name} yardımını hatırlıyor.`;
+  if(last.kind==='give') return `${CHARS[who].name} verdiğin şeyi hâlâ üzerinde taşıyor.`;
+  if(last.kind==='betray'||last.kind==='threat'||last.kind==='flee'||last.kind==='doubt') return `${CHARS[who].name} son cümleni hatırlıyor. Mesafe duruyor.`;
+  return '';
+}
+function offerItem(sc){
+  const who = sc.hear;
+  if(!who || who==='kin' || !CHARS[who] || sc.finale || !sc.choices) return;
+  const item = (S.items||[]).find(n=>!(S.stashed||[]).includes(n) && ITEM_FOR[n] && ITEM_FOR[n].includes(who));
+  if(!item || sc.choices.some(c=>c.give)) return;
+  sc.choices.push({
+    t:`${item} uzat.`, hint:'eşya el değiştirir', give:true,
+    fx:s=>{
+      remItem(item);
+      s.stashed = (s.stashed||[]).filter(x=>x!==item);
+      noteDeed(s, who, 'give', item);
+      feel(s, who, {warmth:2, suspicion:-1});
+      giveTrust(s, who, 2);
+      learn(s, 'gave-'+who, `${CHARS[who].name}, ${item} görünce durdu.`);
+      return `${CHARS[who].name} ${item} alıyor. Bu, bir sonraki cümlesini değiştirecek.`;
+    }
+  });
+}
 function learn(s,id,text){ s.secrets=s.secrets||[]; if(!s.secrets.some(x=>x.id===id)) s.secrets.push({id,text}); }
 function fell(s,k,why){
   if(!CHARS[k]) return;
@@ -2009,7 +2333,7 @@ const ARC = {
   thor:[
     s=>pack('thor','Yanlış gök','storm',[
       `${s.loc.landmark} üstünde gök gürültüsü yerden geliyor. İnsanlar yanlış yöne bakıyor. Thor dizinin üstünde, yağmurun içinde. Avucunda bir kıvılcım var; küçük, inatçı, gökkuşağına benzemeyen bir şey.`,
-      'Seni görünce gülümsemiyor. “Bu köprü bizim değil,” diyor. “Kıvılcım bir kapı açar. Ya ${s.loc.shelter} görür yolu, ya çatlak daralır. İkisini birden isteyen olursa gök parçalanır.”',
+      `Seni görünce gülümsemiyor. “Bu köprü bizim değil,” diyor. “Kıvılcım bir kapı açar. Ya ${s.loc.shelter} görür yolu, ya çatlak daralır. İkisini birden isteyen olursa gök parçalanır.”`,
       'Baltası yanında, saplı değil. Seçimi sana bırakmış gibi duruyor. Bu, Thor için nadir bir şey.'
     ],[
       opt('thor','Kıvılcımı bana ver.','ZEKA',s2=>{ addItem('Bifrost Kıvılcımı'); giveTrust(s2,'thor',1); s2.zeka+=1; return 'Kıvılcım cebinde soğumuyor. Thor başını sallıyor. “Ölümlü eller. Belki doğru olan budur.”'; },'kıvılcım sende'),
@@ -2283,21 +2607,84 @@ const DOOM_BEATS = [
     ]
   })
 ];
-function clashScene(){
-  const names=(S.cast||[]).map(k=>CHARS[k].name);
-  const who=listTR(names);
+function noteVoice(s, k){ s.voice=s.voice||{soft:0,sharp:0,quiet:0}; s.voice[k]=(s.voice[k]||0)+1; }
+function voiceLine(){
+  const v=S.voice||{};
+  if((v.quiet||0)>=(v.sharp||0) && (v.quiet||0)>(v.soft||0)) return 'Bugüne kadar az konuştun. Karşındaki bunu fark ediyor ve sesini alçaltıyor.';
+  if((v.sharp||0)>(v.soft||0)) return 'Bugün kısa ve sert konuştun. Karşındaki mesafeyi ona göre ayarlıyor.';
+  if(v.soft) return 'Bugün yumuşak konuştun. Karşındaki bir adım yaklaşıyor.';
+  return '';
+}
+function lifeCast(){
+  const first=(S.life&&S.life.hero)||'steve';
+  const pool=['steve','spidey','thor','bucky','strange','ff','loki'];
+  const w={};
+  pool.forEach(k=>{ if(k!==first) w[k]=Math.max(1, S.weights[k]||1); });
+  const second=wpick(w); delete w[second];
+  const third=(S.life&&(S.life.id==='tech'||S.life.id==='blank'))?'doom':wpick(w);
+  return [first, second, third];
+}
+function wakeScene(){
+  const L=S.life;
   return {
-    title:'Neden kaldın?', plate:'crack', cap:S.loc?S.loc.name:'', label:'ÇATLAK',
+    title:'Telefon', plate:'door', cap:S.loc.name, label:'HAYAT',
+    text:[L.place(S), L.phone(S), 'Ekran yanıyor. Kapıda henüz kimse yok. Bunu sen açacaksın, ya da açmayacaksın.'],
+    choices:[
+      {t:'Aç.', tag:'BAĞ', hint:'hat açık kalır', fx:s=>{ s.flags.phone='open'; noteVoice(s,'soft'); s.merhamet+=1; return `${s.kinName} sesini duyuyor. “Dışarı çıkma,” diyor. Sen henüz cevap vermedin.`; }},
+      {t:'Açma. Ekrana bak.', tag:'SEZGİ', hint:'kaçırılmış bir cümle', fx:s=>{ s.flags.phone='miss'; noteVoice(s,'quiet'); s.zeka+=1; return `Çalma bitiyor. Bildirim kalıyor: “${s.kinName} aradı.” Ne söyleyeceğini bu gece duyamayacaksın.`; }},
+      {t:'Sessize al.', tag:'BENCİL', hint:'o ses sana ulaşmaz', fx:s=>{ s.flags.phone='mute'; noteVoice(s,'sharp'); s.selfish++; return 'Telefon kararıyor. Bu akşam o ses sana ulaşmayacak. Sen de ona.'; }}
+    ]
+  };
+}
+function wordScene(){
+  const L=S.life;
+  return {
+    title:'Mesaj', plate:'steel', cap:'TELEFON', label:'HAYAT',
+    text:['Aramanın ardından bir yazı düşüyor.', L.msg(S), 'Cevap vermek zorunda değilsin. Vermemen de bir cümle.'],
+    choices:[
+      {t:'Kısa bir cevap yaz.', hint:'onlar seni duyar', fx:s=>{ s.flags.reply='yes'; noteVoice(s,'soft'); return '“Buradayım.” Gönderiyorsun. Karşı taraf okundu yapıyor ve susuyor.'; }},
+      {t:'Bir soru sor.', hint:'sen de bir şey öğrenirsin', fx:s=>{ s.flags.reply='ask'; noteVoice(s,'sharp'); learn(s,'msg', L.msg(s)); return '“Ne oluyor?” diye yazıyorsun. Üç nokta beliriyor, sonra kayboluyor. Soru sende kalıyor.'; }},
+      {t:'Görmezden gel.', hint:'yazı durur', fx:s=>{ s.flags.reply='no'; noteVoice(s,'quiet'); return 'Ekranı kapatıyorsun. Yazı duruyor. Bu gece biri, senin okuyup okumadığını soracak.'; }}
+    ]
+  };
+}
+function thingScene(){
+  const L=S.life;
+  return {
+    title:L.object, plate:'gold', cap:'ODAN', label:'HAYAT',
+    text:[`${L.object} elinin altında.`, L.loss, 'Almak, bırakmak ya da bakmak. Üçü de sonra birinin ağzından geri gelecek.'],
+    choices:[
+      {t:'Al. Üzerinde olsun.', hint:'yanında kalır', fx:s=>{ s.flags.kept='take'; if(!s.items.includes(L.object)) s.items.push(L.object); return `${L.object} cebinde. Bu gece biri onu tanıyacak.`; }},
+      {t:'İncele, sonra al.', hint:'kaybını yeniden görürsün', fx:s=>{ s.flags.kept='look'; if(!s.items.includes(L.object)) s.items.push(L.object); s.zeka+=1; learn(s,'object', L.loss); return `Yakından bakınca gördüğün şey şu: ${L.loss} Eşyayı yine de alıyorsun.`; }},
+      {t:'Bırak. Bu gece onsuz çık.', hint:'geride kalır', fx:s=>{ s.flags.kept='leave'; return `${L.object} yerinde kalıyor. Kapıyı çekince bunun bir veda olduğunu henüz bilmiyorsun.`; }}
+    ]
+  };
+}
+function clashScene(){
+  if(!S.life){
+    return { title:'Gök yarıldı', plate:'crack', cap:S.loc?S.loc.name:'', label:'ÇATLAK',
+      text:[`${S.loc.name}. Gökyüzü ikiye ayrılıyor. Kapıda henüz kimse yok.`],
+      choices:[{t:'Dışarı çık.', hint:'sokağa in', fx:s=>{ s.flags.out=true; s.flags.reason='home'; return 'Kapıyı açıyorsun. Kimse sana görev vermiyor.'; }}]
+    };
+  }
+  const phone = S.flags.phone || (S.flags.kinPromise ? 'open' : '');
+  const bit = phone==='open' ? `${S.kinName} hâlâ hattın ucunda. Cümlesi yarıda kesiliyor.`
+    : phone==='miss' ? 'Açmadığın arama, cebinde bir kez daha titriyor.'
+    : phone==='mute' ? 'Telefon sessizde. Ekran yine de kendi kendine yanıyor.'
+    : 'Telefon hâlâ elinde. Karşıdaki bir şey söylemeni bekliyor.';
+  const kept = S.flags.kept==='leave' ? `${S.life.object} odada kaldı.` : `${S.life.object} üzerinde.`;
+  return {
+    title:'Gök, senin sokağına iniyor', plate:'crack', cap:S.loc?S.loc.name:'', label:'ÇATLAK',
     text:[
-      `${S.loc.name}. Siren bir kez ötüyor, sonra kendi sesini yutuyor. Gökyüzü ikiye ayrılıyor: biri ${S.uni.name}, öbürü yeşil, Doom’un çoktan düzeltmeye başladığı taraf.`,
-      `${S.loc.spot} boşalıyor. İnsanlar koşuyor. Sen bir adım atıyorsun ve duruyorsun. Bu gece yanında olanlar da duruyor: ${who}. Henüz kimse konuşmuyor. Hepsi, senin durduğunu gördü.`,
-      'Kendine soruyorsun. Bunu neden yaptın?'
+      S.life.place(S),
+      bit+' '+kept,
+      `Siren bir kez ötüyor, sonra kendi sesini yutuyor. Gökyüzü ikiye ayrılıyor: biri ${S.uni.name}, öbürü yeşil. Kapıda henüz kimse yok. Bu hâlâ senin odan.`
     ],
     choices:[
-      {t:'Çünkü biri bu sokakta beni bekliyor.', tag:'BAĞ', hint:'ilk bağ', fx:s=>{ s.flags.reason='wait'; giveTrust(s,s.cast[0],1); s.merhamet+=1; return `${CHARS[s.cast[0]].name} başını çeviriyor. Bir şey söylemiyor. Ama artık ikiniz de aynı nedenle duruyorsunuz.`; }},
-      {t:'Çünkü kaçsam da çatlak evin üstünde.', tag:'DİRENİŞ', hint:'sokak seni tanır', fx:s=>{ s.flags.reason='home'; s.civilians+=3; s.cesaret+=1; return 'Bir kadın seni kolundan çekiyor, sonra bırakıyor. "Sen de mi kaldın?" diyor. Cevap vermene gerek kalmıyor.'; }},
-      {t:'Çünkü o yeşil ışığa bakmadan gidemem.', tag:'ZEKA', hint:'Doom seni sayar', fx:s=>{ s.flags.reason='green'; s.doomAtt+=1; s.zeka+=1; return 'Işık vitrinde senin yüzünü yeşile boyuyor. Uzakta, henüz inmeden, biri seni sayıyor.'; }},
-      {t:'Çünkü burada adımı bilenler var.', tag:'MERHAMET', hint:'insanlar kalır', fx:s=>{ s.flags.reason='name'; s.civilians+=4; s.merhamet+=1; return `${S.comp} senin adını söylüyor, alçak sesle. Kalabalık o ismin etrafında bir saniye toplanıyor, sonra yine dağılıyor.`; }}
+      {t:'Dışarı çık. Ne olduğunu gör.', tag:'CESARET', hint:'onlar seni sokakta bulur', fx:s=>{ s.flags.out=true; s.flags.reason='home'; s.cesaret+=1; s.civilians+=2; return 'Kapıyı açıyorsun. Sokak boşalıyor. Kimse sana görev vermiyor. Gök, senin mahallene iniyor.'; }},
+      {t:'Hattın ucundakini tut. Önce o.', tag:'BAĞ', hint:'hat kapanmasın', fx:s=>{ s.flags.out=true; s.flags.reason='wait'; s.merhamet+=1; return `${s.kinName} parazitleniyor. “Kal,” diyor, ya da sen öyle duyuyorsun. Sonra hat düşüyor. Sen yine de kapıya yürüyorsun.`; }},
+      {t:'Kapıyı kilitle. İçeride kal.', tag:'DİRENİŞ', hint:'onlar kapıyı çalar', fx:s=>{ s.flags.out=false; s.flags.reason='name'; return 'Kilit dönüyor. Perdeyi kapatıyorsun. Bir süre sonra biri kapıya vuracak.'; }},
+      {t:'Yeşil ışığa bak. Saklanmadan.', tag:'ZEKA', hint:'Doom seni sayar', fx:s=>{ s.flags.out=true; s.flags.reason='green'; s.doomAtt+=1; s.zeka+=1; return 'Işık camda yüzünü yeşile boyuyor. Uzakta, henüz inmeden, biri seni sayıyor.'; }}
     ]
   };
 }
@@ -2311,7 +2698,7 @@ function streetScene(){
   return {
     title:'Aynı sokak', plate:'crack', cap:S.loc.name, label:'SOKAK',
     text:[
-      `${S.loc.spot.charAt(0).toLocaleUpperCase('tr-TR')+S.loc.spot.slice(1)}. Az önceki cümlen hâlâ ağzında: “${said}”`,
+      (S.flags.out===false?'Kapıdan yeni çıktın. İçeride kalmıştın; gök seni beklemedi. ':'')+`${S.loc.spot.charAt(0).toLocaleUpperCase('tr-TR')+S.loc.spot.slice(1)}. Az önceki cümlen hâlâ ağzında: “${said}”`,
       a?`${CHARS[a].name} yarım adım önde yürüyor. Arkasına bakmıyor. Bakmasına gerek yok; senin geldiğini duyuyor.`:'Sokak seninle yürüyor.',
       b?`İleride, ${S.loc.landmark} tarafında, ${CHARS[b].name} durmuş. Seni beklediğini söylemiyor. Gitmiyor da.`:`${S.loc.crowd} hâlâ yukarı bakıyor.`
     ],
@@ -2383,7 +2770,7 @@ function threadCloses(){
 function buildScript(){
   const c=(S.cast||[]).slice();
   const [a,b,d]=c;
-  const steps=['O:clash'];
+  const steps=['L:wake','L:word','L:thing','O:clash'];
   if(a) steps.push('R:'+a+':0');
   steps.push('L:street');
   if(b) steps.push('R:'+b+':0');
@@ -2442,6 +2829,14 @@ function getScene(id){
   else if(k==='R'){
     const [who,idx]=v.split(':');
     sc = (ARC[who]&&ARC[who][+idx]) ? ARC[who][+idx](S) : clashScene();
+    if(sc && idx==='0' && S.life && S.life.meet){
+      const extra = S.flags.out===false ? ' Kapını çaldı. Sen içerideydin.'
+        : S.flags.kept==='leave' ? ` ${S.life.object} sende değil.`
+        : S.flags.reply==='no' ? ' Mesajı okumadan geldiğini seziyor.'
+        : '';
+      const v = voiceLine();
+      sc.text = [S.life.meet(S, who)+extra, ...(v?[v]:[]), ...sc.text];
+    }
     if(sc && idx!=='0'){
       const why={wait:'Bu gece birini beklediğin için kalmıştın.',home:'Kaçsan da çatlağın eve düşeceğini söylemiştin.',green:'Yeşil ışığa bakmadan gidemeyeceğini söylemiştin.',name:'Adını bilenler için kalmıştın.'}[S.flags.reason];
       const lead = S.flags.favored===who
@@ -2451,7 +2846,10 @@ function getScene(id){
     }
   }
   else if(k==='P') sc = doorsScene();
-  else if(k==='L') sc = v==='street'?streetScene():v==='room'?roomScene():doorsScene();
+  else if(k==='L'){
+    const map={street:streetScene,room:roomScene,doors:doorsScene,wake:wakeScene,word:wordScene,thing:thingScene};
+    sc=(map[v]||streetScene)();
+  }
   else if(k==='K') sc = (CROSS[v]||CROSS.sb)(S);
   else if(k==='D') sc = (DOOM_BEATS[+v]||DOOM_BEATS[0])(S);
   else if(k==='act1') sc = SC.act1(S);
@@ -2465,6 +2863,25 @@ function getScene(id){
   else { if(S.cast) focusHero(); sc = SC.finale(S); }
   sc.label = sc.label || LABELS[k] || 'SAHNE';
   if(S.cast && !sc.finale && (k==='O'||k==='R'||k==='P'||k==='K'||k==='D'||k==='L')) sc = pressNight(sc);
+  if(!sc.hear){
+    if(k==='L' && (v==='wake'||v==='word')) sc.hear = 'kin';
+    else if(k==='L' && v==='street' && S.cast) sc.hear = S.cast[0];
+    else if(k==='D') sc.hear = 'doom';
+    else if(k==='R') sc.hear = v.split(':')[0];
+    else if(k==='K'){
+      const pair = {sb:['steve','bucky'],tl:['thor','loki'],sd:['strange','doom'],pf:['spidey','ff']}[v];
+      if(pair) sc.hear = pair[0];
+    }
+    else if(sc.char) sc.hear = sc.char;
+  }
+  if(S.worldNext && !sc.finale){
+    sc.text = [{note:'SEN BAŞKA YERDEYKEN · '+S.worldNext}, ...sc.text];
+    S.worldNext = null;
+  }
+  const heard = memoryLine(sc.hear);
+  if(heard && !sc.finale) sc.text = [heard, ...sc.text];
+  if(k==='O' && S.flags && S.flags.kinPromise) sc.text = [...sc.text, `${S.kinName} sözünü duymuştu. Hat düşmeden önce.`];
+  offerItem(sc);
   return sc;
 }
 
@@ -2557,6 +2974,37 @@ function renderSceneBody(sc){
     b.addEventListener('click',()=>choose(ch,b));
     box.appendChild(b);
   });
+  if(sc.hear && !sc.finale){
+    const who = sc.hear;
+    const name = who==='kin' ? (S.kinName||'Karşıdaki') : (CHARS[who]?CHARS[who].name:'');
+    const form = document.createElement('form');
+    form.className = 'say';
+    form.innerHTML = `<input maxlength="140" placeholder="${name} duyacak…" autocomplete="off" enterkeyhint="send"><button type="submit">SÖYLE</button>`;
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      const input = form.querySelector('input');
+      const text = (input.value||'').trim();
+      if(!text || busy) return;
+      const intent = readIntent(text);
+      choose({
+        t:text, tag:'SÖZ', said:true,
+        fx:s=>{
+          noteDeed(s, who, intent, text);
+          applyIntent(s, who, intent);
+          mentionOthers(s, who, intent, text);
+          if(intent==='promise') s.flags.promised = true;
+          if(who==='kin' && !s.flags.phone) s.flags.phone = 'open';
+          if(intent==='promise' && who==='kin') s.flags.kinPromise = text;
+          if(intent==='delay') s.clock = (s.clock||0)+14;
+          if(intent==='help'||intent==='promise'||intent==='trust') noteVoice(s,'soft');
+          else if(intent==='threat'||intent==='lie') noteVoice(s,'sharp');
+          else if(intent==='delay'||intent==='hide') noteVoice(s,'quiet');
+          return replyTo(who, intent, text, s);
+        }
+      }, form.querySelector('button'));
+    });
+    box.appendChild(form);
+  }
   updHUD();
   relSnap = relations().map(r=>({key:r.key, st:r.st}));
   window.scrollTo({top:0,behavior:'smooth'});
@@ -2581,6 +3029,15 @@ function chooseBody(ch, btn){
   let r = ch.fx(S) || {};
   if(typeof r === 'string') r = {text:r};
   S.history.push({step:S.step, title:sc.title, label:ch.t, tag:ch.tag||''});
+  if(!ch.said){
+    const who = sc.hear || sc.char;
+    if(who && ch.tag==='MERHAMET') noteDeed(S, who, 'help', ch.t);
+    else if(who && ch.tag==='BENCİL') noteDeed(S, who, 'betray', ch.t);
+    else if(who && ch.tag==='BAĞ') noteDeed(S, who, 'trust', ch.t);
+  }
+  S.clock = (S.clock||0) + 8;
+  const wline = tickWorld(S, sc.hear || sc.char);
+  if(wline){ S.world = S.world || []; S.world.push({clock:S.clock, text:wline}); S.worldNext = wline; }
   if(S.civilians > before.civ && !['MERHAMET','SAVAŞ','DİRENİŞ'].includes(ch.tag)) S.heroic++;
   if(sc.char){
     const added = S.allies.includes(sc.char) && !before.allies.includes(sc.char);
@@ -2777,6 +3234,23 @@ function peoplePill(s){
   if(s.civilians>0) return ['GÖRDÜ','mid'];
   return ['YABANCI','mid'];
 }
+function bondWord(k){
+  const f = (S.feel && S.feel[k]) || {};
+  const base = trustWord(S.trust && S.trust[k], S.loyal && S.loyal[k], S.status && S.status[k]);
+  if(!S.status || S.status[k]==='dead' || S.status[k]==='kapandı') return base;
+  if((f.suspicion||0)>=3) return ['ŞÜPHELİ','cold'];
+  if((f.fear||0)>=3) return ['ÇEKİNİYOR','cold'];
+  if((f.warmth||0)>=3) return ['YAKIN','warm'];
+  return base;
+}
+function feelSub(k){
+  const f = (S.feel && S.feel[k]) || {};
+  const bits = [`güven ${ (S.trust&&S.trust[k])||0 }`, `sadakat ${ (S.loyal&&S.loyal[k])||0 }`];
+  if(f.suspicion) bits.push(`şüphe ${f.suspicion}`);
+  if(f.fear) bits.push(`korku ${f.fear}`);
+  if(f.warmth) bits.push(`yakınlık ${f.warmth}`);
+  return bits.join(' · ');
+}
 function trustWord(n, loyal, st){
   if(st==='dead') return ['ÖLDÜ','cold'];
   if(st==='kapandı') return ['HİKÂYESİ KAPANDI','mid'];
@@ -2793,8 +3267,8 @@ function relations(){
   if(S.cast && S.cast.length){
     S.cast.forEach(k=>{
       if(!CHARS[k]) return;
-      const [st,cls] = trustWord(S.trust[k], S.loyal[k], S.status[k]);
-      const sub = `güven ${S.trust[k]||0} · sadakat ${S.loyal[k]||0}`;
+      const [st,cls] = bondWord(k);
+      const sub = feelSub(k);
       rows.push({key:k, name:CHARS[k].name, sub, st, cls});
     });
     if(!S.cast.includes('doom')){
@@ -2859,7 +3333,7 @@ function journalHTML(){
   if(!S || !S.cast) return '<p class="prog">Gece başlayınca tanıştıkların, sırların ve kayıpların burada durur.</p>';
   const person = k => {
     const name = CHARS[k] ? CHARS[k].name : k;
-    const [st] = trustWord(S.trust[k], S.loyal[k], S.status[k]);
+    const [st] = bondWord(k);
     return `<div class="rel"><div class="relw"><i>›</i><div><b>${name}</b><small>güven ${S.trust[k]||0} · sadakat ${S.loyal[k]||0}</small></div></div><span class="rpill ${S.status[k]==='dead'?'cold':'mid'}">${st}</span></div>`;
   };
   const open = openArcs().map(k=>CHARS[k].name);
@@ -2867,7 +3341,29 @@ function journalHTML(){
   const dead = S.cast.filter(k=>S.status[k]==='dead').map(k=>CHARS[k].name);
   const secrets = (S.secrets||[]).map(x=>`<li>${x.text}</li>`).join('') || '<li>Henüz bir sır yok.</li>';
   const losses = (S.losses||[]).map(x=>`<li>${x}</li>`).join('') || '<li>Henüz bir kayıp yok.</li>';
-  return `<p class="prog">TANIŞTIKLARIN</p>${S.cast.map(person).join('')}
+  const life = S.life ? `<p class="prog">HAYATIN</p><p>${S.life.line}</p><p class="prog">${S.life.loss}</p>` : '';
+  const small = [
+    S.flags.phone==='open'?'Telefonu açtın.':S.flags.phone==='miss'?'Telefonu açmadın.':S.flags.phone==='mute'?'Telefonu sessize aldın.':'',
+    S.flags.reply==='yes'?'Mesaja cevap verdin.':S.flags.reply==='ask'?'Mesaja bir soru sordun.':S.flags.reply==='no'?'Mesajı görmezden geldin.':'',
+    S.flags.kept==='leave'?(S.life?S.life.object+' geride kaldı.':''):(S.flags.kept&&S.life?S.life.object+' yanında.':'')
+  ].filter(Boolean);
+  const mems = Object.keys(S.memory||{}).map(k=>{
+    const name = k==='kin' ? (S.kinName||'Hattın ucu') : (CHARS[k]?CHARS[k].name:k);
+    const last = (S.memory[k]||[]).slice(-2).map(m=>esc(m.text)).join(' · ');
+    return `<li><b>${name}</b> · ${last}</li>`;
+  }).join('');
+  const pairs = Object.keys(S.between||{}).map(key=>{
+    const [a,b] = key.split('|');
+    if(!CHARS[a]||!CHARS[b]) return '';
+    return `<li>${CHARS[a].name} · ${CHARS[b].name} · ${(S.between[key]||0)<0?'gergin':'yakın'}</li>`;
+  }).join('');
+  const aims = (S.cast||[]).filter(k=>MIND[k]).map(k=>`<li><b>${CHARS[k].name}</b> · ${MIND[k].aim}. Korkusu: ${MIND[k].fear}</li>`).join('');
+  const world = (S.world||[]).slice(-4).map(w=>`<li>${w.text}</li>`).join('');
+  return `${life}${small.length?`<p class="prog">KÜÇÜK KARARLAR</p><ul class="trail">${small.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<p class="prog">TANIŞTIKLARIN</p>${S.cast.map(person).join('')}
+    ${mems?`<p class="prog">HATIRLADIKLARI</p><ul class="trail">${mems}</ul>`:''}
+    ${pairs?`<p class="prog">ARALARINDA</p><ul class="trail">${pairs}</ul>`:''}
+    ${aims?`<p class="prog">ONLAR NE İSTİYOR</p><ul class="trail">${aims}</ul>`:''}
+    ${world?`<p class="prog">SEN BAŞKA YERDEYKEN · ${S.clock||0} dk</p><ul class="trail">${world}</ul>`:''}
     <p class="prog">SIRLAR</p><ul class="trail">${secrets}</ul>
     <p class="prog">KAYIPLAR</p><ul class="trail">${losses}</ul>
     <p class="prog">KAPANAN HİKÂYELER</p><p class="prog">${done.concat(dead).join(' · ')||'Henüz kapanmadı.'}</p>
@@ -2875,7 +3371,7 @@ function journalHTML(){
     <p class="prog">KARARLAR · ${(S.history||[]).length}</p>`;
 }
 function bagHTML(){
-  const it = S.items.length ? S.items.map(i=>`<div><small>EŞYA</small>${i}${i==='Koruma Rünü'?' <span style="color:var(--amber)">· bir ölümü engeller</span>':''}</div>`).join('') : '<div><small>EŞYA</small>Çantan boş.</div>';
+  const it = S.items.length ? S.items.map(i=>`<div><small>EŞYA</small>${i}${(S.stashed||[]).includes(i)?' <span style="color:var(--mute)">· saklı</span>':''}${i==='Koruma Rünü'?' <span style="color:var(--amber)">· bir ölümü engeller</span>':''}</div>`).join('') : '<div><small>EŞYA</small>Çantan boş.</div>';
   const al = S.allies.length ? S.allies.map(a=>`<div><small>MÜTTEFİK</small>${CHARS[a].name}${S.bond[a]>0?` <span style="color:var(--green)">· bağ +${S.bond[a]}</span>`:''}</div>`).join('') : '<div><small>MÜTTEFİK</small>Henüz kimse yok.</div>';
   const tr = (S.history||[]).length ? `<div><small>KARAR İZİ (${S.history.length})</small><ul class="trail">${S.history.map(h=>`<li><b>S${h.step}</b>${h.label} <span>(${h.title})</span></li>`).join('')}</ul></div>` : '';
   return `<div class="ilist">${it}${al}<div><small>KURTARILAN SİVİL</small>${S.civilians}</div><div><small>KİMLİK</small>${S.job.name} · ${S.uni.name}</div>${tr}</div>`;
@@ -2889,7 +3385,7 @@ function runAssign(){
   const slots = [
     ['#aUni', UNIVERSES.map(u=>u.name), `${S.uni.name} · ${S.uni.sub}<small>${S.uni.desc}</small>`, 'g'],
     ['#aLoc', LOCATIONS.map(l=>l.name), S.loc.name, ''],
-    ['#aJob', JOBS.map(j=>j.name), S.job.name, ''],
+    ['#aJob', LIVES.map(l=>l.work), S.job.name, ''],
     ['#aDiff', DIFFS.map(d=>d.name), `${S.diff.name}<small>${S.diff.label} · Başlangıç canı ${S.hp} · Skor çarpanı ×${S.diff.mult}</small>`, 'r'],
   ];
   $('#aBrief').classList.remove('on'); $('#btnBegin').classList.remove('on');
@@ -2899,7 +3395,7 @@ function runAssign(){
     setTimeout(()=>{ clearInterval(iv); el.innerHTML=final; el.className='v set '+c; blip(300,.12,'triangle',.05); vib(15); }, 650+i*420);
   });
   setTimeout(()=>{
-    $('#aBrief').innerHTML = `Sen bir süper kahraman değilsin. ${S.uni.name} evreninde, ${S.loc.name} bölgesinde yaşayan sıradan bir ${lower(S.job.name)}${sin(S.job.name)}. Önümüzdeki saatlerde çoklu evren katlanacak. Görevin onu kurtarmak değil; <b>ondan sağ çıkmak</b>.`;
+    $('#aBrief').innerHTML = `${S.life.line} ${S.life.loss} <b>${S.loc.name}</b>, ${S.uni.name}. Kahraman değilsin. Bu akşam hâlâ senin akşamın.`;
     $('#aBrief').classList.add('on'); $('#btnBegin').classList.add('on');
   }, 650+slots.length*420+300);
 }
@@ -2999,7 +3495,13 @@ function toggleBond(k){
   btn.textContent = picked.length===3 ? 'Bu üç hikâyeyle gir →' : `Üç kişi seç · ${picked.length}/3`;
 }
 $('#btnEnter').addEventListener('click',()=>{ blip(180,.25,'sawtooth',.05); flash('red'); runAssign(); });
-$('#btnBegin').addEventListener('click',()=>{ renderBonds(); show('s-bonds'); });
+$('#btnBegin').addEventListener('click',()=>{
+  const cast = lifeCast();
+  armContacts(cast);
+  show('s-game');
+  $('#ticker').innerHTML=`<span>[DOSYA] ${S.life.work}. ${S.loc.name}. ${S.kinName} hattın ucunda.</span>`;
+  goNext();
+});
 $('#btnBonds').addEventListener('click',()=>{
   if(picked.length!==3) return;
   armContacts(picked.slice());
