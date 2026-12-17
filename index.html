@@ -7896,7 +7896,7 @@ function nightScene33(){
   lines.push(nightCarriedLine());
   const chs = [];
   if(left){
-    chs.push(nChoice('Önceki sahnede geride kaldığı bilinen gruba dön. Grup yoksa bu seçim açılmaz.','MERHAMET','yeni grup eklenmez', s=>{
+    chs.push(nChoice('Önceki sahnede geride kaldığı bilinen gruba dön.','MERHAMET','yeni grup eklenmez', s=>{
       applyNightChoice(33,1); return 'Dönülen grup, sahne 3, 4, 9, 12, 14 veya 17’de bırakılan gruptur. Yeni bir grup eklenmez.';
     }));
   }
@@ -8536,6 +8536,15 @@ function testNightStage4(){
   ok(/İki işi birden denemek açılmaz/.test(t30), 'sahne 30 fail yolu yok');
   ok(!fail30.choices.some(c=>/İki işi birden/.test(c.t)), 'şartsız dual seçimi açık');
   ok(!fail30.choices.some(c=>/İşareti boz/.test(c.t)), 'düğüm bilinmeden işaret boz açık');
+  bootNightForTest({cast:['spidey','sam','strange'], locId:'queens', present:['spidey','sam'],
+    groups:{cutOutside:true, shelter:'lost'}});
+  const s33open = nightScene(33);
+  ok(s33open.choices.some(c=>/geride kaldığı bilinen gruba dön/.test(c.t)), 'sahne 33 grup seçimi yok');
+  ok(!s33open.choices.some(c=>/Grup yoksa/.test(c.t)), 'sahne 33 kapı notu açık seçimde duruyor');
+  bootNightForTest({cast:['spidey','sam','strange'], locId:'queens', present:['spidey','sam'],
+    groups:{cutOutside:false, shelter:'with', openStreet:'none', crack:'none', leftBehind:[]}});
+  const s33shut = nightScene(33);
+  ok(!s33shut.choices.some(c=>/geride kaldığı bilinen gruba dön/.test(c.t)), 'sahne 33 grup yokken dönüş açık');
   bootNightForTest({cast:['spidey','sam','strange'], locId:'queens', present:['spidey','sam','strange'],
     bonds:{spidey:'siki', sam:'birlikte', strange:'birlikte'}, knowledge:{nodeKnown:true, agentTrace:'none'}});
   ok(canDualJob(), 'dört şart dual açmadı');
