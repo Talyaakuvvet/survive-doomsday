@@ -5270,6 +5270,81 @@ function resolveAct1Close(){
   N.knowledge.gateClosed = close;
   return {swallow:swallow, close:close};
 }
+function steveMayEnter(){
+  const N = S.night;
+  if(N.groups.shelter!=='with') return false;
+  if(N.steveConditionWeak) return false;
+  return !!(N.knowledge.sealDirection || N.knowledge.scanAtShelter || N.act2Target==='tahliye');
+}
+function ffMayEnter(){
+  const N = S.night;
+  if(!N.conditions.stitchToFF) return false;
+  return !!(N.knowledge.seenOtherSky || N.groups.otherStreet || N.knowledge.crackMeasured);
+}
+function lokiMayEnter(){
+  return !!(S.night.knowledge && S.night.knowledge.gateClosed);
+}
+function enterSteve(){
+  if(!steveMayEnter()) return false;
+  S.night.guests.steve = true;
+  if(!S.night.steveEntry) S.night.steveEntry = {n:17, cause:'shelterDoor'};
+  meetHero('steve');
+  return true;
+}
+function enterFF(){
+  if(!ffMayEnter()) return false;
+  S.night.guests.ff = true;
+  if(!S.night.ffEntry) S.night.ffEntry = {n:20, cause:'openSeam'};
+  meetHero('ff');
+  return true;
+}
+function enterLoki(){
+  if(!lokiMayEnter()) return false;
+  S.night.guests.loki = true;
+  if(!S.night.lokiEntry){
+    S.night.lokiEntry = {
+      n:23,
+      cause:'ownPortal',
+      stayed: S.night.knowledge.earlyClose ? 'earlyClose' : 'act1Gate'
+    };
+  }
+  meetHero('loki');
+  return true;
+}
+function nightHere(){
+  return (S.night.present||[]).filter(isPresent);
+}
+function nightRosterHere(){
+  return nightHere().filter(k=>CAST_POOL.indexOf(k)>=0);
+}
+function nightSendCandidate(){
+  return nightRosterHere()[0] || null;
+}
+function nightAwayList(){
+  const N = S.night;
+  const tagged = (N.flows && N.flows.awayHeroes||[]).filter(k=>CAST_POOL.indexOf(k)>=0 && (N.met||[]).indexOf(k)>=0 && !isPresent(k));
+  if(tagged.length) return tagged;
+  return (N.roster||[]).filter(k=>(N.met||[]).indexOf(k)>=0 && !isPresent(k));
+}
+function nightWillReturn(k){
+  if(!k) return false;
+  if(k==='yelena' && (S.night.knowledge.fileRead==='erased' || S.night.knowledge.yelenaFeltUsed)) return false;
+  return true;
+}
+function enterReturningHero(){
+  const k = nightAwayList()[0] || null;
+  if(!k || !nightWillReturn(k)){ S.night.returnedHero = null; return null; }
+  meetHero(k);
+  S.night.returnedHero = k;
+  return k;
+}
+function nightAct2Loc(){
+  const P = nightPlace();
+  const t = S.night.act2Target;
+  if(t==='tahliye') return P.shelter+' yolu';
+  if(t==='separated') return 'ayrılan kahramanın son görüldüğü yer';
+  return 'çatlak kenarı';
+}
 function nightAbilityLine(){
   const a = S.night.abilities||{};
   const bits = [];
@@ -5574,55 +5649,91 @@ function applyNightChoice(n, i){
     resolveAct1Close();
   }
   if(n===13){
-    if(i===3 && N.present[0]) sendAway(N.present[0]);
+    if(i===1){
+      N.knowledge.otherTargetGlimpse=true;
+      if(isPresent('bucky') && N.knowledge.agentTrace!=='correct') N.knowledge.wrongStreet=true;
+      if(isPresent('yelena') && (N.bonds.yelena==='birlikte' || N.bonds.yelena==='siki') && !N.knowledge.yelenaExitUsed){
+        N.knowledge.yelenaExitUsed=true;
+      }
+      if(isPresent('wong') && N.abilities.portal!=='tired'){
+        N.abilities.portal='tired';
+        N.knowledge.pathThinned=true;
+      }
+      if(isPresent('sam') && (N.abilities.wing==='low' || N.abilities.wing==='down')) N.knowledge.onTime=false;
+    }
+    if(i===2) N.knowledge.onTime=true;
+    if(i===3){
+      const send = nightSendCandidate();
+      if(send){ sendAway(send); N.flows.awayHeroes = N.flows.awayHeroes||[]; if(N.flows.awayHeroes.indexOf(send)<0) N.flows.awayHeroes.push(send); }
+    }
   }
   if(n===14){
+    if(i===1) N.groups.thisSideSaved=true;
     if(i===2) N.knowledge.cutCount = true;
-    if(i===3 && N.present[0]) sendAway(N.present[0]);
+    if(i===3){
+      const send = (N.present||[]).filter(k=>isPresent(k) && CAST_POOL.indexOf(k)>=0)[0];
+      if(send){ sendAway(send); N.flows.awayHeroes = N.flows.awayHeroes||[]; if(N.flows.awayHeroes.indexOf(send)<0) N.flows.awayHeroes.push(send); }
+    }
   }
   if(n===15){
-    if(i===1) N.knowledge.methodRead='full';
+    if(i===1){
+      N.knowledge.methodRead='full';
+      if((isPresent('bucky') || isPresent('yelena')) && (N.bonds.bucky==='birlikte' || N.bonds.yelena==='birlikte' || N.bonds.bucky==='siki' || N.bonds.yelena==='siki') && N.knowledge.fileRead!=='erased')
+        N.knowledge.agentCopy=true;
+      if(isPresent('shangchi') && N.abilities.ring==='active') N.knowledge.ringPoint=true;
+    }
     if(i===2) N.knowledge.methodRead = N.knowledge.methodRead==='full'?'partial':(N.knowledge.methodRead||'none');
-    if(i===3) N.knowledge.methodRead='partial';
+    if(i===3){ N.knowledge.methodRead='partial'; N.knowledge.recordTorn=true; }
   }
   if(n===16){
     if(i===1) N.groups.scanErasedPerson = true;
     if(i===2) N.knowledge.sealDirection = true;
+    if(i===3) N.knowledge.scanAtShelter = true;
+    if(N.knowledge.agentTrace==='correct') N.knowledge.evacSlowed = true;
   }
   if(n===17){
-    const steveOk = N.groups.shelter==='with' && !N.steveConditionWeak;
-    if(steveOk){
-      N.guests.steve = true;
-      meetHero('steve');
-      if(i===1){ raiseBond('steve','birlikte'); N.knowledge.steveAtDoor=true; }
-      if(i===2){ N.knowledge.steveAtDoor=true; }
-      if(i===3){ setBond('steve','kopuk'); N.knowledge.steveTrustFallen=true; N.knowledge.steveAtDoor=false; }
+    if(steveMayEnter() || N.guests.steve){
+      enterSteve();
+      if(i===1){ raiseBond('steve','birlikte'); N.knowledge.steveAtDoor=true; N.abilities.shieldHits=1; N.knowledge.nodeDelayed=true; }
+      if(i===2){ N.knowledge.steveAtDoor=true; N.abilities.shieldHits=1; }
+      if(i===3){ setBond('steve','kopuk'); N.knowledge.steveTrustFallen=true; N.knowledge.steveAtDoor=false; N.groups.shelter='lost'; sendAway('steve'); }
+    } else {
+      if(i===1){ N.knowledge.steveAtDoor=false; N.knowledge.doorHeldByCadre=true; }
+      if(i===2) N.knowledge.doorHeldByCadre=true;
+      if(i===3) N.groups.shelter='lost';
     }
   }
   if(n===18){
-    if(i===3 && N.present[0]) sendAway(N.present[0]);
-    if(i===1 && N.present[0]) raiseBond(N.present[0],'birlikte');
+    const k = N.returnedHero || nightRosterHere()[0];
+    if(i===1 && k) raiseBond(k,'birlikte');
+    if(i===3 && k){
+      sendAway(k); N.flows.awayHeroes = N.flows.awayHeroes||[]; if(N.flows.awayHeroes.indexOf(k)<0) N.flows.awayHeroes.push(k);
+      N.returnedHero = null;
+    }
   }
   if(n===19){
-    if(i===1 && N.present[0]){
-      const k=N.present[0];
-      raiseBond(k,'birlikte');
-      if(N.bonds[k]==='birlikte') raiseBond(k,'siki');
-    }
-    if(i===2 && N.present[0]) dropBond(N.present[0],'mesafeli');
+    const k = N.returnedHero || nightRosterHere()[0];
+    if(i===1 && k){ raiseBond(k,'birlikte'); if(N.bonds[k]==='birlikte' || N.bonds[k]==='siki') raiseBond(k,'siki'); }
+    if(i===2 && k) dropBond(k,'mesafeli');
+    if(i===3 && k) N.knowledge.nightSplitTalked=true;
   }
   if(n===20){
-    if(N.conditions.stitchToFF){
-      N.guests.ff = true;
-      meetHero('ff');
-      if(i===1){ N.knowledge.measureAllowed=true; N.knowledge.pathThinned=true; raiseBond('ff','birlikte'); }
+    if(ffMayEnter() || N.guests.ff){
+      enterFF();
+      if(i===1){ N.knowledge.measureAllowed=true; N.knowledge.pathThinned=true; N.knowledge.stitchFed=true; raiseBond('ff','birlikte'); }
       if(i===2){ N.knowledge.measureAllowed=false; sendAway('ff'); dropBond('ff','mesafeli'); }
-      if(i===3){ N.knowledge.pathKept=true; }
+      if(i===3){ N.knowledge.pathKept=true; N.knowledge.measureAllowed=false; }
+    } else {
+      if(i===1){
+        if(isPresent('wong') && (N.bonds.wong==='birlikte' || N.bonds.wong==='siki'))
+          N.knowledge.methodRead = N.knowledge.methodRead==='full' ? 'full' : 'partial';
+        else if(isPresent('strange') && N.knowledge.methodRead==='none') N.knowledge.methodRead = 'partial';
+      }
     }
   }
   if(n===21){
     if(i===1){
-      if(N.knowledge.methodRead==='full' || N.knowledge.ringPoint || N.knowledge.measureAllowed) N.knowledge.nodeKnown=true;
+      if(N.knowledge.methodRead==='full' || N.knowledge.ringPoint || N.knowledge.measureAllowed || N.knowledge.wrongSkyBridge) N.knowledge.nodeKnown=true;
       else { N.knowledge.wrongStreet=true; N.knowledge.nodeKnown=false; }
     }
     if(i===2 && N.knowledge.wrongStreet){ N.knowledge.nodeKnown=true; N.knowledge.wrongStreet=false; }
@@ -5633,20 +5744,29 @@ function applyNightChoice(n, i){
     if(i===3 && N.knowledge.wrongStreet){ N.knowledge.nodeKnown=true; N.knowledge.wrongStreet=false; }
   }
   if(n===23){
-    if(N.knowledge.gateClosed){
-      N.guests.loki = true;
-      meetHero('loki');
-      if(i===1) N.knowledge.lokiDoor='accepted';
+    if(lokiMayEnter()){
+      enterLoki();
+      if(i===1){ N.knowledge.lokiDoor='accepted'; N.knowledge.lokiDebt='choice'; }
       if(i===2) N.knowledge.lokiDoor='rejected';
-      if(i===3) N.knowledge.lokiDoor='sent';
-      if(nightRosterHas('yelena') && N.bonds.yelena==='birlikte' || N.bonds.yelena==='siki') N.knowledge.lokiLieSpotted = true;
+      if(i===3){
+        N.knowledge.lokiDoor='sent';
+        const send = (N.present||[]).filter(k=>isPresent(k) && k!=='loki')[0];
+        if(send) sendAway(send);
+      }
+      if(nightRosterHas('yelena') && (N.bonds.yelena==='birlikte' || N.bonds.yelena==='siki')) N.knowledge.lokiLieSpotted = true;
     }
   }
   if(n===24){
-    N.knowledge.doomMet = Math.max(N.knowledge.doomMet, N.knowledge.doomMet>=1?2:1);
-    N.doomKnows.firstMeeting = N.knowledge.doomMet>=1;
+    const had = N.knowledge.doomMet>=1 || N.doomKnows.firstMeeting;
+    N.knowledge.doomMet = Math.max(N.knowledge.doomMet, had?2:1);
+    N.doomKnows.firstMeeting = true;
     N.doomKnows.whoBeside = N.present.slice();
     N.present.forEach(k=>{ N.doomKnows.bondSeen[k]=N.bonds[k]; });
+    if(i===1) N.knowledge.askedWhichWorld=true;
+    if(i===3) N.knowledge.costIsAccount=true;
+  }
+  if(n===25){
+    if(i===3) N.knowledge.nodeOptionWeak=true;
   }
   if(n===26){ N.knowledge.offerHeard=true; }
   if(n===27){
@@ -5697,6 +5817,14 @@ function nightScene(n){
   S.night.n = n;
   S.night.clock = (NIGHT_SPINE[n] && NIGHT_SPINE[n].clock) || S.night.clock;
   if(n===7) enterThirdHero();
+  if(n===17) enterSteve();
+  if(n===18) enterReturningHero();
+  if(n===20) enterFF();
+  if(n===23){
+    enterLoki();
+    if(S.night.guests.loki && isPresent('yelena') && (S.night.bonds.yelena==='birlikte' || S.night.bonds.yelena==='siki'))
+      S.night.knowledge.lokiLieSpotted = true;
+  }
   if(n===1) return nightScene1();
   if(n===2) return nightScene2();
   if(n===3) return nightScene3();
@@ -5709,6 +5837,19 @@ function nightScene(n){
   if(n===10) return nightScene10();
   if(n===11) return nightScene11();
   if(n===12) return nightScene12();
+  if(n===13) return nightScene13();
+  if(n===14) return nightScene14();
+  if(n===15) return nightScene15();
+  if(n===16) return nightScene16();
+  if(n===17) return nightScene17();
+  if(n===18) return nightScene18();
+  if(n===19) return nightScene19();
+  if(n===20) return nightScene20();
+  if(n===21) return nightScene21();
+  if(n===22) return nightScene22();
+  if(n===23) return nightScene23();
+  if(n===24) return nightScene24();
+  if(n===25) return nightScene25();
   if(n===30) return nightScene30();
   if(n===35) return nightScene35();
   return nightCarrier(n);
@@ -6609,6 +6750,659 @@ function nightScene12(){
   return nightPack('Perde kapanır','00.15',1,loc, lines.filter(Boolean), chs, here[0]||null);
 }
 
+function nightScene13(){
+  const P = nightPlace();
+  const loc = nightAct2Loc();
+  const here = nightRosterHere();
+  const target = S.night.act2Target;
+  const targetLine = target==='tahliye'
+    ? 'Yol, sahne 12’deki tahliye seçimine göre '+P.shelter+' yoluna döner.'
+    : (target==='separated'
+      ? 'Yol, ayrılan kahramanın son görüldüğü yere gider.'
+      : 'Yol, işaret seçimine göre çatlak kenarına çıkar.');
+  const lines = [
+    targetLine,
+    'Seçilmeyen hedef görünmez olmaz. Uzaktan bir çöküş veya bir tarama sesi duyulur.',
+    nightWhoLine()
+  ];
+  if(isPresent('sam')){
+    if(S.night.abilities.wing==='intact') lines.push('<b>Sam:</b> “Kanat sağlamsa rota havadan görülür. Seçilmeyen sesi de, hedefi de aynı anda almam.”');
+    else lines.push('<b>Sam:</b> “Kanat düşük. Yürüyüş uzar. Havadan bakamam.”');
+  }
+  if(isPresent('yelena') && (S.night.bonds.yelena==='birlikte' || S.night.bonds.yelena==='siki') && !S.night.knowledge.yelenaExitUsed)
+    lines.push('<b>Yelena:</b> “Seçilmeyen hedefe kısa bir çıkış aracım var. Bir kez kullanılır.”');
+  if(isPresent('wong')){
+    if(S.night.abilities.portal==='tired') lines.push('<b>Wong:</b> “Portal yorgun. Yol kısalmaz.”');
+    else lines.push('<b>Wong:</b> “Portal yolu kısaltır. Bedelini saklamam. Bu bedel sahne 14’e taşınır.”');
+  }
+  if(isPresent('bucky')) lines.push('<b>Bucky:</b> “Yol üstünde bir iz var. Hedef doğrulanmadan sapmak, yanlış sokağa götürebilir.”');
+  lines.push(nightCarriedLine());
+  const chs = [
+    nChoice('Duyulan sese kısa süre sap.','SEZGİ','geç varırsın', s=>{
+      applyNightChoice(13,1);
+      return 'Seçilmeyen hedefin bir parçası görülür. Seçilen hedefe geç varılır.';
+    }),
+    nChoice('Seçilen hedefe sapmadan yürü.','ZEKA','diğeri eksik gelir', s=>{
+      applyNightChoice(13,2);
+      return 'Seçilen hedefe zamanında varılır. Diğer hedefin sonucu sahne 25’e eksik gelir.';
+    })
+  ];
+  if(nightSendCandidate()){
+    chs.push(nChoice('Yanındakilerden birini seçilmeyen hedefe gönder.','BAĞ','o kişi sonraki sahnede yoktur', s=>{
+      applyNightChoice(13,3);
+      return 'Gönderilen kişi sonraki sahnede yoktur. Dönüşü kendi işinin sonucudur.';
+    }));
+  }
+  return nightPack('Seçilen hedefe yürüyüş','00.30',2,loc, lines.filter(Boolean), chs, here[0]||null);
+}
+
+function nightScene14(){
+  const P = nightPlace();
+  const closed = !!S.night.knowledge.gateClosed;
+  const loc = closed ? ('kapanan geçidin bu yanı, '+P.gate) : 'yutulan mahallenin kenarı';
+  const here = nightRosterHere();
+  const lines = [];
+  if(closed){
+    lines.push('Geçit kapandıysa yolun öbür yanında kalanlar görünmez. Bu yanda, kapanıştan önce geçemeyen birkaç kişi durur. Biri kapalı yüze vurur.');
+  } else {
+    lines.push('Geçit kapanmadıysa, yutulan mahallenin kenarında aynı kesinti vardır. Sokak yarısı yoktur. Kalanlar o kenarda bekler.');
+  }
+  lines.push('Bu sahne Loki’yi getirmez. Kapalı geçit, onun sonraki gelişinin yerini hazırlar.');
+  lines.push(nightWhoLine());
+  if(isPresent('sam')) lines.push('<b>Sam:</b> “Öbür tarafta kalanlar varsa, bu kapı onları kesti. Ben bu yüzde kalanları bırakmam.”');
+  if(isPresent('spidey')){
+    if(S.night.abilities.web==='intact') lines.push('Spider-Man yanındaysa, sahne 6 veya 9’da kurulan ağ sağlamsa geçit olur.');
+    else lines.push('Kopuk ağ bu işi açmaz. Spider-Man bu yüzde kalanlara ağdan geçit kuramaz.');
+  }
+  if(isPresent('wong')){
+    if(S.night.abilities.portal==='tired') lines.push('<b>Wong:</b> “İkinci portal beni yorar. Şimdi açılmaz.”');
+    else lines.push('<b>Wong:</b> “Portal bir kez daha açılabilir. Bedel söylenir. İkinci portal beni yorar.”');
+  }
+  if(isPresent('okoye')) lines.push('<b>Okoye:</b> “Hat bu yüzde kurulursa bir grup tutulur. Hat dışındakiler kesik kalır.”');
+  if(isPresent('thor')){
+    if(S.night.abilities.storm==='tired') lines.push('<b>Thor:</b> “Fırtına yorgun. Kenarı tutarsam yanlış yön yeni yara açar.”');
+    else lines.push('<b>Thor:</b> “Fırtına kenarı tutabilir. Yanlış yön, bu yüzde yeni yara açar.”');
+  }
+  if(isPresent('sam') && S.night.bonds.sam!=='siki') lines.push('Sam sıkı bağ yoksa sayım yapılır, herkes alınamayabilir.');
+  lines.push('Sayılanlar sahne 23’e taşınır. Alınamayanlar sahne 33’te durur.');
+  lines.push(nightCarriedLine());
+  const chs = [
+    nChoice('Bu yüzde kalanları güvenli tarafa al.','MERHAMET','hedef gecikir', s=>{
+      applyNightChoice(14,1);
+      if(isPresent('wong') && S.night.abilities.portal!=='tired') S.night.abilities.portal='tired';
+      if(isPresent('okoye')) S.night.groups.thisSideSaved=true;
+      return 'Bu yüzde kalanlar sonraki sahnelerde durur. Hedef gecikir.';
+    }),
+    nChoice('Kapalı geçidi açmaya çalışma. Sadece kimlerin kesildiğini say.','ZEKA','sayı bilinir', s=>{
+      applyNightChoice(14,2);
+      return 'Kesilenlerin sayısı bilinir. Perde 2’nin sonraki sahneleri bu sayıyı unutmaz.';
+    })
+  ];
+  if(nightSendCandidate()){
+    chs.push(nChoice('Seçilen hedefe devam et. Bu yüzdekiler bir kahramana kalsın.','BAĞ','kahraman bu yüzde kalır', s=>{
+      applyNightChoice(14,3);
+      return 'Gönderilen kahraman bu yüzde kalır. Hedefe onsuz gidersin.';
+    }));
+  }
+  return nightPack('Geçidin kestiği taraf','00.38',2,loc, lines.filter(Boolean), chs, here[0]||null);
+}
+
+function nightScene15(){
+  const P = nightPlace();
+  const late = S.night.act2Target==='tahliye';
+  const loc = late ? (P.shelter+' yolundaki geç iz') : 'işaretin kaynağı';
+  const here = nightRosterHere();
+  const torn = !!S.night.knowledge.recordTorn;
+  const lines = [];
+  if(late){
+    lines.push('Tahliye seçildiyse kayıt daha geç ve daha eksik gelir.');
+  } else {
+    lines.push('İşaretin kaynağına varıldıysa levhanın altında ince bir kayıt yüzeyi açılır.');
+  }
+  if(torn) lines.push('Daha önce koparılan parça kaydı yerinde bozmuştur. Kim okursa okusun, okuma eksik kalır.');
+  lines.push(nightWhoLine());
+  if(isPresent('strange')){
+    if(S.night.bonds.strange==='kopuk') lines.push('Strange yanındadır, ama kopuk bağda kayıt eksik kalır.');
+    else {
+      lines.push('Strange yanındaysa parmaklarını yüzeye değdirir.');
+      lines.push('<b>Strange:</b> “İki dünya aynı noktadan değdirilmiş. Biri seçilmiş. Diğeri bırakılmış. Bu bir kaza kaydı değil.”');
+    }
+  } else if(isPresent('wong')){
+    if(S.night.abilities.portal==='tired') lines.push('<b>Wong:</b> “Portal yorgunluğu okumayı geciktirir. Yine de kayıt duruyor: biri seçilmiş, diğeri bırakılmış.”');
+    else lines.push('<b>Wong:</b> “Strange yok. Kaydı ben okurum. İki dünya değdirilmiş. Biri seçilmiş. Diğeri bırakılmış.”');
+  }
+  if(isPresent('sam')){
+    if(S.night.abilities.wing==='low' || S.night.abilities.wing==='down')
+      lines.push('<b>Sam:</b> “Kanat düşük. Bu görüş de kısalır. İzler bir yere gidiyor. Nereye gittiğini henüz bilmiyorum.”');
+    else
+      lines.push('<b>Sam:</b> “Bu izler bir yere gidiyor. Nereye gittiğini henüz bilmiyorum. Bildiğim, birinin bunları dizdiği.”');
+  }
+  if((isPresent('bucky') || isPresent('yelena')) && (S.night.bonds.bucky==='birlikte' || S.night.bonds.yelena==='birlikte' || S.night.bonds.bucky==='siki' || S.night.bonds.yelena==='siki')){
+    if(S.night.knowledge.fileRead==='erased') lines.push('Silinmiş dosya ajan kopyasını vermez.');
+    else lines.push('Birlikte bağ varsa kaydın ajan kopyası açılır.');
+  }
+  if(isPresent('shangchi')){
+    if(S.night.abilities.ring==='silent') lines.push('Susmuş halka kaydın gösterdiği sokağı doğrulamaz.');
+    else lines.push('Halka yönü, kaydın gösterdiği sokağı doğrulayabilir.');
+  }
+  lines.push('Bilinen şey: iki dünya değdiriliyor, biri seçiliyor, diğeri bırakılıyor. Korunan dünyanın adı henüz yoktur.');
+  lines.push(nightCarriedLine());
+  const chs = [
+    nChoice('Kaydı sonuna kadar oku.','ZEKA','tahliye gecikir', s=>{
+      applyNightChoice(15,1);
+      return 'Yöntem açıkça bilinir. Tahliye gecikir.';
+    }),
+    nChoice('Kaydı bırak, önce yakındaki insanları çıkar.','MERHAMET','yöntem eksik kalır', s=>{
+      applyNightChoice(15,2);
+      return 'İnsanlar çıkar. Yöntem eksik kalır. Perde 3’te düğüme saldırmak zorlaşır.';
+    }),
+    nChoice('Kaydın bir parçasını kopar ve yanında taşı.','SEZGİ','kayıt bozulur', s=>{
+      applyNightChoice(15,3);
+      return 'Parça taşınır. Kayıt yerinde bozulur. Yanlış okuma riski doğar.';
+    })
+  ];
+  return nightPack('Yöntemin kaydı','00.45',2,loc, lines.filter(Boolean), chs, here[0]||null);
+}
+
+function nightScene16(){
+  const P = nightPlace();
+  const loc = S.night.knowledge.methodRead==='none' ? 'işaretli kenarın devamı' : 'işaretli sokak';
+  const here = nightRosterHere();
+  const lines = [
+    'Yeşil tarama sokağı boydan boya geçer. Işığın değdiği kapılar işaretlenir. Doombotlar insanları sokağın ucuna, mühür yönüne doğru yürütür. Bu bir kurtarma sırası değildir. Sıra, işaretli yere doğrudur.',
+    nightWhoLine()
+  ];
+  if(isPresent('strange')) lines.push('<b>Strange:</b> “Boşaltma, insanları korumak için değil. Sokağı bir sonraki adıma hazırlıyorlar.”');
+  if(isPresent('sam')) lines.push('<b>Sam:</b> “Nereye yürüdüklerini bilmiyorum. Bildiğim, kimsenin kendi istediği yere gitmediği.”');
+  if(S.night.knowledge.methodRead==='none') lines.push('Yöntem okunmadıysa ekip yalnızca boşaltmayı görür. Korunan dünyanın adı hâlâ yoktur.');
+  else lines.push('Yöntem okunduysa, boşaltmanın “biri seçiliyor, diğeri bırakılıyor” düzenine uyduğu anlaşılır. Korunan dünyanın adı hâlâ yoktur.');
+  if(isPresent('spidey') && S.night.bonds.spidey==='siki') lines.push('Sıkı bağ varsa taramanın sildiği bir kişiyi sıradan çıkarma karşılaşması açılır. Boşaltma durmaz.');
+  if(isPresent('bucky')){
+    if(S.night.knowledge.agentTrace==='correct') lines.push('<b>Bucky:</b> “Ajan hattı kesildiyse boşaltma yavaşlar.”');
+    else lines.push('Yanlış hedef bu yavaşlamayı vermez.');
+  }
+  if(isPresent('yelena')){
+    if(S.night.knowledge.fileRead==='erased') lines.push('Silinen dosya mühür yönünü eksik bırakır.');
+    else if(S.night.knowledge.fileRead==='none') lines.push('Okunmayan dosya mühür yönünü doğrulamaz.');
+    else lines.push('<b>Yelena:</b> “Okunan dosya mühür yönünü doğrular.”');
+  }
+  if(isPresent('okoye')){
+    if(S.night.abilities.wall==='fallen') lines.push('Kapanan hat dışarıdakileri sıraya iter.');
+    else lines.push('Açık hat boşaltmayı zorlaştırır.');
+  }
+  if(isPresent('thor')) lines.push('<b>Thor:</b> “Fırtına sırayı dağıtabilir. Boşaltılmamış sokağa inerse bir grup bırakılır.”');
+  lines.push(nightCarriedLine());
+  const chs = [
+    nChoice('Sıradan bir kişiyi taramanın önünden çek.','MERHAMET','tarama seni arayabilir', s=>{
+      applyNightChoice(16,1);
+      return 'Çekilen kişi sonraki sahnede durur. Tarama seni arayabilir.';
+    }),
+    nChoice('Boşaltmayı izle ve mühür yönünü kaydet.','ZEKA','sığınak baskısı bu yöne bağlanır', s=>{
+      applyNightChoice(16,2);
+      return 'Mühür yönü bilinir. Sahne 17’deki sığınak baskısı bu yöne bağlanır.';
+    }),
+    nChoice('Devriyeye görünmeden sığınak tarafına sap.','SEZGİ','boşaltma onsuz yürür', s=>{
+      applyNightChoice(16,3);
+      return 'Sığınak tarafına varırsın. Boşaltılan sokak, sen yokken yürümeye devam eder.';
+    })
+  ];
+  return nightPack('İşaretli sokağın boşaltılması','00.52',2,loc, lines.filter(Boolean), chs, here[0]||null);
+}
+
+function nightScene17(){
+  const P = nightPlace();
+  const loc = P.shelter+' kapısı';
+  const steve = !!S.night.guests.steve && isPresent('steve');
+  const here = nightHere();
+  const lines = [];
+  if(steve){
+    lines.push('Kapı dışarıdan vurulur. Tarama ışığı kapının üstündeki işareti yakar. İçeriden bir kadın bağırır. Sonra bir sonraki bloktan ayak sesleri gelir. Steve Rogers, taşıdığı yaralılarla birlikte yürüyerek kapıya varır. Kalkanı kolundadır. Nefesi kesiktir. Işınlanmamıştır.');
+    lines.push('<b>Steve:</b> “Bu hattı gece yarısından beri tutuyorum. Bir sonraki bloktakileri bu kapıya taşıdım. Kapı vurulunca buraya geldim. İçeridekiler boşaltılırsa sokak mühür noktasına açılır. Ben kapıyı bırakmam.”');
+    lines.push('Onu gördüğünde bu, süren tahliyenin ve vurulan kapının sonucudur. Rastlantı değildir. Perde 1’deki ses ve taşınan yaralılar, bu gelişin ön izidir.');
+    lines.push('Steve, taramanın rastgele kurtarma olmadığını söyler. İşaretli sokaklar bir mühür noktasına doğru boşaltılmaktadır.');
+  } else {
+    lines.push('Steve’in koşulu yoktur. Kapıyı kadro veya siviller tutar, ya da kapı düşer. Steve’in bilgisi gelmez. Işınlanma yoktur.');
+    lines.push('Kapı dışarıdan vurulur. Tarama ışığı kapının üstündeki işareti yakar. İçeriden bir kadın bağırır.');
+  }
+  lines.push(nightWhoLine());
+  if(isPresent('okoye')){
+    if(S.night.abilities.wall==='fallen') lines.push('<b>Okoye:</b> “Hat daha önce kapandı. Kapıyı tutmak kolaylaşır. Dışarıda kalanlar sahne 28’e taşınır.”');
+    else lines.push('<b>Okoye:</b> “Hat duruyor. Dışarıda kalanlar sahne 28’e taşınır.”');
+  }
+  if(isPresent('wong') && S.night.knowledge.earlyClose) lines.push('<b>Wong:</b> “Daha önce kapanan kapı, bu sahnede zaten düşmüş olabilir. Portal bu kapıyı yeniden kurmaz.”');
+  if(isPresent('sam')){
+    if(S.night.abilities.wing==='down' || S.night.abilities.wing==='low') lines.push('<b>Sam:</b> “Kapıdaki sırayı kurarım. Kanat yok. Yukarıdan bakamam.”');
+    else lines.push('<b>Sam:</b> “Kapıdaki sırayı kurarım.”');
+  }
+  if(steve && S.night.bonds.steve==='siki') lines.push('Sıkı bağ, Steve ile: sahne 28’de hattın dışındakileri kalkanın arkasına alma karşılaşması hazırlanır.');
+  lines.push(nightCarriedLine());
+  const chs = steve ? [
+    nChoice('Steve ile kapıda kal.','BAĞ','işaret gecikir', s=>{
+      applyNightChoice(17,1);
+      return 'İnsanlar korunur. İşaretin okunması gecikir. Steve kapıda kalır. Kalkan bir kez darbeyi alır.';
+    }),
+    nChoice('Yaralıları Steve’e bırak ve işarete git.','ZEKA','kapı onsuz yazılır', s=>{
+      applyNightChoice(17,2);
+      return 'Steve kapıyı tutar. İşarete gidersin. Kapının sonraki hali, sen yokken yazılır. Kalkan bir kez darbeyi alır.';
+    }),
+    nChoice('Kapıyı bırak.','DİRENİŞ','güven düşer', s=>{
+      applyNightChoice(17,3);
+      return 'Kapı düşebilir. Steve sana güvenmez. Sığınak grubu dağılır. Güven düştüyse sahne 28 kalkan işi hazırlanmaz.';
+    })
+  ] : [
+    nChoice('Kapıyı tut.','BAĞ','kadro veya siviller', s=>{
+      applyNightChoice(17,1);
+      return 'Kapıyı kadro veya siviller tutar. Steve’in bilgisi gelmez. Kalkan darbesi yazılmaz.';
+    }),
+    nChoice('Kapıyı kadroya bırak ve işarete git.','ZEKA','kapı onsuz yazılır', s=>{
+      applyNightChoice(17,2);
+      return 'Kapı kadroya kalır. İşarete gidersin. Steve yoktur; kalkan işi açılmaz.';
+    }),
+    nChoice('Kapıyı terk et.','DİRENİŞ','sığınak dağılabilir', s=>{
+      applyNightChoice(17,3);
+      return 'Kapı düşebilir. Sığınak grubu dağılır. Steve’in bilgisi gelmez.';
+    })
+  ];
+  return nightPack('Steve’in kapısı','01.00',2,loc, lines.filter(Boolean), chs, steve ? 'steve' : (here[0]||null));
+}
+
+function nightScene18(){
+  const P = nightPlace();
+  const back = S.night.returnedHero;
+  const away = nightAwayList();
+  const loc = back ? (nightName(back)+'in kaldığı yer') : P.street;
+  const here = nightHere();
+  const lines = [];
+  if(!away.length && !back){
+    lines.push('Ayrılan kahraman yoksa bu sahne, yokluğun sonucunu gösterir. Kimse gönderilmemiştir. Yokluk nedensiz değildir: bu gece kimse ayrılmamıştır.');
+  } else if(!back){
+    const gone = away[0];
+    if(gone==='sam') lines.push('Sam ayrıldıysa sığınak tarafından bir işaret fişeği yükselir. Düşük kanat sayıyı düşürür. Dönmez.');
+    else if(gone==='strange') lines.push('Strange ayrıldıysa çatlak kenarında turuncu bir halka bir kez yanıp söner. Yarım mühür sahne 21’e taşınır. Dönmez.');
+    else if(gone==='spidey') lines.push('Spider-Man ayrıldıysa açık sokaktan ağ sesi gelir. Kopuk ağ bir kişiyi getirmez. Dönmez.');
+    else if(gone==='yelena') lines.push('Yelena’nın dosyası boş döner veya kullanılmış hissettiyse dönmez.');
+    else lines.push(nightName(gone)+' ayrılmıştır. Bu sahnede görünmez. Yokluğu nedensiz değildir.');
+  } else {
+    lines.push('Ayrılan kişi dönerse, kendi işinin sonucunu getirir. Yarım iş getirdiyse bunu saklamaz.');
+    if(back==='sam') lines.push('<b>Sam:</b> işaret fişeği. Getirdiği şey, çıkarabildiği ve çıkaramadığı kişilerdir.'+(S.night.abilities.wing==='low'||S.night.abilities.wing==='down'?' Düşük kanat sayıyı düşürür.':''));
+    if(back==='strange') lines.push('Turuncu halka. Getirdiği şey, kapattığı ve kapatamadığı izdir. Yarım mühür sahne 21’e taşınır.');
+    if(back==='spidey') lines.push('Ağ sesi. Getirdiği şey, mahallede kalanlardır.'+(S.night.abilities.web==='broken'?' Kopuk ağ bir kişiyi getirmez.':''));
+    if(back==='bucky') lines.push(S.night.knowledge.agentTrace==='wrong' ? 'Yanlış hedef bağını kopuk getirir.' : 'Doğru veya yanlış hedef birlikte döner.');
+    if(back==='yelena') lines.push(S.night.knowledge.fileRead==='erased' ? 'Silinen dosya boş döner.' : 'Dosyanın hali birlikte döner.');
+    if(back==='wong') lines.push('Portalın bedeli. Kapanan kapı veya yorgunluk birlikte döner.');
+    if(back==='okoye') lines.push('Hattın hali. Düşen duvar yeniden kurulmadan döner.');
+    if(back==='thor') lines.push('Fırtınanın yönü. Yanlış sokaktaki kayıp birlikte döner.');
+    if(back==='shangchi') lines.push(S.night.abilities.ring==='silent' ? 'Susmuş halka yön getirmez.' : 'Halkanın yönü birlikte döner.');
+  }
+  lines.push(nightWhoLine(), nightCarriedLine());
+  const chs = [
+    nChoice('Dönen kişinin getirdiği işi dinle ve ona katıl.','BAĞ','hedef gecikir', s=>{
+      applyNightChoice(18,1);
+      return 'Bilgi veya kurtarma taşınır. Hedef gecikir.';
+    }),
+    nChoice('Kendi hedefine devam et.','ZEKA','ittifak değişir', s=>{
+      applyNightChoice(18,2);
+      return 'Dönen kişi yanında kalabilir veya kendi işine döner. Seçim, ittifakı değiştirir.';
+    })
+  ];
+  if(back){
+    chs.push(nChoice('Dönen kişiyi yeniden kendi işine gönder.','SEZGİ','yokluğu bilinir', s=>{
+      applyNightChoice(18,3);
+      return 'Kişi yeniden ayrılır. Yokluğu sonraki sahnede bilinir.';
+    }));
+  }
+  return nightPack('Ayrılan kahramanın işi','01.15',2,loc, lines.filter(Boolean), chs, back || here[0] || null);
+}
+
+function nightScene19(){
+  const P = nightPlace();
+  const back = S.night.returnedHero;
+  const loc = back ? (nightName(back)+'in getirdiği işin yeri') : P.street;
+  const here = nightHere();
+  const standIn = !back ? nightRosterHere()[0] : null;
+  const lines = [];
+  if(back){
+    lines.push('Dönen kahraman kendi işinin sonucunu saklamaz.');
+    if(back==='sam') lines.push('<b>Sam:</b> “Geri geldim, çünkü iş yarım kaldı. Seninle aynı yere bakmıyorsak, bunu şimdi söyle.”');
+    if(back==='strange') lines.push('<b>Strange:</b> Kapattığı kapının bedeli konuşulur. Erken kapanış bağı düşürebilir.');
+    if(back==='spidey') lines.push('Mahallede kalanlar konuşulur. Onu yapıda bırakan seçim bağı mesafeli tutar.');
+    if(back==='bucky') lines.push(S.night.knowledge.agentTrace==='wrong' ? 'Yanlış hedef bağı kopuk bırakır.' : 'Hedefin doğru olup olmadığı konuşulur.');
+    if(back==='yelena') lines.push('Dosyanın kullanılıp kullanılmadığı konuşulur. Kullanılmış hissetmek bağı koparır.');
+    if(back==='okoye') lines.push('Emir ile dışarıda kalanlar konuşulur. Kendi kararı bağı değiştirebilir.');
+    if(back==='wong') lines.push('Portalın bedeli konuşulur. Saklanmayan bedel bağı korur.');
+    if(back==='thor') lines.push('Fırtınanın kime değdiği konuşulur. Yanlış sokak bağı düşürür.');
+    if(back==='shangchi') lines.push('Zor kullanılıp kullanılmadığı konuşulur. Babasının yöntemine dönüş bağı koparır.');
+    if(S.night.bonds[back]==='siki') lines.push('Sıkı bağ. Bu konuşmadan sonra o kişinin yeni işi, sonraki sahnelerde açılır.');
+  } else {
+    lines.push('Kimse dönmediyse sahne, yokluğun ilişkiye etkisini gösterir. Yanında kalan kahraman, dönmeyenin işini üstlenmek zorunda kalır.');
+    if(standIn) lines.push(nightName(standIn)+' dönmeyenin işini üstlenir. Üstlenen kişinin yüzü açılır. Soru oyuncunun geçmişi değildir. O geceki iştir.');
+  }
+  lines.push(nightWhoLine(), nightCarriedLine());
+  const who = back || standIn;
+  const chs = [
+    nChoice('Dönen kahramanın işine katıl ve yarım kalanı birlikte bitir.','BAĞ','ittifak sıkılaşır', s=>{
+      applyNightChoice(19,1);
+      return 'İttifak sıkılaşır. Hedef gecikir.';
+    }),
+    nChoice('Kendi hedefini öne al.','ZEKA','güven düşer', s=>{
+      applyNightChoice(19,2);
+      return 'Dönen kahraman yanında kalabilir veya yeniden kendi işine döner. Güven düşer.';
+    }),
+    nChoice('O geceki ayrılığı açıkça konuşmasını iste.','SEZGİ','yeni hayat bilgisi açılmaz', s=>{
+      applyNightChoice(19,3);
+      return 'Kahraman, o geceki ayrılığı kendi cümlesiyle söyler. İlişki netleşir. Yeni bir hayat bilgisi açılmaz.';
+    })
+  ];
+  return nightPack('Dönen kahramanla ilişki','01.22',2,loc, lines.filter(Boolean), chs, who || here[0] || null);
+}
+
+function nightScene20(){
+  const P = nightPlace();
+  const ff = !!S.night.guests.ff && isPresent('ff');
+  const here = nightHere();
+  const lines = [];
+  if(ff){
+    lines.push('İşaretli sokağın üstünde hava yarılır. Dikişin içinden öbür dünyanın sokağı ve göğü görünür. Orada da camlar kırıktır. Aynı çarpışma onların tarafında sürmektedir. Krom bir araç dikişten geçer ve işaretli sokağa iner. Geçiş kazara değildir. Reed, eşit aralığı bu sokağa kadar izlemiştir.');
+    lines.push('Dördü birlikte iner. Reed ölçüm aletini açar. Sue görünmez bir alan kurar. Johnny alevini kısar. Ben aracın kapısını tutar.');
+    lines.push('<b>Reed:</b> “Bizim tarafta sokaklar yarılıyor. Ölçüm, dikişin bu tarafa beslendiğini gösterdi. Buradan okumazsak eve dönüş yolunu göremeyiz.”');
+    lines.push('<b>Sue:</b> “Kimseyi geride bırakmadık. Burada da bırakmayız.”');
+    lines.push('Ölçüm, dikişin bilerek açık tutulduğunu ve bir dünyayı beslerken diğerini boşalttığını gösterir. Yeni sorun: dikişi kapatıp eve dönmek, sığınağın hâlâ kullandığı tahliye yolunu kesebilir.');
+    lines.push('Dördü birden her işi yapamaz. Dikişi kapatmak, tahliye yolunu kesebilir. Bu bedel sahne 33’te durur.');
+  } else {
+    lines.push('Dikiş onların dünyasına değmedi, ya da Incursion izi bu sokağa bağlanmadı. Fantastik Dörtlü gelmez. Reed yokken Reed konuşmaz. Ölçüm kadroda kalır.');
+    if(isPresent('wong') && (S.night.bonds.wong==='birlikte' || S.night.bonds.wong==='siki'))
+      lines.push('<b>Wong:</b> “Ölçümün yerine Kamar-Taj kaydı açılır. Reed yokken Reed konuşmaz.”');
+    else if(isPresent('strange'))
+      lines.push('<b>Strange:</b> “Dikiş yok. Kaydı kadroda okuruz. Reed konuşmaz.”');
+    else if(isPresent('sam'))
+      lines.push('<b>Sam:</b> “Keşif bende. Dörtlü yok. Ölçüm havadan veya yerden kadroya kalır.”');
+  }
+  lines.push(nightWhoLine(), nightCarriedLine());
+  const chs = ff ? [
+    nChoice('Ölçüme izin ver ve tahliye yolunu riske at.','ZEKA','yol incelir', s=>{
+      applyNightChoice(20,1);
+      return 'Yöntem bilgisi güçlenir. Tahliye yolu incelir. Dörtlü kalır. Dikiş bilerek açık, biri beslenir.';
+    }),
+    nChoice('Ölçümü reddet.','DİRENİŞ','Dörtlü uzaklaşır', s=>{
+      applyNightChoice(20,2);
+      return 'Ölçüm kaybedilir. Yol açık kalır. Dörtlü kendi ölçümünü eksik sürdürür ve senden uzaklaşır.';
+    }),
+    nChoice('Kısmi okuma ver. Yol açık kalsın.','SEZGİ','iki iş zorlaşır', s=>{
+      applyNightChoice(20,3);
+      return 'Bilgi yarım, yol yarım kalır. Perde 3’te iki işi birden denemek zorlaşır.';
+    })
+  ] : [
+    nChoice('Kadro ölçümünü oku.','ZEKA','Reed konuşmaz', s=>{
+      applyNightChoice(20,1);
+      return 'Ölçüm kadroda kalır. Reed yokken Reed konuşmaz. Dikiş beslenmiş yazılmaz.';
+    }),
+    nChoice('Ölçümü bırak, tahliye yolunu tut.','MERHAMET','yol açık kalır', s=>{
+      applyNightChoice(20,2);
+      return 'Kadro ölçümü bırakılır. Yol açık kalır. Fantastik Dörtlü gelmez.';
+    }),
+    nChoice('Yarım kayıt al, yolu koru.','SEZGİ','bilgi yarım', s=>{
+      applyNightChoice(20,3);
+      return 'Bilgi yarım, yol yarım kalır. Reed yoktur.';
+    })
+  ];
+  return nightPack('Fantastik Dörtlü','01.30',2,'işaretli sokak', lines.filter(Boolean), chs, ff ? 'ff' : (here[0]||null));
+}
+
+function nightScene21(){
+  const P = nightPlace();
+  const info = !!(S.night.knowledge.methodRead==='full' || S.night.knowledge.ringPoint || S.night.knowledge.measureAllowed || S.night.knowledge.wrongSkyBridge);
+  const loc = info ? P.node : 'boş sokak';
+  const here = nightHere();
+  const lines = [];
+  if(info){
+    lines.push('Doğru bilgi varsa işaretler tek bir noktada birleşir. '+P.name+'’de bu nokta, '+P.node+'dır.');
+  } else {
+    lines.push('Yanlış veya eksik bilgi varsa ekip boş bir sokağa varır. Boş sokakta işaret yoktur. Bu yanlış, sonraki sahneye taşınır.');
+  }
+  lines.push(nightWhoLine());
+  if(isPresent('strange')) lines.push('<b>Strange:</b> “Düğüm burasıysa kapı burada kapanır. Değilse, yanlış yere geldik.”');
+  if(isPresent('shangchi')){
+    if(S.night.abilities.ring==='silent') lines.push('Susmuş halka bu yönü vermez.');
+    else if(S.night.knowledge.ringPoint) lines.push('Halka yönü doğruysa doğru sokak açılır.');
+    else lines.push('Halka henüz yön vermedi. Doğru sokak belirsizdir.');
+  }
+  if(isPresent('bucky') && S.night.bonds.bucky==='siki' && S.night.knowledge.agentTrace==='correct')
+    lines.push('Sıkı bağ varsa yanlış sokağa sapmayı engelleyen kanal karşılaşması açılır.');
+  else if(isPresent('bucky') && S.night.knowledge.agentTrace==='wrong')
+    lines.push('Yanlış hedef bu karşılaşmayı açmaz.');
+  if(isPresent('wong')){
+    if(S.night.knowledge.methodRead==='full') lines.push('<b>Wong:</b> “Kayıt doğru okunduysa yer doğrulanır.”');
+    else lines.push('<b>Wong:</b> “Yanlış emanet yanlış sokağa götürür.”');
+  }
+  if(isPresent('ff')){
+    if(S.night.knowledge.measureAllowed) lines.push('<b>Reed:</b> Ölçüm yapıldıysa işaretler birleşir.');
+    else lines.push('Ölçüm reddedildiyse yer eksik kalır. Reed bunu saklamaz.');
+  }
+  if(isPresent('thor') && S.night.knowledge.wrongSkyBridge) lines.push('<b>Thor:</b> Yanlış göğün köprü olduğu bilgisi, yeri bir adım daraltır. Ad vermez.');
+  lines.push(nightCarriedLine());
+  const chs = [
+    nChoice('Düğüme yaklaş ve yeri doğrula.','ZEKA','yanlışsa zaman kaybedilir', s=>{
+      applyNightChoice(21,1);
+      return S.night.knowledge.nodeKnown ? 'Yer doğruysa düğüm perde 3’te hedef olabilir.' : 'Yer yanlışsa ekip zaman kaybeder.';
+    }),
+    nChoice('Yanlış sokaktaysa geri dön.','SEZGİ','geç varılır', s=>{
+      applyNightChoice(21,2);
+      return 'Doğru sokağa geç varılır. Geri dönüş, kapanan yollar yüzünden yara açabilir.';
+    }),
+    nChoice('Düğümü işaretle ve tahliyeye dön.','MERHAMET','düğüm açıkta kalır', s=>{
+      applyNightChoice(21,3);
+      return 'Düğüm bilinir ama açıkta kalır. Tahliye öne geçer.';
+    })
+  ];
+  return nightPack('Düğümün yeri','01.45',2,loc, lines.filter(Boolean), chs, here[0]||null);
+}
+
+function nightScene22(){
+  const P = nightPlace();
+  const known = !!S.night.knowledge.nodeKnown && !S.night.knowledge.wrongStreet;
+  const loc = known ? P.node : 'yanlış sokak';
+  const here = nightHere();
+  const lines = [];
+  if(known){
+    lines.push('Düğüm doğru bulunduysa '+P.node+'nın altında dikiş görünür. Öbür dünyanın sokağı, bu tarafa doğru çekilmektedir. Bir tarafta ışık artar, diğer tarafta camlar içeri göçer.');
+  } else {
+    lines.push('Yanlış sokakta kalındıysa düğüm burada görünmez. Ekip, yanlış yerde durduğunu bu sahnede anlar. Doğru noktaya dönüş sahne 23’ü geciktirebilir.');
+  }
+  lines.push(nightWhoLine());
+  if(isPresent('ff')){
+    if(S.night.knowledge.measureAllowed) lines.push('<b>Reed:</b> “Beslenen taraf burası değil. Çekilen taraf burası. Ölçüm bunu söylüyor.”');
+    else lines.push('<b>Reed:</b> Ölçüm reddedildiyse cümle eksiktir. Beslenen taraf tam söylenmez.');
+  } else if(isPresent('strange')){
+    lines.push('<b>Strange:</b> Dörtlü yoksa gördüğü kadarını söyler. Ölçüm yoksa bu cümle daha eksiktir.');
+  } else if(isPresent('sam')){
+    lines.push('<b>Sam:</b> Dörtlü yoksa gördüğü kadarını söyler. Ölçüm yoksa bu cümle daha eksiktir.');
+  }
+  if(isPresent('shangchi') && S.night.bonds.shangchi==='siki' && S.night.abilities.ring==='active')
+    lines.push('Sıkı bağ varsa halka, çekilen yüzü gösterir.');
+  if(isPresent('wong') && S.night.bonds.wong==='siki'){
+    if(isPresent('ff')) lines.push('<b>Wong:</b> Kayıt hangi tarafın boşaldığını okur. Reed varsa bu okuma ölçümün yerine geçmez, yanında durur.');
+    else lines.push('<b>Wong:</b> Sıkı bağ varsa kayıt, hangi tarafın boşaldığını okur.');
+  }
+  if(isPresent('thor') && S.night.bonds.thor==='siki') lines.push('<b>Thor:</b> Yanan başka göğün bu geceye ait olduğunu söyler. Korunan dünyanın adı verilmez.');
+  lines.push(nightCarriedLine());
+  const chs = [
+    nChoice('Düğümün hangi tarafı çektiğini kaydet.','ZEKA','yüz bilgisi taşınır', s=>{
+      applyNightChoice(22,1);
+      return 'Perde 3’te düğüme saldırmak için gereken yüz bilgisi taşınır.';
+    }),
+    nChoice('Çekilen taraftaki insanları düğümden uzaklaştır.','MERHAMET','düğüm açık kalır', s=>{
+      applyNightChoice(22,2);
+      return 'İnsanlar uzaklaşır. Düğüm açık kalır.';
+    })
+  ];
+  if(!known){
+    chs.push(nChoice('Yanlış yerdeysen doğru noktaya dön.','SEZGİ','yanlış unutulmaz', s=>{
+      applyNightChoice(22,3);
+      return 'Doğru noktaya geç varılır. Yanlış yer, sonraki sahnede unutulmaz.';
+    }));
+  }
+  return nightPack('Düğümün öbür yüzü','01.52',2,loc, lines.filter(Boolean), chs, here[0]||null);
+}
+
+function nightScene23(){
+  const P = nightPlace();
+  const loki = !!S.night.guests.loki && isPresent('loki');
+  const loc = S.night.knowledge.gateClosed ? ('kapanan geçidin yanı, '+P.gate) : P.street;
+  const here = nightHere();
+  const lines = [];
+  if(loki){
+    const stayed = (S.night.lokiEntry && S.night.lokiEntry.stayed==='earlyClose')
+      ? 'Gök yarıldığında öbür tarafa geçti. Erken kapanış geçidi kesti. Orada kaldı. Orada kalmak, bedel tarafında kalmak demek. Bu yüzden döndü. Resmi yol kapalı. Kendi dar kapısını açtı.'
+      : 'Gök yarıldığında öbür tarafa geçti. Sahne 12’de kapanan geçidin öbür tarafında kaldı. Orada kalmak, bedel tarafında kalmak demek. Bu yüzden döndü. Resmi yol kapalı. Kendi dar kapısını açtı.';
+    lines.push('Kapanan yolun yanında hava incelir. Önce bir ses gelir, sonra bir yüz. Yüz bir an Sam’in yüzüdür, sonra dağılır. Loki kendi yüzüyle belirir. Kapalı geçitten yürümemiştir. Kendi dar kapısını açmıştır. Bu kapı, Fantastik Dörtlü’nün indiği dikiş değildir.');
+    lines.push(stayed);
+    lines.push('<b>Loki:</b> “Gök yarıldığında öbür tarafa geçtim. Hangi dünyanın tutulacağını kendi gözümle görmek istedim. Geçit kapanınca orada kaldım. Orada kalmak, bedel tarafında kalmak demek. Bu yüzden döndüm. Resmi yol kapalı. Benim kapım açık. Bedeli küçük değil.”');
+    lines.push('Geliş yalnızca görünüş değildir. Loki, ekibin varsaydığı dünyanın, korunmak istenen dünya olmayabileceğini söyler. Bunu erken ve eksik söyler. Yalan da söyleyebilir. Korunan dünyanın adı yine perde 3’te tamamlanır.');
+    lines.push('Açtığı kapı, kapanan geçidin kestiği insanlara bir yol olabilir. Aynı kapı onları Doom’un işaretlediği tarafa da bırakabilir.');
+    if(S.night.knowledge.cutCount) lines.push('Sahne 14’te sayılan, geçidin kestiği insanlar durur.');
+    if(isPresent('sam')) lines.push('Yanılsama bir an Sam’in yüzünü alır. Sam yanındaysa bunu görür. Bu görüş tek başına yalanı kanıtlamaz.');
+    if(isPresent('yelena') && (S.night.bonds.yelena==='birlikte' || S.night.bonds.yelena==='siki'))
+      lines.push('<b>Yelena:</b> Yalan fark edilebilir. Fark edilen yalan, sahne 25’te eksik bilgi olarak durur.');
+    else if(nightRosterHas('yelena') && !isPresent('yelena'))
+      lines.push('Yelena kadrodadır ama yanında değildir. Yalan, kendi kararın olarak kalır.');
+    else if(!nightRosterHas('yelena'))
+      lines.push('Yelena yoksa yalan, kendi kararın olarak kalır. Yanlış bilgi sahne 29’da adı erken ve hatalı sanmaya yol açabilir. Ad yine sahne 29’da tamamlanır.');
+  } else {
+    lines.push('Geçit kapanmadı. Loki gelmez. Kapalı yolda kalanlar kadronun veya sivillerin imkânıyla çıkar ya da çıkamaz. Varsayılan-dünya cümlesi yoktur.');
+    if(S.night.knowledge.neighborhoodSwallowed && !S.night.knowledge.gateClosed)
+      lines.push('Mahalle yutuldu, geçit kapanmadı. Loki öbür tarafta kalmış sayılamaz; kendi kapısından dönmez.');
+  }
+  lines.push(nightWhoLine(), nightCarriedLine());
+  const chs = loki ? [
+    nChoice('Bedeli öde ve kapıdan geç.','SEZGİ','sonraki karar Loki’ye', s=>{
+      applyNightChoice(23,1);
+      return 'Kapı bir kez kullanılır. Bedel, sonraki bir kararın Loki’ye bırakılmasıdır. Söz verildiyse sonraki sahne bilir. Verilmeyen söz yazılmaz.';
+    }),
+    nChoice('Kapıyı reddet.','DİRENİŞ','kapı kapanır', s=>{
+      applyNightChoice(23,2);
+      return 'Kapı kapanır. Sonraki sahne aynı kapıyı açık diye başlatmaz. Loki reddi bilir.';
+    }),
+    nChoice('Başka birini kapıdan gönder.','BAĞ','sonuç onsuz yazılır', s=>{
+      applyNightChoice(23,3);
+      return 'Gönderilen kişi öbür tarafa geçer. Sonucu, sen orada yokken yazılır. Kapı bu geçişten sonra kapanabilir. Bırakılan kişi sahne 33’te durur.';
+    })
+  ] : [
+    nChoice('Kalanları kadronun imkânıyla çıkar.','MERHAMET','Loki kapısı yok', s=>{
+      applyNightChoice(23,1);
+      return 'Kalanlar kadro veya sivillerle çıkar ya da çıkamaz. Loki kapısı açılmaz. Bedel yazılmaz.';
+    }),
+    nChoice('Kapalı yolu zorlama.','ZEKA','Loki gelmez', s=>{
+      applyNightChoice(23,2);
+      return 'Kapalı yol kapalı kalır. Loki konuşmaz. Varsayılan-dünya cümlesi yoktur.';
+    }),
+    nChoice('Hedefe devam et.','SEZGİ','kesilenler durur', s=>{
+      applyNightChoice(23,3);
+      return 'Kesilenler durur. Loki yoktur. Kendi kapısı açılmaz.';
+    })
+  ];
+  return nightPack('Loki','02.00',2,loc, lines.filter(Boolean), chs, loki ? 'loki' : (here[0]||null));
+}
+
+function nightScene24(){
+  const P = nightPlace();
+  const loc = S.night.knowledge.nodeKnown ? (P.node+' yakını') : 'mühürlü konuşma noktası';
+  const here = nightHere();
+  const met = !!(S.night.knowledge.doomMet>=1 || (S.night.doomKnows && S.night.doomKnows.firstMeeting));
+  const lines = [
+    'Doom gelir. Maskesi yeşil ışıkta durur. Sesi yükselmez.',
+    met ? '<b>Doom:</b> “Sokakta bakışını üzerime çektin. Şimdi dinle.”' : '<b>Doom:</b> “Bu gece ilk kez karşı karşıyayız. Dinle.”',
+    '<b>Doom:</b> “Denetimsiz bir çarpışma herkesi siler. Sizin herkesi kurtarma çabanız bu pencereyi kaçırır. Ben iki dünyayı değdiriyorum, çünkü aksi halde ikisi de yanar. Birini seçmek zorundayım.”',
+    'Koruduğu dünyanın adı henüz tam açılmaz. İnanmak zorunda değilsin. Kahramanlar bu gerekçeyi duyabilir, kabul etmek zorunda değildir.',
+    nightWhoLine()
+  ];
+  if(isPresent('strange')){
+    lines.push('<b>Strange:</b> “Seçtiğin dünya hangisi, onu söylemeden bu bir gerekçe değil.”');
+    if(S.night.bonds.strange==='siki') lines.push('Sıkı bağ varsa kapının hangi dünyayı tuttuğu sorulur. Cevap adı vermez.');
+  }
+  if(isPresent('sam')) lines.push('<b>Sam:</b> “Seçtiğin dünyanın dışında kalanlar da insan.”');
+  if(isPresent('spidey') || isPresent('steve')) lines.push('Doom, geride kalanları hesabın parçası sayar. Sığınaktakileri gösterebilirsin.');
+  if(isPresent('bucky')) lines.push('Doom, yanlış hedef korkusuna değebilir. Hedefi doğrulamadan inanmak zorunda değilsin.');
+  if(isPresent('wong')) lines.push('Doom bedeli başkasına kesmeyi düzen diye anlatır. Bedelin kime kesildiğini sorabilirsin.');
+  if(met) lines.push('Sahne 11’de görüşüldüyse “ilk kez” denmez.');
+  lines.push(nightCarriedLine());
+  const chs = [
+    nChoice('Gerekçeyi dinle ve hangi dünyanın seçildiğini sor.','ZEKA','ad vermez', s=>{
+      applyNightChoice(24,1);
+      return 'Doom adı vermez. “Seçilen dünya, ayakta kalması gereken dünyadır,” der. Soru sorulduğu kayda geçer.';
+    }),
+    nChoice('Gerekçeyi reddet ve yanında kalanlarla geri çekil.','DİRENİŞ','baskı artar', s=>{
+      applyNightChoice(24,2);
+      return 'Direnen kahramanlar yaklaşır. Doom baskıyı artıracağını belli eder.';
+    }),
+    nChoice('Sığınaktaki insanları göster ve seçimin bedelini söyle.','MERHAMET','bedel hesabın parçası', s=>{
+      applyNightChoice(24,3);
+      return 'Doom insanları inkâr etmez. “Bedel, hesabın parçası,” der. Bu cümle perde 3’e taşınır.';
+    })
+  ];
+  return nightPack('Doom gerekçesini söyler','02.15',2,loc, lines.filter(Boolean), chs, here[0]||null);
+}
+
+function nightScene25(){
+  const P = nightPlace();
+  const N = S.night;
+  const here = nightHere();
+  const lines = [
+    'Masaya gelenler, gerçekten öğrenilenlerdir. Öğrenilmeyen söylenmez. Gelmeyen konuk satır bırakmaz.',
+    nightWhoLine()
+  ];
+  if(N.knowledge.methodRead==='full' || N.knowledge.methodRead==='partial'){
+    if(isPresent('strange') || isPresent('wong'))
+      lines.push('Yöntem okundu. İki dünya değdiriliyor, biri seçiliyor, diğeri bırakılıyor. Korunan dünyanın adı henüz yoktur.');
+    else
+      lines.push('Yöntem okundu. İki dünya değdiriliyor, biri seçiliyor, diğeri bırakılıyor. Korunan dünyanın adı henüz yoktur.');
+  }
+  if(N.guests.steve) lines.push('Steve geldi. Mühür noktasına boşaltma bilgisi durur.');
+  if(N.guests.ff && (N.knowledge.measureAllowed || N.knowledge.stitchFed))
+    lines.push('Dörtlü ölçüm verdi. Dikişin bilerek açık tutulduğu ve bir dünyayı beslerken diğerini boşalttığı durur.');
+  if(N.guests.loki){
+    if(N.knowledge.lokiLieSpotted)
+      lines.push('Loki konuştu. Varsayılan dünyanın korunacak dünya olmayabileceği durur. Yalan fark edildi; bu bilgi şüphelidir.');
+    else
+      lines.push('Loki konuştu. Varsayılan dünyanın korunacak dünya olmayabileceği durur. Yalan fark edilmediyse bu bilgi şüpheli kalır.');
+  }
+  if((isPresent('bucky') || isPresent('yelena')) && N.knowledge.fileRead!=='erased' && (N.knowledge.agentCopy || N.knowledge.fileRead==='partial' || N.knowledge.fileRead==='full' || N.knowledge.agentTrace==='correct'))
+    lines.push('Ajan kopyası veya okunan dosya vardır. Devredilecek bölge durur.');
+  if(isPresent('shangchi') && N.abilities.ring==='active' && N.knowledge.ringPoint)
+    lines.push('Halka yönü duruyorsa düğüm yönü söylenir.');
+  if(isPresent('thor') && N.knowledge.wrongSkyBridge)
+    lines.push('Yanlış göğün köprü olduğu bilgisi durur. Ad vermez.');
+  if(N.knowledge.otherTargetGlimpse) lines.push('Seçilmeyen hedefin görülen parçası durur.');
+  else if(N.knowledge.onTime) lines.push('Diğer hedefin sonucu eksik gelir.');
+  if(N.knowledge.cutCount) lines.push('Kesilenlerin sayısı bilinir.');
+  if(N.knowledge.nodeKnown) lines.push('Düğümün yeri bilinir.');
+  if(N.knowledge.wrongStreet) lines.push('Yanlış sokak unutulmaz.');
+  if(N.knowledge.nodeFace) lines.push('Düğümün çekilen yüzü durur.');
+  if(N.knowledge.costIsAccount) lines.push('Bedel, hesabın parçasıdır.');
+  if(!N.guests.steve && !N.guests.ff && !N.guests.loki)
+    lines.push('Bu gecede konuk yoktur. Konuk satırı masaya gelmez.');
+  const tight = here.filter(k=>N.bonds[k]==='siki');
+  if(tight.length) lines.push('Sıkı bağ. Eksik parçaya dönüş, '+nightName(tight[0])+'ın kendi işiyle yapılır.');
+  lines.push(nightCarriedLine());
+  const chs = [
+    nChoice('Bilinenleri birleştir.','ZEKA','perde 3 bu bilgiyle', s=>{
+      applyNightChoice(25,1);
+      return 'Perde 3, eldeki bilgiyle açılır.';
+    }),
+    nChoice('Eksik parçayı almak için kısa bir dönüş dene.','SEZGİ','teklif yine gelir', s=>{
+      applyNightChoice(25,2);
+      return 'Eksik parça alınabilir veya alınamaz. Dönüş, Doom’un teklifini geciktirmez; teklif yine gelir, ekip daha yorgun olur.';
+    }),
+    nChoice('Bilgiyi bir kenara bırak ve önce insanları topla.','MERHAMET','düğüm zayıf kalır', s=>{
+      applyNightChoice(25,3);
+      return 'İnsanlar toplanır. Perde 3’te düğüm seçeneği zayıf kalır.';
+    })
+  ];
+  if(!tight.length && chs[1]){
+    /* kopuk bağda sıkı-iş dönüşü açılmaz; kısa dönüş yine durur */
+  }
+  return nightPack('Ekip neyi bildiğini toplar','02.30',2,P.street, lines.filter(Boolean), chs, here[0]||null);
+}
+
 function nightScene30(){
   const meta = NIGHT_SPINE[30];
   const P = nightPlace();
@@ -6730,6 +7524,9 @@ function bootNightForTest(opts){
   if(opts.guests) Object.assign(S.night.guests, opts.guests);
   if(opts.doomKnows) Object.assign(S.night.doomKnows, opts.doomKnows);
   if(opts.present){ S.night.present = opts.present.slice(); opts.present.forEach(meetHero); }
+  if(opts.act2Target) S.night.act2Target = opts.act2Target;
+  if(opts.steveConditionWeak!=null) S.night.steveConditionWeak = opts.steveConditionWeak;
+  if(opts.flows) Object.assign(S.night.flows, opts.flows);
   S.night.flows.open = computeOpenFlows();
   return S.night;
 }
@@ -6979,6 +7776,185 @@ function testNightStage2(){
   ok(c3.close && !c3.swallow, 'ana yol geçidi kapatmadı');
   const expectTitles = ['Kül Olmak','Doom’un Hükmü','Yanlış Güven','Son Siper','Sessiz Silinme','Kaçak','Sığınağın Kalbi','Kayıt Dosyası: Yedek','Latveria’nın Elçisi','Yeni Asgard Sürgünü','Beşinci Üye','Kış Askerinin Sırrı','Mahalle Bekçisi','Kazanan Kaybeder','Kayıp Dakika','Ayna Boyutu Mahkûmu','Sen Bir Değişkensin','Kalkanın Varisi','Maskenin Altında','Sıfır Nokta'];
   ok(ENDING_ORDER.map(k=>ENDINGS[k].title).join('|')===expectTitles.join('|'), 'son başlıkları değişti');
+  store.set('sad_runs', prevRuns);
+  S = prevS;
+  return {ok:fails.length===0, fails:fails, n:fails.length};
+}
+
+function testNightStage3(){
+  const fails = [];
+  const ok = (c, m)=>{ if(!c) fails.push(m); };
+  const prevS = S;
+  const prevRuns = store.get('sad_runs',0);
+  const s1 = testNightStage1();
+  ok(s1.ok, 'stage 1 kırıldı: '+(s1.fails||[]).join('; '));
+  const s2 = testNightStage2();
+  ok(s2.ok, 'stage 2 kırıldı: '+(s2.fails||[]).join('; '));
+  bootNightForTest({cast:['spidey','sam','strange'], locId:'queens', present:['spidey','sam','strange'], knowledge:{earlyClose:true}, guests:{loki:false}});
+  const early = resolveAct1Close();
+  ok(early.close, 'earlyClose geçidi kapatmadı');
+  ok(S.night.knowledge.gateClosed, 'earlyClose gateClosed yazmadı');
+  bootNightForTest({cast:['spidey','sam','strange'], locId:'queens', present:['spidey','sam','strange'], knowledge:{earlyClose:false, doomMet:1}, doomKnows:{firstMeeting:true}, abilities:{web:'broken'}, conditions:{gateNearClose:false}, guests:{loki:true}});
+  const swallow = resolveAct1Close();
+  ok(swallow.swallow, 'baskı+kopuk ağ mahalleyi yutmadı');
+  ok(!swallow.close, 'yutulan mahallede erken kapanış yokken geçit kapandı');
+  ok(!S.night.knowledge.gateClosed, 'swallow gateClosed true yazdı');
+  bootNightForTest({
+    cast:['spidey','sam','strange'], locId:'queens', present:['spidey','sam'],
+    groups:{shelter:'with'}, knowledge:{sealDirection:true}, act2Target:'tahliye', steveConditionWeak:false
+  });
+  ok(steveMayEnter(), 'sığınak+mühür yönü Steve kapısını açmadı');
+  const s17 = nightScene(17);
+  const t17 = (s17.text||[]).join(' ');
+  ok(S.night.guests.steve, 'Steve girmedi');
+  ok(S.night.steveEntry && S.night.steveEntry.cause==='shelterDoor' && S.night.steveEntry.n===17, 'Steve sığınak kapısından girmedi');
+  ok(/Işınlanmamıştır/.test(t17), 'Steve yürüyerek gelmedi');
+  ok(/gece yarısından beri/.test(t17), 'Steve kapı işi yok');
+  ok(s17.choices.some(c=>/Steve ile kapıda/.test(c.t)), 'Steve kapıda kal seçimi yok');
+  ok(!s17.choices.some(c=>/^Kapıyı tut\./.test(c.t)), 'Steve varken konuksuz kapı seçimi açık');
+  s17.choices[0].fx(S);
+  ok(S.night.knowledge.steveAtDoor, 'steveAtDoor yazılmadı');
+  ok(S.night.abilities.shieldHits===1, 'kalkan darbesi yazılmadı');
+  ok(countJobHolders().list.indexOf('steve')>=0, 'Steve kapısı iş tutanlara girmedi');
+  bootNightForTest({
+    cast:['spidey','sam','strange'], locId:'queens', present:['spidey','sam'],
+    groups:{shelter:'lost'}, knowledge:{sealDirection:true}, act2Target:'tahliye', steveConditionWeak:true
+  });
+  ok(!steveMayEnter(), 'kayıp sığınak Steve’i yine açtı');
+  const s17b = nightScene(17);
+  const t17b = (s17b.text||[]).join(' ');
+  ok(!S.night.guests.steve, 'kayıp sığınakta guests.steve true');
+  ok(!isPresent('steve'), 'Steve kayıp sığınakta present');
+  ok(/Steve’in koşulu yoktur/.test(t17b), 'konuksuz kapı yüzü yok');
+  ok(!/gece yarısından beri/.test(t17b), 'Steve yokken konuştu');
+  ok(s17b.choices.some(c=>/Kapıyı tut/.test(c.t)), 'konuksuz kapı seçimi yok');
+  ok(!s17b.choices.some(c=>/Steve ile kapıda/.test(c.t)), 'Steve yokken Steve seçimi açık');
+  s17b.choices[0].fx(S);
+  ok(!S.night.knowledge.steveAtDoor, 'Steve yokken steveAtDoor yazıldı');
+  ok(S.night.knowledge.doorHeldByCadre, 'kadro kapısı yazılmadı');
+  ok((S.night.abilities.shieldHits||0)===0, 'Steve yokken kalkan darbesi yazıldı');
+  ok(countJobHolders().list.indexOf('steve')<0, 'Steve yokken iş tutanlarda');
+  bootNightForTest({
+    cast:['spidey','sam','wong'], locId:'queens', present:['wong'],
+    conditions:{stitchToFF:false}, knowledge:{crackMeasured:true, seenOtherSky:true}, groups:{otherStreet:'with'}
+  });
+  ok(!ffMayEnter(), 'dikiş yokken FF açıldı');
+  const s20 = nightScene(20);
+  const t20 = (s20.text||[]).join(' ');
+  ok(!S.night.guests.ff, 'dikiş yokken guests.ff');
+  ok(!isPresent('ff'), 'Reed dikiş yokken present');
+  ok(/Reed yokken Reed konuşmaz/.test(t20), 'Reed yok cümlesi yok');
+  ok(!/eşit aralığı bu sokağa kadar/.test(t20), 'Reed dikiş yokken konuştu');
+  ok(s20.choices.some(c=>/Kadro ölçümünü/.test(c.t)), 'FF yokken kadro ölçümü yok');
+  ok(!s20.choices.some(c=>/Ölçüme izin ver/.test(c.t)), 'FF yokken Reed seçimi açık');
+  s20.choices[0].fx(S);
+  ok(!S.night.knowledge.stitchFed, 'FF yokken stitchFed yazıldı');
+  bootNightForTest({
+    cast:['spidey','sam','wong'], locId:'queens', present:['wong'],
+    conditions:{stitchToFF:true}, knowledge:{crackMeasured:true}, groups:{otherStreet:'edge'}
+  });
+  ok(ffMayEnter(), 'dikiş+iz FF açmadı');
+  const s20b = nightScene(20);
+  const t20b = (s20b.text||[]).join(' ');
+  ok(S.night.guests.ff, 'FF girmedi');
+  ok(S.night.ffEntry && S.night.ffEntry.cause==='openSeam' && S.night.ffEntry.n===20, 'FF açık dikişten girmedi');
+  ok(/eşit aralığı bu sokağa kadar/.test(t20b), 'Reed eşit aralık izi yok');
+  ok(/beslendiğini/.test(t20b), 'dikişin beslendiği yok');
+  ok(s20b.choices.some(c=>/Ölçüme izin ver/.test(c.t)), 'ölçüm seçimi yok');
+  s20b.choices[0].fx(S);
+  ok(S.night.knowledge.stitchFed, 'stitchFed yazılmadı');
+  ok(S.night.knowledge.measureAllowed, 'measureAllowed yazılmadı');
+  ok(S.night.knowledge.pathThinned, 'pathThinned yazılmadı');
+  ok(countJobHolders().list.indexOf('ff')>=0, 'FF iş tutanlara girmedi');
+  bootNightForTest({
+    cast:['spidey','sam','strange'], locId:'queens', present:['strange'],
+    knowledge:{gateClosed:true, earlyClose:true, cutCount:true}
+  });
+  ok(lokiMayEnter(), 'kapalı geçit Loki’yi açmadı');
+  const s23 = nightScene(23);
+  const t23 = (s23.text||[]).join(' ');
+  ok(S.night.guests.loki, 'Loki girmedi');
+  ok(S.night.lokiEntry && S.night.lokiEntry.cause==='ownPortal', 'Loki kendi kapısından girmedi');
+  ok(S.night.lokiEntry.stayed==='earlyClose', 'erken kapanış öbür taraf kaydı yok');
+  ok(/kendi dar kapısını/i.test(t23), 'kendi kapı yok');
+  ok(/Fantastik Dörtlü’nün indiği dikiş değildir/.test(t23) || /dikiş değildir/.test(t23), 'Loki kapısı FF dikişi sanıldı');
+  ok(/Bedeli öde/.test(s23.choices.map(c=>c.t).join('|')), 'Loki kapı seçimi yok');
+  s23.choices[0].fx(S);
+  ok(S.night.knowledge.lokiDoor==='accepted', 'lokiDoor accepted yazılmadı');
+  ok(S.night.knowledge.lokiDebt==='choice', 'lokiDebt yazılmadı');
+  ok(countJobHolders().list.indexOf('loki')>=0, 'kabul edilen Loki kapısı iş tutanlara girmedi');
+  bootNightForTest({
+    cast:['spidey','sam','strange'], locId:'queens', present:['strange'],
+    knowledge:{gateClosed:true, earlyClose:false}
+  });
+  const s23c = nightScene(23);
+  ok(S.night.lokiEntry && S.night.lokiEntry.stayed==='act1Gate', 'sahne 12 geçidi öbür taraf kaydı yok');
+  bootNightForTest({
+    cast:['spidey','sam','strange'], locId:'queens', present:['strange'],
+    knowledge:{gateClosed:false, neighborhoodSwallowed:true, earlyClose:false}, conditions:{gateNearClose:false}
+  });
+  ok(!lokiMayEnter(), 'açık geçitte Loki açıldı');
+  const s23b = nightScene(23);
+  const t23b = (s23b.text||[]).join(' ');
+  ok(!S.night.guests.loki, 'yutulan mahallede Loki girdi');
+  ok(!isPresent('loki'), 'Loki geçit açıkken present');
+  ok(/Loki gelmez/.test(t23b), 'Loki yok yüzü yok');
+  ok(!/Benim kapım açık/.test(t23b), 'Loki yokken konuştu');
+  ok(s23b.choices.some(c=>/kadronun imkânıyla/.test(c.t)), 'Loki yokken kadro çıkışı yok');
+  s23b.choices[0].fx(S);
+  ok(!S.night.knowledge.lokiDoor, 'Loki yokken lokiDoor yazıldı');
+  bootNightForTest({
+    cast:['yelena','sam','spidey'], locId:'queens', present:['yelena','sam'],
+    bonds:{yelena:'birlikte', sam:'birlikte', spidey:'mesafeli'},
+    knowledge:{gateClosed:true, earlyClose:true}
+  });
+  nightScene(23);
+  ok(S.night.knowledge.lokiLieSpotted, 'Yelena birlikte bağda yalanı görmedi');
+  bootNightForTest({
+    cast:['spidey','sam','strange'], locId:'queens', present:['spidey','sam'],
+    guests:{steve:false, ff:false, loki:false},
+    knowledge:{methodRead:'none', gateClosed:false}
+  });
+  const s25 = nightScene(25);
+  const t25 = (s25.text||[]).join(' ');
+  ok(!/Steve geldi/.test(t25), 'Steve yokken sahne 25’te duruyor');
+  ok(!/Dörtlü ölçüm/.test(t25) && !/Reed/.test(t25), 'FF yokken sahne 25’te duruyor');
+  ok(!/Loki konuştu/.test(t25), 'Loki yokken sahne 25’te konuştu');
+  ok(!/varsayılan dünyanın korunacak/.test(t25), 'Loki yokken varsayılan-dünya cümlesi var');
+  bootNightForTest({
+    cast:['spidey','sam','strange'], locId:'queens', present:['spidey','steve','ff','loki'],
+    guests:{steve:true, ff:true, loki:true},
+    knowledge:{methodRead:'full', measureAllowed:true, stitchFed:true, lokiLieSpotted:false, steveAtDoor:true}
+  });
+  S.night.guests.steve=true; S.night.guests.ff=true; S.night.guests.loki=true;
+  const s25b = nightScene(25);
+  const t25b = (s25b.text||[]).join(' ');
+  ok(/Steve geldi/.test(t25b), 'Steve geldi bilgisi yok');
+  ok(/Dörtlü ölçüm/.test(t25b), 'FF ölçüm bilgisi yok');
+  ok(/Loki konuştu/.test(t25b), 'Loki bilgisi yok');
+  bootNightForTest({
+    cast:['spidey','sam','strange'], locId:'queens', present:['spidey','sam'],
+    act2Target:'tahliye'
+  });
+  const s13 = nightScene(13);
+  ok(/tahliye|sığınak/.test((s13.text||[]).join(' ')), 'sahne 13 tahliye yolunu taşımıyor');
+  ok(s13.choices.some(c=>/gönder/.test(c.t)), 'yanında biri varken gönderme kapalı');
+  bootNightForTest({cast:['spidey','sam','strange'], locId:'queens', present:[]});
+  const s13b = nightScene(13);
+  ok(!s13b.choices.some(c=>/gönder/.test(c.t)), 'kopuk/yokken gönderme açık');
+  const script = nightScript();
+  ok(script.length===36 && script[0]==='N:1' && script[12]==='N:13' && script[24]==='N:25' && script[34]==='N:35' && script[35]==='finale', 'omurga 35+finale değil');
+  const expectTitles = ['Kül Olmak','Doom’un Hükmü','Yanlış Güven','Son Siper','Sessiz Silinme','Kaçak','Sığınağın Kalbi','Kayıt Dosyası: Yedek','Latveria’nın Elçisi','Yeni Asgard Sürgünü','Beşinci Üye','Kış Askerinin Sırrı','Mahalle Bekçisi','Kazanan Kaybeder','Kayıp Dakika','Ayna Boyutu Mahkûmu','Sen Bir Değişkensin','Kalkanın Varisi','Maskenin Altında','Sıfır Nokta'];
+  ok(ENDING_ORDER.map(k=>ENDINGS[k].title).join('|')===expectTitles.join('|'), 'son başlıkları değişti');
+  ok(ENDING_ORDER.length===20, 'son sayısı 20 değil');
+  bootNightForTest({cast:['spidey','sam','strange'], locId:'queens', present:['spidey','sam','strange'], knowledge:{nodeKnown:true, agentTrace:'correct'}, bonds:{spidey:'siki', sam:'birlikte', strange:'birlikte'}});
+  const s30 = nightScene(30);
+  ok((s30.choices||[]).length>=2, 'sahne 30 kapısı durmuyor');
+  const s35 = nightScene(35);
+  ok((s35.choices||[]).length>=2, 'sahne 35 kapısı durmuyor');
+  const s26 = nightScene(26);
+  ok((s26.choices||[]).length>=1, 'sahne 26 taşıyıcı durmuyor');
+  ok(!/Bu mühür, bir bölgeyi kayıp listesinden/.test((s26.text||[]).join(' ')), 'sahne 26 tam yüz yazıldı');
   store.set('sad_runs', prevRuns);
   S = prevS;
   return {ok:fails.length===0, fails:fails, n:fails.length};
@@ -7972,6 +8948,10 @@ window.__SAD = {getState:()=>S, endings:ENDINGS, order:ENDING_ORDER,
   _finaleFace:()=>FINALE_FACE,
   _testNightStage1:()=>testNightStage1(),
   _testNightStage2:()=>testNightStage2(),
+  _testNightStage3:()=>testNightStage3(),
+  _steveMayEnter:()=>steveMayEnter(),
+  _ffMayEnter:()=>ffMayEnter(),
+  _lokiMayEnter:()=>lokiMayEnter(),
   _pickScene8Pair:()=>pickScene8Pair(),
   _computeOpenFlows:()=>computeOpenFlows(),
   _resolveAct1Close:()=>resolveAct1Close(),
