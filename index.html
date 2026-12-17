@@ -7268,7 +7268,7 @@ function nightScene23(){
     else if(!nightRosterHas('yelena'))
       lines.push('Yelena yoksa yalan, kendi kararın olarak kalır. Yanlış bilgi sahne 29’da adı erken ve hatalı sanmaya yol açabilir. Ad yine sahne 29’da tamamlanır.');
   } else {
-    lines.push('Geçit kapanmadı. Loki gelmez. Kapalı yolda kalanlar kadronun veya sivillerin imkânıyla çıkar ya da çıkamaz. Varsayılan-dünya cümlesi yoktur.');
+    lines.push('Geçit kapanmadı. Loki gelmez. Kapalı yolda kalanlar kadronun veya sivillerin imkânıyla çıkar ya da çıkamaz.');
     if(S.night.knowledge.neighborhoodSwallowed && !S.night.knowledge.gateClosed)
       lines.push('Mahalle yutuldu, geçit kapanmadı. Loki öbür tarafta kalmış sayılamaz; kendi kapısından dönmez.');
   }
@@ -7293,7 +7293,7 @@ function nightScene23(){
     }),
     nChoice('Kapalı yolu zorlama.','ZEKA','Loki gelmez', s=>{
       applyNightChoice(23,2);
-      return 'Kapalı yol kapalı kalır. Loki konuşmaz. Varsayılan-dünya cümlesi yoktur.';
+      return 'Kapalı yol kapalı kalır. Loki konuşmaz.';
     }),
     nChoice('Hedefe devam et.','SEZGİ','kesilenler durur', s=>{
       applyNightChoice(23,3);
@@ -7347,7 +7347,7 @@ function nightScene25(){
   const N = S.night;
   const here = nightHere();
   const lines = [
-    'Masaya gelenler, gerçekten öğrenilenlerdir. Öğrenilmeyen söylenmez. Gelmeyen konuk satır bırakmaz.',
+    'Masaya gelenler, gerçekten öğrenilenlerdir. Öğrenilmeyen söylenmez.',
     nightWhoLine()
   ];
   if(N.knowledge.methodRead==='full' || N.knowledge.methodRead==='partial'){
@@ -7379,9 +7379,9 @@ function nightScene25(){
   if(N.knowledge.nodeFace) lines.push('Düğümün çekilen yüzü durur.');
   if(N.knowledge.costIsAccount) lines.push('Bedel, hesabın parçasıdır.');
   if(!N.guests.steve && !N.guests.ff && !N.guests.loki)
-    lines.push('Bu gecede konuk yoktur. Konuk satırı masaya gelmez.');
+    lines.push('Bu gecede konuk gelmedi. Masada onların işi yok.');
   const tight = here.filter(k=>N.bonds[k]==='siki');
-  if(tight.length) lines.push('Sıkı bağ. Eksik parçaya dönüş, '+nightName(tight[0])+'ın kendi işiyle yapılır.');
+  if(tight.length) lines.push('Sıkı bağ. Eksik parçaya dönüş, o kişinin kendi işiyle yapılır.');
   lines.push(nightCarriedLine());
   const chs = [
     nChoice('Bilinenleri birleştir.','ZEKA','perde 3 bu bilgiyle', s=>{
