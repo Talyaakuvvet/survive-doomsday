@@ -599,7 +599,7 @@ const LOCATIONS = [
    open:'Doomstadt’ın pazar meydanında saat kulesi on üçü çalıyor. Kimse şaşırmıyor; burada saatler de Doom’a bağlı. Ama gökyüzündeki çatlak, kalenin yeşil fenerlerinden bile parlak. Bu Doom’un planladığı bir şey gibi görünmüyor. Ya da öyle görünmesini istiyor.'},
   {id:'london', name:'Greenwich, Londra', landmark:'gözlemevinin kubbesi', spot:'nehir kenarındaki iskele', shelter:'kapanmış bir metro istasyonu', crowd:'iskeledeki kalabalık', w:{strange:4},
    open:'Greenwich’te, gözlemevinin önünde, başlangıç meridyeni yerde parlamaya başlıyor. Sonra çizgi yarılıyor. Doğu ile batı arasında, bir saat diliminin sığabileceği kadar geniş bir boşluk açılıyor.'},
-  {id:'asgard', name:'Yeni Asgard, Norveç', landmark:'limandaki ahşap Bifrost anıtı', spot:'balık hali', shelter:'eski konserve fabrikası', crowd:'limandaki balıkçılar', w:{thor:5},
+  {id:'asgard', name:'Yeni Asgard, Norveç', landmark:'limandaki ahşap Bifrost anıtı', spot:'balıkçı rıhtımı', shelter:'eski konserve fabrikası', crowd:'limandaki balıkçılar', w:{thor:5},
    open:'Yeni Asgard’ın limanında balıkçı tekneleri birbirine çarpıyor. Denizin üstünde gökkuşağı renklerinde ama yanlış sırada dizilmiş bir ışık sütunu yükseliyor. Yaşlı bir Asgardlı yere tükürüyor: "Bu bizim köprümüz değil."'},
   {id:'berlin', name:'Tempelhof, Berlin', landmark:'eski havalimanının hangarları', spot:'pist kenarındaki kafe', shelter:'yeraltı hangar sığınağı', crowd:'konser kalabalığı', w:{bucky:4, steve:2},
    open:'Tempelhof’un eski pistinde açık hava konseri yarıda kesiliyor. Hoparlörlerden müzik yerine uzak bir radyonun sesi geliyor; başka bir dilde, başka bir yılda yayın yapan bir radyonun. Hangar çatılarının üstünde gökyüzü bir fermuar gibi açılıyor.'},
@@ -633,7 +633,7 @@ const LIVES = [
     msg:s=>'“Bu gece dışarı çıkma demiyorum. Çıkarsan yanımdan geç.”',
     meet:(s,who)=> who==='bucky'
       ? `Bucky cebindeki kâğıdı görüyor. “Borç,” diyor. “Ben de bir borçla yürüdüm. Ateş etmeden önce onu bırak.”`
-      : `${CHARS[who].name} seni temiz biri sanmıyor. Bu, sana kızdığı anlamına gelmiyor.`},
+      : `${CHARS[who].name} geçmişinin temiz olmadığını biliyor. Bu, sana kızdığı anlamına gelmiyor.`},
 
   {id:'janitor', hero:'spidey', work:'Okul hademesi', kin:'okul müdürü', object:'Otuz anahtarlı bir halka', trait:'keys',
     line:'O binanın her kapısını, her bodrumunu, her tıkalı kalorifer borusunu sen biliyorsun.',
@@ -722,7 +722,7 @@ const DIFFS = [
 ];
 
 const CHARS = {
-  doom:{name:'Doctor Doom', full:'VICTOR VON DOOM', cls:'LATVERYA HÜKÜMDARI · TEHDİT: OMEGA', c:'green'},
+  doom:{name:'Doctor Doom', full:'VICTOR VON DOOM', cls:'LATVERIA HÜKÜMDARI · TEHDİT: OMEGA', c:'green'},
   loki:{name:'Loki', full:'LOKI', cls:'HİKÂYELERİN TANRISI · GÜVENİLİRLİK: BELİRSİZ', c:'green'},
   thor:{name:'Thor', full:'THOR ODINSON', cls:'ASGARDLI · SINIF: DOST / ÖNGÖRÜLEMEZ', c:'red'},
   spidey:{name:'Spider-Man', full:'SPIDER-MAN', cls:'KİMLİK: HİÇ KİMSE HATIRLAMIYOR · SİVİL KORUYUCU', c:'red'},
@@ -781,7 +781,15 @@ function heal(n){ S.hp = Math.min(S.maxHp, S.hp+n); }
 function risky(p){ return Math.random() < clamp(p*S.diff.death - S.luck*0.035, 0.03, 0.9); }
 const allyNames = () => S.allies.map(k=>CHARS[k].name);
 const lower = t => t.toLocaleLowerCase('tr-TR');
-function sin(w){ const v=(w.match(/[aeıioöuü]/gi)||['e']).pop().toLocaleLowerCase('tr-TR'); const last=w.slice(-1).toLocaleLowerCase('tr-TR'); const pre='aeıioöuü'.includes(last)?'s':''; const suf={a:'ın',ı:'ın',e:'in',i:'in',o:'un',u:'un',ö:'ün',ü:'ün'}[v]; return pre+suf; }
+/* v8.5: 2. tekil şahıs kopulası (-sın/sin/sun/sün) — ünlü/ünsüz ayrımı yok, hep tam ek.
+   Eski sin() yalnız ünlüyle bitenlerde 's' tamponu + '-ın' üretiyordu; bu, ünsüzle biten
+   meslekler için 'Bakım verenin' gibi hatalı sonuç veriyordu. Doğru 2. tekil şahıs için
+   ek her zaman 'sın/sin/sun/sün' olur; tampon yok. */
+function sin(w){ const v=(w.match(/[aeıioöuü]/gi)||['e']).pop().toLocaleLowerCase('tr-TR'); const suf={a:'sın',ı:'sın',e:'sin',i:'sin',o:'sun',u:'sun',ö:'sün',ü:'sün'}[v]; return suf; }
+/* v8.5: 1. tekil şahıs kopulası (-ım/im/um/üm, ünlüden sonra y tamponu). sin() 2. tekil
+   şahıstı; "Ben bir X" cümlelerinde 2. tekil ek kullanmak ("Ben bir kuryesisin") bariz
+   dilbilgisi hatasıydı. Doğru hali: "Ben bir kuryeyim". */
+function copula1(w){ const v=(w.match(/[aeıioöuü]/gi)||['e']).pop().toLocaleLowerCase('tr-TR'); const last=w.slice(-1).toLocaleLowerCase('tr-TR'); const pre='aeıioöuü'.includes(last)?'y':''; const suf={a:'ım',ı:'ım',e:'im',i:'im',o:'um',u:'um',ö:'üm',ü:'üm'}[v]; return pre+suf; }
 const listTR = a => a.length<=1 ? (a[0]||'') : a.slice(0,-1).join(', ')+' ve '+a[a.length-1];
 
 function packRun(){
@@ -1253,7 +1261,7 @@ ENC.thor = s => ({
   text:[
     `Gök gürültüsü aşağıdan, yerin altından geliyor. Sonra ${s.loc.landmark} tarafına bir şey düşüyor; bir meteor değil, bir adam. Zırhının omzunda başka bir evrenin karı var.`,
     'Thor doğruluyor, baltasına yaslanıyor ve sana bakıyor, sanki seni bir yerden tanıyormuş gibi. "Sen. Ölümlü. Bu dünyanın kalbi nerede atıyor? Çatlakların açıldığı yer."',
-    'Arkasında, çatlaktan sızan kemiksiz ve ışıktan bir yaratık, sokak lambalarını tek tek yutuyor.'
+    'Arkasında, çatlaktan sızan, kemiksiz bir ışık yaratığı, sokak lambalarını tek tek yutuyor.'
   ],
   choices:[
     {t:'Onu çatlağın merkezine götür. Yolu biliyorsun.', tag:'YÜKSEK RİSK', fx:s=>{ s.cesaret+=2; addAlly('thor'); addItem('Bifrost Kıvılcımı');
@@ -1767,7 +1775,7 @@ function buildReasons(s, ending, stance){
   /* v6.3: İncursion olaylarını finalde hatırla */
   if(s.worldEvents){
     if(s.worldEvents.lost && s.lostLandmark){
-      out.push(`Incursion ${s.lostLandmark} bir an için gösterdi, sonra sildi; gecenin sonuna kadar bir daha bahsedilmedi.`);
+      out.push(`İnkürsiyon ${s.lostLandmark} ögesini bir an için gösterdi, sonra sildi; gecenin sonuna kadar bir daha bahsedilmedi.`);
     }
     if(s.worldEvents.touched){
       out.push('İki dünya bir an için değdi; o saniyeden sonra her darbe biraz daha ağırdı.');
@@ -2011,6 +2019,7 @@ const FINALE_FACE = {
     last:s=>'“Bir şey söyleyeceğim ve bir kez söyleyeceğim,” diyor. “Bu gece kimsenin malı değildim. Sen de olma.”',
     stand:'Yanında dur. İkiniz de kimsenin malı değilsiniz.',
     read:'Dosyayı oku. Kim yazdırdıysa adını öğren.',
+    survive:'Çıkışı al. O arkanı kollar.',
     run:'Çıkışı al. O arkanı kollar.'},
   shangchi:{
     title:'Son Halka',
@@ -2018,6 +2027,7 @@ const FINALE_FACE = {
     last:s=>'“Bir seçim var,” diyor. “Miras ya da bu gece. İkisini birden taşıyamam.”',
     stand:'Yanında dur. Mirası değil, bu geceyi seçsin.',
     read:'Halkaların çektiği noktaya bak. Oradaki şeyi öğren.',
+    survive:'Halkaları ona bırak. Geçitten geç.',
     run:'Geçidi aç. İkiniz de çıkın.'},
   sam:{
     title:'Son Kanat',
@@ -2025,6 +2035,7 @@ const FINALE_FACE = {
     last:s=>'“Bu kalkanı birine vermem gerektiğini söylemiştim,” diyor. “Süper asker olması gerekmiyor. Bütün gece bunu kanıtladın.”',
     stand:'Kalkanı al. Önde dur.',
     read:'On iki noktayı say. Hangisi bu şehir, göster.',
+    survive:'Kalkanı ona bırak. Kalabalığa karış.',
     run:'İnsanları çıkar. Kalkanı o taşısın.'},
   okoye:{
     title:'Son Hat',
@@ -2032,6 +2043,7 @@ const FINALE_FACE = {
     last:s=>'“Wakanda’da bir söz vardır,” diyor. “Hattı tutan, hattın arkasındakinin adını bilmek zorunda değildir.” Sonra sana bakıyor: “Ama ben seninkini biliyorum.”',
     stand:'Hatta gir. Sol kanat yine boş.',
     read:'Vibranyum ağını son kez ger. Titreşimi oku.',
+    survive:'Hatta girme. Arkadakilerle birlikte çekil.',
     run:'Hattı ona bırak. Arkadakileri çıkar.'},
   wong:{
     title:'Son Mühür',
@@ -2039,6 +2051,7 @@ const FINALE_FACE = {
     last:s=>'“Bedel bir yere kesilecek,” diyor. “Bu gece ilk kez nereye kesileceğini seçebiliyoruz.”',
     stand:'Mührü birlikte kapatın. Bedeli paylaşın.',
     read:'Kaydı oku. Altmış dördüncüyü sen yaz.',
+    survive:'Çemberden geç. Mührü o kapatsın.',
     run:'Portalı aç. Bedeli sonra konuşursunuz.'}
 };
 SC.finale = s => {
@@ -2090,7 +2103,7 @@ const ENDINGS = {
     'Sen yeşil ışığa adım atarken Loki arkandan baktı ve bir an, yalnızca bir an, üzgün göründü. "Hikâyelerin bir bedeli var," dedi. Bu sefer bedel sendin.']},
   lastStand:{title:'Son Siper', type:'ÖLÜM', rarity:'Nadir', text:s=>[
     `Sen bir kahraman değildin. Ama ${s.loc.landmark} önündeki o son dakikada kahramanların yaptığını yaptın: geri adım atmadın.`,
-    `${Math.max(s.civilians,3)} kişi senin açtığın yoldan geçti. Adını bilen olmayacak. Bu, adının bir anlamı olmadığı demek değil.`]},
+    `${Math.max(s.civilians,3)} kişi senin açtığın yoldan geçti. Adını bilen olmayacak. Bu, adının bir anlamı olmadığı anlamına gelmez.`]},
   erased:{title:'Sessiz Silinme', type:'ÖLÜM', rarity:'Nadir', text:s=>[
     `İnkürsiyon tamamlandı. ${s.uni.name}, öbür dünyaya dokundu ve iki dünya bir sabun köpüğü kadar sessizce, birlikte söndü.`,
     'Ne patlama oldu ne çığlık. Sadece, bir sonraki saniye, hiç var olmamıştın. Bu dalda zaman yetmedi; seçimlerin, dünyanın kendisinden daha yavaştı.']},
@@ -2113,7 +2126,7 @@ const ENDINGS = {
     'Bifrost seni bir renk çığlığı gibi taşıdı. Yeni Asgard’ın soğuk limanında Thor sana bir balta değil, bir kürek verdi: "Burada herkes balık tutar. Kahramanlar da."',
     s.flags.worthy ? 'Ama Thor’un baltası geceleri, kimse bakmazken, senin kapına doğru hafifçe titriyor.' : 'Akşamları uzun masalarda, sana hiç yaşamadığın savaşları anlatıyorlar. Her seferinde biraz daha abartıyorlar. Sen itiraz etmiyorsun.']},
   fifthMember:{title:'Beşinci Üye', type:'HAYATTA', rarity:'Çok Nadir', text:s=>[
-    'Cihaz seni dünyana kilitledi ve dünyan ilk kez kıpırdamadı. İnkürsiyon duraksadı. Reed buna "istatistiksel bir mucize" dedi. Ben buna "inatçılık" dedi.',
+    'Cihaz seni dünyana kilitledi ve dünyan ilk kez kıpırdamadı. İnkürsiyon duraksadı. Reed buna "istatistiksel bir mucize" dedi. Sue buna "inatçılık" dedi.',
     'Artık krom bir aracın arka koltuğunda, dört kişinin arasında senin de bir yerin var. Ve üniformanda, kimsenin açıklayamadığı bir 5 rakamı duruyor.']},
   winterSecret:{title:'Kış Askerinin Sırrı', type:'HAYATTA', rarity:'Nadir', text:s=>[
     s.flags.savedVariant ? 'Varyantın şimdi başka bir şehirde, başka bir isimle yaşıyor. Bunu yalnızca sen ve Bucky biliyorsunuz.' :
@@ -2203,7 +2216,7 @@ const SAY = {
     title:'Cümleyi bitir',
     text:[
       `Bir vitrinde kendi ağzını görüyorsun. Sesin dışarıdan geliyor gibi.`,
-      `<em>"Ben bir ${lower(s.job.name)}${sin(s.job.name)}. Bu gece…"</em>`,
+      `<em>"Ben bir ${lower(s.job.name)}${copula1(s.job.name)}. Bu gece…"</em>`,
       'Yansıma susuyor. Son kelime sende.'
     ],
     choices:[
@@ -2358,7 +2371,7 @@ const ASIDE = {
     {line:'Pelerinin kenarı bir kapı aralığından görünüyor, sonra çekiliyor. Strange bu sahnede, ama sahnenin içinde değil.', t:'Kapı aralığına seslen.', back:'"Buradayım," diyorsun. İçeriden bir iç çekiş. "Biliyorum," diyor Strange. "On dört milyonunda da buraydın. Bu sefer sesin titremiyor. Bunu not ettim."'}
   ],
   ff:[
-    {line:'Krom bir gölge bulutların altından geçiyor. Reed’in sesi, cızırtılı bir anons gibi: "Aşağıdaki, kımılda. Ölçüm seni görüyor."', t:'Olduğun yerde dur. Ölçülsün.', back:'Araç bir tur atıp alçalıyor, inmiyor. Sue camdan el sallıyor. Reed’in cihazı bir kez ötüyor. "Çapa adayı hâlâ hayatta," diyor birine. O biri sen olduğunu yeni anlıyorsun.'},
+    {line:'Krom bir gölge bulutların altından geçiyor. Reed’in sesi, cızırtılı bir anons gibi: "Aşağıdaki, kımılda. Ölçüm seni görüyor."', t:'Olduğun yerde dur. Ölçülsün.', back:'Araç bir tur atıp alçalıyor, inmiyor. Sue camdan el sallıyor. Reed’in cihazı bir kez ötüyor. "Çapa adayı hâlâ hayatta," diyor birine. O birinin sen olduğunu yeni anlıyorsun.'},
     {line:'Yere, krom bir araçtan, küçük bir taş parçası düşüyor. Ben’in sesi yukarıdan: "Uğur. Düşürürsen bir daha atmam."', t:'Taşı cebine koy.', back:'Taş ağır ve sıcak. Yukarı bakıyorsun; Ben sırıtıyor, Johnny yanında alevle bir daire çiziyor. Sue ikisini de içeri çekiyor. Seni unutmamışlar.'},
     {line:'Görünmez bir kubbenin kenarı, yağmuru sokağın ortasında kesiyor. Fantastik Dörtlü bu sahneyi yukarıdan tutuyor.', t:'Kubbenin altına gir.', back:'Yağmur camda kalıyor. Sue başını eğiyor, yorgun bir gülümseme. "Bir sokak daha," diyor. "Sen de içeridesin. Bu, hesabı değiştiriyor."'}
   ],
@@ -2781,13 +2794,40 @@ function memoryLine(who){
   if(last.kind==='betray'||last.kind==='threat'||last.kind==='flee'||last.kind==='doubt') return `${CHARS[who].name} son cümleni hatırlıyor. Mesafe duruyor.`;
   return '';
 }
+/* v8.4: Türkçe belirtme hali (accusative) için ünlü uyumu yardımcısı.
+   Oyundaki eşya adları ya iyelik eki ile biter (Feneri, Mührü, Kıvılcımı, Pusulası)
+   ya da sessizle (Anahtar). İyelik ekli kelimelerde tampon -n- (Fenerini), düz sesli
+   biten kelimelerde -y- (Pusulayı), sessizle bitenlerde doğrudan vowel eklenir. */
+function accSuffix(word){
+  if(!word) return word;
+  const low = word.toLocaleLowerCase('tr-TR');
+  const lastChar = low[low.length-1];
+  // Son sesli harfi bul
+  let lastVowel = null;
+  for(let i=low.length-1;i>=0;i--){
+    if('aeıioöuü'.includes(low[i])){ lastVowel = low[i]; break; }
+  }
+  if(!lastVowel) return word + 'ı';
+  const map = { 'a':'ı','ı':'ı','o':'u','u':'u','e':'i','i':'i','ö':'ü','ü':'ü' };
+  const suf = map[lastVowel] || 'ı';
+  if(!'aeıioöuü'.includes(lastChar)){
+    // Sessiz ile bitiyor — doğrudan sesli ekle: Anahtar → Anahtarı
+    return word + suf;
+  }
+  // Sesli ile bitiyor — iyelik tamponu -n- (Feneri → Fenerini, Pusulası → Pusulasını,
+  // Mührü → Mührünü, Kıvılcımı → Kıvılcımını). Bu oyundaki tüm sesli-biten
+  // eşya adları iyelik eki taşıdığı için -n- tamponu doğru sonucu veriyor.
+  return word + 'n' + suf;
+}
+
 function offerItem(sc){
   const who = sc.hear;
   if(!who || who==='kin' || !CHARS[who] || sc.finale || !sc.choices) return;
   const item = (S.items||[]).find(n=>!(S.stashed||[]).includes(n) && ITEM_FOR[n] && ITEM_FOR[n].includes(who));
   if(!item || sc.choices.some(c=>c.give)) return;
+  const itemAcc = accSuffix(item);
   sc.choices.push({
-    t:`${item} uzat.`, hint:'eşya el değiştirir', give:true,
+    t:`${itemAcc} uzat.`, hint:'eşya el değiştirir', give:true,
     fx:s=>{
       remItem(item);
       s.stashed = (s.stashed||[]).filter(x=>x!==item);
@@ -2795,7 +2835,7 @@ function offerItem(sc){
       feel(s, who, {warmth:2, suspicion:-1});
       giveTrust(s, who, 2);
       learn(s, 'gave-'+who, `${CHARS[who].name}, ${item} görünce durdu.`);
-      return `${CHARS[who].name} ${item} alıyor. Bu, bir sonraki cümlesini değiştirecek.`;
+      return `${CHARS[who].name} ${itemAcc} alıyor. Bu, bir sonraki cümlesini değiştirecek.`;
     }
   });
 }
@@ -3227,7 +3267,7 @@ const LIFE_THREAD = {
   clerk:s=>({
     title:'Aynı mühür', cap:'DOSYA', label:'GEÇMİŞ', char:null,
     text:[
-      'Çantandaki kopyayı ilk kez düzgün ışıkta açıyorsun. Mühür yeşil ve mühürde Latverya arması var — bir adliye evrakında olmaması gereken bir arma.',
+      'Çantandaki kopyayı ilk kez düzgün ışıkta açıyorsun. Mühür yeşil ve mühürde Latveria arması var — bir adliye evrakında olmaması gereken bir arma.',
       `Altındaki satırlar devir teslim dili: <em>"…ilgili bölgenin idari sorumluluğu, olay anından itibaren…"</em> Boşluğa senin şehrinin adı yazılmış. Tarih bugün.`,
       'Yani bu gece bir kaza değil. Bu gece evrakı önceden hazırlanmış bir devir. Ve onu okuyabilen tek kişi, bütün gün başkalarının hayatını dosyaya geçiren sensin.'
     ],
@@ -3562,7 +3602,7 @@ function tickIncursion(){
 const CONSEQUENCE_SCENES = [
   {id:'cs_savedChild', w:3, gate:s=>!!s.flags.savedChild && (s.civilians||0)>=3, build:s=>({
     title:'NETİCE · ÇOCUK', char:null,
-    text:['Bir ara sokakta yüzünü hatırladığın bir yüz: kurtardığın çocuk. Kolundaki yara kurumuş ama hâlâ tazeyken bir tanıdığa gösterir gibi sana gösteriyor.'],
+    text:['Bir ara sokakta yüzünü hatırladığın bir yüz: kurtardığın çocuk. Kolundaki yara kurumuş. Yine de taze bir yarayı bir tanıdığına gösterir gibi kolunu sana uzatıyor.'],
     choices:[
       opt('*','Elini sıkıp yoluna gönder.','MERHAMET',s2=>{ s2.merhamet+=1; s2.heroic++; return 'Çocuk başını sallıyor, koşarak gidiyor. Birisi onu öyle eğitmiş.'; },'ve git'),
       opt('*','Yanında götür. Tek başına bırakma.','MERHAMET',s2=>{ s2.merhamet+=1; s2.civilians++; return 'Elini tutuyorsun. Avucu küçük ama sıcak.'; },'birlikte'),
@@ -3571,7 +3611,7 @@ const CONSEQUENCE_SCENES = [
   })},
   {id:'cs_betrayedShelter', w:3, gate:s=>(!!s.flags.leftShelter || !!s.flags.betrayalExposed), build:s=>({
     title:'NETİCE · TERK EDİLEN KAPI', char:null,
-    text:['Terk ettiğin sığınağın önünden geçiyorsun. Kapı açık, içerisi boş. Birisi tahtaya bir cümle yazmış: "burası boşken burada olmayanlar vardı."'],
+    text:['Terk ettiğin sığınağın önünden geçiyorsun. Kapı açık, içerisi boş. Birisi tahtaya bir cümle yazmış: "burası boşalmadan önce burada olanlar vardı."'],
     choices:[
       opt('*','Cümlenin altına adını yaz.','DİRENİŞ',s2=>{ s2.heroic++; s2.cesaret+=1; return 'Tebeşiri alıyor, altına yazıyorsun. Adını okuyacak biri bu gecede kalmış mıdır bilmiyorsun.'; },'altına'),
       opt('*','Sil ve yürü.','BENCİL',s2=>{ s2.selfish++; return 'Elinle siliyorsun. Yazı tozda kalıyor.'; },'görmemiş gibi'),
@@ -3589,11 +3629,11 @@ const CONSEQUENCE_SCENES = [
   })},
   {id:'cs_pact', w:2, gate:s=>!!s.flags.latveriaPact, build:s=>({
     title:'NETİCE · MÜHÜR', char:null,
-    text:['Cebindeki Latverya Mührü soğuk. Bir devriye yanından geçiyor ve seni hiç görmüyor. Uzakta bir müttefik seni gördüğünü belli etmiyor. Mührün bedelinin hangisi olduğunu henüz bilmiyorsun.'],
+    text:['Cebindeki Latveria Mührü soğuk. Bir devriye yanından geçiyor ve seni hiç görmüyor. Uzakta bir müttefik seni gördüğünü belli etmiyor. Mührün bedelinin hangisi olduğunu henüz bilmiyorsun.'],
     choices:[
       opt('*','Mührü cebinde bırak.','ANLAŞMA',s2=>{ s2.doomAtt+=1; return 'Yeşil taş avucunda ağırlaşıyor. Ağırlık bir şey söylüyor.'; },'bırak'),
       opt('*','Müttefike git, mührü göster.','BAĞ',s2=>{ s2.merhamet+=1; s2.flags.pactShown=true; return 'Müttefik taşa bakıyor, sonra sana. "Bunu sakla," diyor, "ama bana söylediğin için teşekkür ederim."'; },'göster'),
-      opt('*','Mührü yere bırak.','DİRENİŞ',s2=>{ s2.heroic++; remItem('Latverya Mührü'); return 'Taş düşüyor. Bir devriye geri dönüyor; bu sefer seni görüyor.'; },'bırak gitsin')
+      opt('*','Mührü yere bırak.','DİRENİŞ',s2=>{ s2.heroic++; remItem('Latveria Mührü'); return 'Taş düşüyor. Bir devriye geri dönüyor; bu sefer seni görüyor.'; },'bırak gitsin')
     ]
   })},
   {id:'cs_truths', w:2, gate:s=>(s.truths||0)>=3, build:s=>({
@@ -3676,7 +3716,7 @@ function pickConsequence(){
 const DOOM_STAGES = [
   {id:0, name:'GÖZLEMCİ', ticker:'[YEŞİL KANAL] Kayıt aktif. Birisi sessizce dinliyor.'},
   {id:1, name:'KAYDEDİYOR', ticker:'[YEŞİL KANAL] Ekranlarda adın geçmeye başladı. Kaynak tespit edilemiyor.'},
-  {id:2, name:'TEKLİF',    ticker:'[LATVERYA KANALI] Doom seninle konuşmak istiyor. Bu bir ricadır. Bir ricadır.'},
+  {id:2, name:'TEKLİF',    ticker:'[LATVERIA KANALI] Doom seninle konuşmak istiyor. Bu bir ricadır. Bir ricadır.'},
   {id:3, name:'MÜDAHALE',  ticker:'[YEŞİL KANAL] Doom sokağa indi. Bir sokakta, doğrudan.'},
   {id:4, name:'HÜKÜM',     ticker:'[SON NEFES] Hüküm okunmak üzere. Aradaki her şey artık arşiv.'},
 ];
@@ -3828,14 +3868,14 @@ const DOOM_BEATS = [
      - RET   → S.flags.latveriaRefused + S.flags.defiedDoom güçlenir
      - PAZARLIK → S.flags.bargain (aradaki üçüncü yol) */
   s=>({
-    char:'doom', title:'Teklif', plate:'mask', cap:'LATVERYA MÜHRÜ', label:'TEHDİT', doom:true,
+    char:'doom', title:'Teklif', plate:'mask', cap:'LATVERIA MÜHRÜ', label:'TEHDİT', doom:true,
     text:[
-      'Bir taş seninle birlikte masaya düşüyor. Mühürlü, yeşil, üstünde Latverya arması.',
+      'Bir taş seninle birlikte masaya düşüyor. Mühürlü, yeşil, üstünde Latveria arması.',
       '"Koruma," diye okunan bir satır var içinde. "Bu geceden sonra senin adın, çevrenin adı, kayıp listelerinde geçmez."',
       s.kneeled? 'Mühür bu sefer bir onay değil, bir mühürleme teklifi — bir kez diz çöktün, bu seni tanıyan tek şey.' : 'Mührü açmak bir söz. Açmamak başka bir söz. İkisinin arasında üçüncüsü de var ve o pazarlık dilidir.'
     ],
     choices:[
-      {t:'Mührü aç. Koruma kabul.', tag:'ANLAŞMA', hint:'çevre güvende, müttefikler uzakta', fx:s2=>{ s2.flags.latveriaPact=true; s2.doomAtt+=2; addItem('Latverya Mührü'); s2.merhamet-=1; return 'Mühür avucunda yeşil kalıyor. Yakında bir devriye geçiyor ve seni görmezden geliyor. Uzakta bir müttefik seni gördüğünü belli etmiyor.'; }},
+      {t:'Mührü aç. Koruma kabul.', tag:'ANLAŞMA', hint:'çevre güvende, müttefikler uzakta', fx:s2=>{ s2.flags.latveriaPact=true; s2.doomAtt+=2; addItem('Latveria Mührü'); s2.merhamet-=1; return 'Mühür avucunda yeşil kalıyor. Yakında bir devriye geçiyor ve seni görmezden geliyor. Uzakta bir müttefik seni gördüğünü belli etmiyor.'; }},
       {t:'Mührü yere bırak. Teklifi reddet.', tag:'DİRENİŞ', hint:'Doom bunu saymaz', effects:{cesaret:2,doomAtt:3}, fx:s2=>{ s2.flags.latveriaRefused=true; s2.flags.defiedDoom=true; s2.cesaret+=2; s2.doomAtt+=3; return 'Mühür yere düşerken yeşil ışığı titriyor, sonra sönüyor. Bir sonraki sokakta bir devriye ağzını bir cümle için açıyor ve seni görmüş oluyor.'; }},
       {t:'Pazarlık et. Kendi şartını yaz.', tag:'İKNA', hint:'yarı yarıya', effects:{zeka:1,doomAtt:1}, fx:s2=>{ s2.flags.bargain=true; s2.zeka+=1; s2.doomAtt+=1; addItem('Yarım Mühür'); return 'Mühürün yarısını açıp yarısını açmıyorsun. "Çevremi koru ama adımı kayda geçirme." Taş kabul etmiş gibi renk değiştiriyor — ne kabul ne ret, bir orta yol.'; }}
     ]
@@ -3874,7 +3914,7 @@ const DOOM_BEATS = [
       'Önünde üç şekil: bir cümle, bir eşya, bir yol. Üçü de kayda geçecek.'
     ],
     choices:[
-      {t:'Bir cümle söyle. Son söz senin.', tag:'DİRENİŞ', hint:'defiedDoom güçlenir', effects:{cesaret:1}, fx:s2=>{ s2.flags.defiedDoom=true; s2.flags.lastWord=true; s2.cesaret+=1; return '"Yeter," diyorsun, tek kelime. Pelerin geriliyor. "Yeterlilik da bir hesaptır," diyor Doom. Not alınır. Bu gece bu kadar.'; }},
+      {t:'Bir cümle söyle. Son söz senin.', tag:'DİRENİŞ', hint:'Doom\'a karşı duruşun güçlenir', effects:{cesaret:1}, fx:s2=>{ s2.flags.defiedDoom=true; s2.flags.lastWord=true; s2.cesaret+=1; return '"Yeter," diyorsun, tek kelime. Pelerin geriliyor. "Yeterlilik de bir hesaptır," diyor Doom. Not alınır. Bu gece bu kadar.'; }},
       {t:'Bir eşyayı önüne koy. Tartar.', tag:'ZEKA', hint:'şimdiye kadar taşıdığın', effects:{zeka:1}, fx:s2=>{ s2.zeka+=1; s2.flags.weighedItem=true; return 'En ağır olanı önüne koyuyorsun. Doom bakmıyor, tartıyor. "Taşımak ve hesaba katmak farklı şeyler," diyor. Sen hangisi olduğunu biliyorsun. O da biliyor.'; }},
       {t:'Bir yolu seç ve yürü. Konuşmadan.', tag:'SEZGİ', hint:'yön finali belirler', effects:{merhamet:1}, fx:s2=>{ s2.flags.chosenPath=true; s2.merhamet+=1; return 'Arkanı dönüyorsun ve sesini ardında bırakıyorsun. Doom pelerinini hafifçe eğiyor — bu bir saygı değil, bir not. "Yön seçti," diye okunuyor bir yerlerde.'; }}
     ]
@@ -4022,7 +4062,7 @@ function doorsScene(){
     title:'İki kapı', plate:'cross', cap:'GECE', label:'AYRILIK',
     text:[
       `${S.loc.name} ikiye ayrılmış bir merdiven. Üst katta kapılar. Alt katta ${S.loc.crowd}.`,
-      'Hepsi seni çağırıyor sayılmaz. Ama bir kapa gidersen, diğer hikâye sensiz bir saat geçirecek.',
+      'Hepsi seni çağırmıyor. Ama bir kapıya gidersen, diğer hikâye sensiz bir saat geçirecek.',
       'Gece uzun. Yine de bu dakika tek.'
     ],
     choices:choices.slice(0,4)
@@ -4131,17 +4171,17 @@ function computeHeroProt(s, lethalTag, sc){
 function oneShotSave(s, lethalTag){
   s.oneShotUsed = s.oneShotUsed || {};
   const has = i => (s.items||[]).includes(i);
-  // Latverya Mührü: tüm etiketlere karşı, mührü tüketir
-  if(has('Latverya Mührü') && !s.oneShotUsed.latveriaSeal){
+  // Latveria Mührü: tüm etiketlere karşı, mührü tüketir
+  if(has('Latveria Mührü') && !s.oneShotUsed.latveriaSeal){
     s.oneShotUsed.latveriaSeal = true;
-    remItem('Latverya Mührü');
-    return 'Latverya Mührü avucunda sıcak. Doom\'un gözü bir an üstünden kayıyor, sonra başka bir yere dönüyor.';
+    remItem('Latveria Mührü');
+    return 'Latveria Mührü avucunda sıcak. Doom\'un gözü bir an üstünden kayıyor, sonra başka bir yere dönüyor.';
   }
   // Yarım Mühür: %60 kurtarma şansı, tüketilir
   if(has('Yarım Mühür') && !s.oneShotUsed.halfSeal && Math.random() < 0.6){
     s.oneShotUsed.halfSeal = true;
     remItem('Yarım Mühür');
-    return 'Yarım mühür çatlıyor. Latverya arması yarıdan kırılıyor. Nefesini tutuyorsun — sonra tekrar nefes alabildiğini fark ediyorsun.';
+    return 'Yarım mühür çatlıyor. Latveria arması yarıdan kırılıyor. Nefesini tutuyorsun — sonra tekrar nefes alabildiğini fark ediyorsun.';
   }
   // Bifrost Kıvılcımı: tüm ölüm etiketlerinde aktif — ama YALNIZCA Thor kadroda VE hayattaysa.
   // Kıvılcımın öznesi Thor; Thor yoksa veya düştüyse kıvılcım soğur. Mevcut Thor arc
@@ -5985,7 +6025,10 @@ window.__SAD = {getState:()=>S, endings:ENDINGS, order:ENDING_ORDER,
   _nightCloses:()=>nightCloses(),
   _buildReasons:(id,st)=>buildReasons(S,id,st),
   _store:{get:(k,d)=>store.get(k,d), set:(k,v)=>store.set(k,v)},
-  _renderRels:()=>renderRelsPanel()};
+  _renderRels:()=>renderRelsPanel(),
+  _accSuffix:(w)=>accSuffix(w),
+  _sin:(w)=>sin(w), _copula1:(w)=>copula1(w),
+  _finaleFace:()=>FINALE_FACE};
 
 /* v7.3: Script sahne sırası doğrulayıcı — her kuralı listeler, geçenleri ve ihlalleri döndürür. */
 function assertSceneOrder(script){
