@@ -5174,6 +5174,12 @@ function nightFirst(){ return S.night.order[0]; }
 function nightSecond(){ return S.night.order[1]; }
 function nightThird(){ return S.night.order[2]; }
 function nightRosterHas(k){ return S.night.roster.indexOf(k)>=0; }
+function nightScene7See(k){
+  return ({
+    strange:'door', wong:'record', sam:'air', okoye:'line',
+    bucky:'channel', yelena:'file', shangchi:'ring', thor:'sky', spidey:'web'
+  })[k] || 'trace';
+}
 function enterThirdHero(){
   const k = nightThird();
   if(!k) return null;
@@ -5182,7 +5188,8 @@ function enterThirdHero(){
       who:k,
       n:7,
       event:'doomTrace',
-      cause:'Eşit aralıklı işaret ve yeşil tarama bu kenara çağırır. Nedensiz belirmez.'
+      cause:'Eşit aralıklı işaret ve yeşil tarama bu kenara çağırır. Nedensiz belirmez.',
+      see: nightScene7See(k)
     };
   }
   meetHero(k);
@@ -5401,10 +5408,24 @@ function applyNightChoice(n, i){
   }
   if(n===7){
     N.knowledge.crackMeasured = true;
-    meetHero(nightThird());
-    if(i===1) N.knowledge.methodRead = 'partial';
+    const third = nightThird();
+    meetHero(third);
+    if(i===1){
+      N.knowledge.methodRead = 'partial';
+      if(third==='bucky') N.knowledge.agentTrace = N.knowledge.agentTrace || 'correct';
+      if(third==='yelena') N.knowledge.fileRead = 'partial';
+      if(third==='thor') N.knowledge.wrongSkyBridge = true;
+      if(third==='shangchi') N.knowledge.ringPoint = true;
+      if(third==='wong') N.knowledge.recordTrust = 'held';
+    }
     if(i===2){ N.groups.scanErasedPerson = true; N.doomKnows.whoBeside = N.present.slice(); }
-    if(i===3){ raiseBond(nightThird(), 'birlikte'); raiseBond(nightSecond(), 'mesafeli'); }
+    if(i===3){
+      raiseBond(third, 'birlikte');
+      if(nightSecond() && isPresent(nightSecond())) raiseBond(nightSecond(), 'mesafeli');
+      if(third==='wong') N.knowledge.recordTrust = 'shared';
+      if(third==='thor') N.knowledge.wrongSkyBridge = true;
+      if(third==='shangchi') N.knowledge.ringPoint = true;
+    }
   }
   if(n===8){
     const open = computeOpenFlows();
@@ -5570,6 +5591,7 @@ function nightScene(n){
   if(n===3) return nightScene3();
   if(n===4) return nightScene4();
   if(n===5) return nightScene5();
+  if(n===7) return nightScene7();
   if(n===30) return nightScene30();
   if(n===35) return nightScene35();
   return nightCarrier(n);
@@ -5612,9 +5634,6 @@ function nightCarrier(n){
     'Saat '+meta.clock+'. '+P.street+'.',
     guestNote.join(' ')
   ].filter(Boolean);
-  if(n===7 && S.night.thirdEntry){
-    body.unshift(nightName(S.night.thirdEntry.who)+' çatlak kenarına iner. '+S.night.thirdEntry.cause+' Bu, Doom’un ilk izidir.');
-  }
   const char = S.night.present[0] || null;
   return nightPack(meta.title, meta.clock, meta.act, P.street, body, chs, char);
 }
@@ -6057,6 +6076,105 @@ function nightScene5(){
   ], second);
 }
 
+function nightScene7(){
+  const third = enterThirdHero() || nightThird();
+  const meta = NIGHT_SPINE[7];
+  const loc = 'tıkanan yolun üstündeki çatlak kenarı';
+  const others = (S.night.present||[]).filter(k=>k!==third);
+  const shelter = S.night.groups.shelter==='with' ? ' Sığınak grubu tıkanan yolun gerisinde durur.' : '';
+  const edge = S.night.groups.otherStreet==='with' ? ' Sahne 6’da kenarda kalanlar durur.' : '';
+  const woman = S.night.groups.returnedOne ? ' Sahne 4’te geri gelen kişi kenardadır.' : '';
+  const world = 'Çatlak kenarında taşlar rastgele kırılmamıştır. İşaretler eşit aralıktadır. Yeşil bir tarama ışığı, sokağın üstünden yavaşça geçer. Işığın değdiği duvarda boya düzgün bir şerit halinde soyulur. Sokak, birinin eliyle düzeltilmiş gibi durur.';
+  const closed = 'Gerekçe yoktur. Asıl amaç yoktur. Doom adı kesin değildir. Bilinen şey şudur: yarık doğal görünmüyor.';
+  const meet = 'Bu, '+nightName(third)+' ile ilk tanışmadır.';
+  const who = nightWhoLine();
+  const carried = nightCarriedLine();
+  const samLine = isPresent('sam') && third!=='sam'
+    ? '<b>Sam:</b> “Aşağıda insanlar var. Kapı sonra da kapanır.”'
+    : '';
+  const othersLine = others.length
+    ? others.map(nightName).join(' ve ')+' bu kenardadır.'
+    : '';
+  const faces = {
+    strange: ()=>[
+      world,
+      'Havada turuncu bir halka açılır. Doctor Strange kenara iner. Pelerini toza değer. O, oyuncuyu aramaz. İşarete bakar. Eşit aralıklı işaret onu bu kenara çağırır. Nedensiz belirmez.',
+      '<b>Strange:</b> “Bu yarık kendi kendine açılmamış. Aralıklar ölçülmüş. Ben bu kapının neden burada durduğunu görmeden kapatmam.”',
+      samLine, who, othersLine, closed, meet+shelter+edge+woman, carried
+    ],
+    wong: ()=>[
+      world,
+      'Wong kenara basar. Portalı henüz açmaz. Yerdeki işaretlere eğilir. Turuncu halka yoktur. Pelerin inmez. O, kaydı okur. Eşit aralıklı işaret kaydı bu kenara çeker. Nedensiz belirmez.',
+      '<b>Wong:</b> “Aralıklar ölçülmüş. Kayıt bunu söylüyor. Emaneten alırsan sonraki okuma eksik kalır. Portalı bekletirsen kayıt durur.”',
+      who, othersLine, closed, meet+shelter+edge+woman, carried
+    ],
+    sam: ()=>[
+      world,
+      'Kanatlı bir siluet çatlak kenarının üstünde döner. Sam Wilson yere iner. İşareti havadan görür. Yerdeki boya şeridini rota gibi okur. Eşit aralıklı işaret onu havadan bu kenara çeker. Nedensiz belirmez.',
+      '<b>Sam:</b> “Havadan bakınca bu kırık rastgele değil. Aralıklar ölçülmüş. Aşağıda insanlar var. Kapı sonra da kapanır.”',
+      who, othersLine, closed, meet+shelter+edge+woman, carried
+    ],
+    okoye: ()=>[
+      world,
+      'Okoye hattın üstünde durur. Vibranyum ağ, tarama şeridine paralel gerilir. O, işareti havadan değil, hattan görür. Eşit aralıklı işaret hattına değer. Bu yüzden bu kenardadır. Nedensiz belirmez.',
+      '<b>Okoye:</b> “Hat üzerinde aralıklar eşit. Bu bir düzen. Emir değil, tarama. Hattı kapatırsam tarama dışarıda kalır. Açık tutarsam içeridekiler kesilir.”',
+      who, othersLine, closed, meet+shelter+edge+woman, carried
+    ],
+    bucky: ()=>[
+      world,
+      'Bucky kenarda durur. Kolu hazırdır. Ateş etmemiştir. Düzeltilmiş sokağı bir ajanın bıraktığı kanal gibi okur. Eşit aralıklı işaret onu bu kanala çeker. Nedensiz belirmez.',
+      '<b>Bucky:</b> “Bu bir ajanın bıraktığı kanal olabilir. Hedefi yerden doğrula. Yanlış kişiye ateş etmem. Doğru iz boşaltmayı yavaşlatır.”',
+      who, othersLine, closed, meet+shelter+edge+woman, carried
+    ],
+    yelena: ()=>[
+      world,
+      'Yelena kenarda durur. Çıkış aracı kapalıdır. Düzeltilmiş boya şeridine dosya gibi bakar. Eşit aralıklı işaret dosyadaki desene uyar. Bu yüzden bu kenardadır. Nedensiz belirmez.',
+      '<b>Yelena:</b> “Dosyada bu aralıklar duruyor olabilir. Okursam bölgeyi görürüm. Silersem bu gece geri gelmez. Yalanı burada da fark ederim.”',
+      who, othersLine, closed, meet+shelter+edge+woman, carried
+    ],
+    shangchi: ()=>[
+      world,
+      'Shang-Chi kenara gelir. Halkalar henüz indirilmemiştir. Rastgele bir yarığa değil, tek noktaya çekilirler. Eşit aralıklı işaret halkaları bu noktaya çeker. Nedensiz belirmez.',
+      '<b>Shang-Chi:</b> “Halkalar bu kenarda tek noktaya çekilir. Halkayı bırakırsam yön durur. İndirirsem insanlar çıkar, yön gecikir. Zor kullanmam.”',
+      who, othersLine, closed, meet+shelter+edge+woman, carried
+    ],
+    thor: ()=>[
+      world,
+      'Thor kenara basar. Fırtına henüz inmemiştir. Öbür göğe bakar. Korunan dünyanın adı yoktur. Eşit aralıklı işaret bu göğü köprü tutar. Bu yüzden bu kenardadır. Nedensiz belirmez.',
+      '<b>Thor:</b> “Yanlış gök köprü gibi kullanılmaktadır. Bunu kaydederim veya fırtınayı kenara yöneltirim. Adı henüz yok.”',
+      who, othersLine, closed, meet+shelter+edge+woman, carried
+    ],
+    spidey: ()=>[
+      world,
+      'Spider-Man kenara tavan tarafından iner. Ağ henüz kurulmamıştır. Turuncu halka yoktur. O, işareti mahalle duvarındaki boyadan okur. Eşit aralıklı işaret mahalleyi tarar. Bu yüzden bu kenardadır. Nedensiz belirmez.',
+      '<b>Spider-Man:</b> “Bu boya rastgele dökülmedi. Mahalle işaretlenmiş. Ağı taramanın önüne kurabilirim. Kimse bunu hatırlamayacaksa ben hatırlarım.”',
+      who, othersLine, closed, meet+shelter+edge+woman, carried
+    ]
+  };
+  const labels = meta.choices;
+  const results = meta.results;
+  const chs = [
+    nChoice(labels[0],'ZEKA','aralık eşit', s=>{
+      applyNightChoice(7,1);
+      return results[0];
+    }),
+    nChoice(labels[1],'MERHAMET','tarama izi', s=>{
+      applyNightChoice(7,2);
+      return results[1];
+    }),
+    nChoice(labels[2],'BAĞ','iz birlikte görülür', s=>{
+      applyNightChoice(7,3);
+      return results[2];
+    })
+  ];
+  const body = (faces[third] ? faces[third]() : [
+    world,
+    nightName(third)+' bu kenara, eşit aralıklı işaret onu çağırdığı için gelir. Nedensiz belirmez.',
+    who, othersLine, closed, meet+shelter+edge+woman, carried
+  ]).filter(Boolean);
+  return nightPack(meta.title, meta.clock, 1, loc, body, chs, third);
+}
+
 function nightScene30(){
   const meta = NIGHT_SPINE[30];
   const P = nightPlace();
@@ -6266,6 +6384,44 @@ function testNightStage1(){
   ok(!(S.night.met||[]).includes('wong'), 'Wong sahne 7’den önce girdi');
   nightScene(7);
   ok(S.night.thirdEntry && S.night.thirdEntry.who==='wong' && S.night.thirdEntry.event==='doomTrace', 'Wong işaretle girmedi');
+  const TRACE_MARK = {
+    strange: /turuncu bir halka/i,
+    wong: /kayıt bunu söylüyor/i,
+    sam: /Havadan bakınca/i,
+    okoye: /Hat üzerinde aralıklar eşit/i,
+    bucky: /ajanın bıraktığı kanal/i,
+    yelena: /Dosyada bu aralıklar/i,
+    shangchi: /tek noktaya çekilir/i,
+    thor: /Yanlış gök köprü gibi/i,
+    spidey: /Mahalle işaretlenmiş/i
+  };
+  const STRANGE_COPY = /turuncu bir halka|pelerini toza değer/i;
+  const seeKeys = {};
+  const faceTexts = {};
+  CAST_POOL.forEach(third=>{
+    const rest = CAST_POOL.filter(k=>k!==third).slice(0,2);
+    bootNightForTest({cast:[rest[0], rest[1], third], locId:'queens'});
+    for(let n=1;n<=6;n++) nightScene(n);
+    const s7 = nightScene(7);
+    const t = (s7.text||[]).join(' ');
+    ok(S.night.thirdEntry && S.night.thirdEntry.event==='doomTrace' && S.night.thirdEntry.who===third, third+' doomTrace ile girmedi');
+    ok(S.night.thirdEntry.see===nightScene7See(third), third+' bakış anahtarı yanlış');
+    ok(/eşit aralıklı/i.test(t), third+' ortak iz nedeni yok');
+    ok(TRACE_MARK[third] && TRACE_MARK[third].test(t), third+' kendi bakışı yok');
+    if(third!=='strange') ok(!STRANGE_COPY.test(t), third+' Strange metnini kopyaladı');
+    seeKeys[third] = S.night.thirdEntry.see;
+    faceTexts[third] = t;
+  });
+  const thirds = Object.keys(faceTexts);
+  thirds.forEach(a=>{
+    thirds.forEach(b=>{
+      if(a<b){
+        ok(faceTexts[a]!==faceTexts[b], a+' ile '+b+' aynı sahne 7 metni');
+        ok(seeKeys[a]!==seeKeys[b], a+' ile '+b+' aynı bakış anahtarı');
+      }
+    });
+  });
+  ok(thirds.length===9, 'dokuz kahraman yüzü yok');
   const n1 = bootNightForTest({cast:['spidey','sam','strange'], locId:'queens'});
   n1._mark = 1;
   const n2 = bootNightForTest({cast:['thor','okoye','wong'], locId:'berlin'});
