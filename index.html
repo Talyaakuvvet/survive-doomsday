@@ -995,9 +995,9 @@ function newRun(){
   if(S.playerName) store.set('sad_name', S.playerName);
   S.life = pick(LIVES); S.lifeId = S.life.id;
   S.kin = S.life.kin;
-  S.job = {name:S.life.work, line:S.life.line, fx:()=>{}, nurse:!!S.life.nurse, tech:!!S.life.tech, trait:S.life.trait||null};
+  /* S.life kayıt şekli için durur. Yeni gece hayat turunu oynamaz; fx ve meslek sonu etkilemez. */
+  S.job = {name:'sivil', line:'', fx:()=>{}, nurse:false, tech:false, trait:null};
   const tw={}; for(const k in TWISTS) tw[k]=TWISTS[k].w; S.twist=wpick(tw);
-  if(S.life) S.life.fx(S); else if(S.job.fx) S.job.fx(S);
   S.uni.mod(S);
   for(const k in S.loc.w) S.weights[k]+=S.loc.w[k];
   S.maxHp = Math.max(S.maxHp, S.hp);
@@ -1765,7 +1765,7 @@ const LIFE_ECHO = {
 function buildReasons(s, ending, stance){
   const out = [];
   if((s.losses||[]).length) out.push(s.losses[0]);
-  if(s.life && LIFE_ECHO[s.life.id]){ const e = LIFE_ECHO[s.life.id](s); if(e) out.push(e); }
+  if(!s.night && s.life && LIFE_ECHO[s.life.id]){ const e = LIFE_ECHO[s.life.id](s); if(e) out.push(e); }
   /* v5: ilişki anılarından anlamlı birkaçını karar izine ekle */
   if(s.relLog && s.relLog.length){
     const warms = s.relLog.filter(r=>r.type==='warm').slice(0,2);
@@ -1853,7 +1853,24 @@ const BRIDGE = {
   fugitive:()=>'Bütün gece tek bir şeye tutundun: ayakta kalmaya. Dünya arkanda çökerken karanlık bir ara sokağa dalıyor ve bir kez olsun dönüp bakmıyorsun.',
 };
 
+function syncNightToFate(s){
+  if(!s || !s.night) return;
+  s.bond = s.bond || {};
+  const roster = s.night.roster || [];
+  const bonds = s.night.bonds || {};
+  s.allies = roster.filter(k=>bonds[k]==='birlikte' || bonds[k]==='siki');
+  CAST_POOL.concat(['steve','ff','loki','doom']).forEach(k=>{
+    const b = bonds[k];
+    if(b==='siki') s.bond[k]=3;
+    else if(b==='birlikte') s.bond[k]=2;
+    else if(b==='mesafeli') s.bond[k]=1;
+    else if(s.bond[k]==null) s.bond[k]=0;
+  });
+  if(s.night.knowledge && s.night.knowledge.doomMet && s.met && !s.met.includes('doom')) s.met.push('doom');
+  s.primary = s.primary || roster[0] || null;
+}
 function resolveFate(s, stance){
+  syncNightToFate(s);
   s.flags.finalStance = stance;
   const A = s.allies;
   const b = k => s.bond[k] || 0;
@@ -2056,6 +2073,7 @@ const FINALE_FACE = {
     run:'Portalı aç. Bedeli sonra konuşursunuz.'}
 };
 SC.finale = s => {
+  syncNightToFate(s);
   const A = s.allies;
   const face = FINALE_FACE[s.primary] || FINALE_FACE.steve;
   let doomLine;
@@ -5156,6 +5174,20 @@ function nightFirst(){ return S.night.order[0]; }
 function nightSecond(){ return S.night.order[1]; }
 function nightThird(){ return S.night.order[2]; }
 function nightRosterHas(k){ return S.night.roster.indexOf(k)>=0; }
+function enterThirdHero(){
+  const k = nightThird();
+  if(!k) return null;
+  if(!S.night.thirdEntry){
+    S.night.thirdEntry = {
+      who:k,
+      n:7,
+      event:'doomTrace',
+      cause:'Eşit aralıklı işaret ve yeşil tarama bu kenara çağırır. Nedensiz belirmez.'
+    };
+  }
+  meetHero(k);
+  return k;
+}
 function computeOpenFlows(){
   const r = S.night.roster;
   const open = ['tahliye','isaret','korunan'];
@@ -5275,7 +5307,8 @@ function initNight(cast){
     act2Target:null,
     steveConditionWeak:false,
     clock:'21.10',
-    n:1
+    n:1,
+    thirdEntry:null
   };
   if(S.night.placeId==='latveria') S.night.knowledge.playerInProtectedWorld = true;
   if(S.night.placeId==='asgard' && nightRosterHas('thor')) S.night.knowledge.thorSkyLoss = true;
@@ -5531,6 +5564,7 @@ function nightPack(title, clock, act, cap, text, choices, char){
 function nightScene(n){
   S.night.n = n;
   S.night.clock = (NIGHT_SPINE[n] && NIGHT_SPINE[n].clock) || S.night.clock;
+  if(n===7) enterThirdHero();
   if(n===1) return nightScene1();
   if(n===2) return nightScene2();
   if(n===3) return nightScene3();
@@ -5578,6 +5612,9 @@ function nightCarrier(n){
     'Saat '+meta.clock+'. '+P.street+'.',
     guestNote.join(' ')
   ].filter(Boolean);
+  if(n===7 && S.night.thirdEntry){
+    body.unshift(nightName(S.night.thirdEntry.who)+' çatlak kenarına iner. '+S.night.thirdEntry.cause+' Bu, Doom’un ilk izidir.');
+  }
   const char = S.night.present[0] || null;
   return nightPack(meta.title, meta.clock, meta.act, P.street, body, chs, char);
 }
@@ -6210,6 +6247,41 @@ function testNightStage1(){
   const script = nightScript();
   ok(script.length===36 && script[0]==='N:1' && script[34]==='N:35' && script[35]==='finale', 'omurga 35+finale değil');
   ok(script.filter(x=>x==='L:wake').length===0, 'hayat turu omurgada');
+  bootNightForTest({cast:['spidey','sam','strange'], locId:'queens'});
+  ok(nightThird()==='strange', 'order[2] Strange değil');
+  for(let n=1;n<=6;n++){
+    const sc = nightScene(n);
+    if(sc && sc.choices && sc.choices[0]) sc.choices[0].fx(S);
+  }
+  ok(!(S.night.met||[]).includes('strange'), 'üçüncü sahne 6 bitmeden met içinde');
+  ok(!(S.night.present||[]).includes('strange'), 'üçüncü sahne 6 bitmeden present içinde');
+  ok(!S.night.thirdEntry, 'üçüncü giriş sahne 7’den önce yazıldı');
+  const s7 = nightScene(7);
+  ok(S.night.thirdEntry && S.night.thirdEntry.who==='strange', 'sahne 7 Strange’i yazmadı');
+  ok(S.night.thirdEntry.n===7 && S.night.thirdEntry.event==='doomTrace', 'giriş olayı doomTrace/sahne 7 değil');
+  ok((S.night.met||[]).includes('strange'), 'sahne 7 açılınca üçüncü met değil');
+  ok(/eşit aralıklı/i.test((s7.text||[]).join(' ')), 'sahne 7 işaret nedeni yok');
+  bootNightForTest({cast:['okoye','thor','wong'], locId:'asgard'});
+  for(let n=1;n<=6;n++) nightScene(n);
+  ok(!(S.night.met||[]).includes('wong'), 'Wong sahne 7’den önce girdi');
+  nightScene(7);
+  ok(S.night.thirdEntry && S.night.thirdEntry.who==='wong' && S.night.thirdEntry.event==='doomTrace', 'Wong işaretle girmedi');
+  const n1 = bootNightForTest({cast:['spidey','sam','strange'], locId:'queens'});
+  n1._mark = 1;
+  const n2 = bootNightForTest({cast:['thor','okoye','wong'], locId:'berlin'});
+  ok(n2 !== n1 && !n2._mark, 'önceki night nesnesi sızdı');
+  ok(n2.roster.join()==='thor,okoye,wong', 'yeni gece önceki kadroyu okudu');
+  ok((S.merhamet||0) <= 3, 'hayat fx yeni gecenin istatistiğine işledi');
+  S.life = (typeof LIVES!=='undefined' && LIVES.find(l=>l.id==='nurse')) || S.life;
+  S.flags = S.flags || {};
+  S.flags.triaged = true;
+  S.flags.stayedWith = true;
+  const fate = resolveFate(S, 'stand');
+  ok(fate && fate.ending && ENDINGS[fate.ending], 'resolveFate 20 kimlik dışında');
+  ok(!(S.reasons||[]).some(r=>/Hemşire|Kurye|Hademe|Bakım veren|Liman işçisi|Kâtip|Satıcı|Bekçi/.test(r)), 'LIFE_ECHO gece sonuna sızdı');
+  const expectTitles = ['Kül Olmak','Doom’un Hükmü','Yanlış Güven','Son Siper','Sessiz Silinme','Kaçak','Sığınağın Kalbi','Kayıt Dosyası: Yedek','Latveria’nın Elçisi','Yeni Asgard Sürgünü','Beşinci Üye','Kış Askerinin Sırrı','Mahalle Bekçisi','Kazanan Kaybeder','Kayıp Dakika','Ayna Boyutu Mahkûmu','Sen Bir Değişkensin','Kalkanın Varisi','Maskenin Altında','Sıfır Nokta'];
+  ok(ENDING_ORDER.map(k=>ENDINGS[k].title).join('|')===expectTitles.join('|'), 'son başlıkları değişti');
+  ok(ENDING_ORDER.map(k=>ENDINGS[k].type).join('|')==='ÖLÜM|ÖLÜM|ÖLÜM|ÖLÜM|ÖLÜM|HAYATTA|HAYATTA|HAYATTA|HAYATTA|HAYATTA|HAYATTA|HAYATTA|HAYATTA|HAYATTA|BELİRSİZ|BELİRSİZ|GİZLİ|GİZLİ|GİZLİ|GİZLİ', 'son türleri değişti');
   store.set('sad_runs', prevRuns);
   S = prevS;
   return {ok:fails.length===0, fails:fails, n:fails.length};
@@ -6915,8 +6987,8 @@ function journalHTML(){
   const dead = S.cast.filter(k=>S.status[k]==='dead').map(k=>CHARS[k].name);
   const secrets = (S.secrets||[]).map(x=>`<li>${x.text}</li>`).join('') || '<li>Henüz bir sır yok.</li>';
   const losses = (S.losses||[]).map(x=>`<li>${x}</li>`).join('') || '<li>Henüz bir kayıp yok.</li>';
-  const life = S.life ? `<p class="prog">HAYATIN</p><p>${S.life.line}</p><p class="prog">${S.life.loss}</p>` : '';
-  const small = [
+  const life = (!S.night && S.life) ? `<p class="prog">HAYATIN</p><p>${S.life.line}</p><p class="prog">${S.life.loss}</p>` : '';
+  const small = S.night ? [] : [
     S.flags.phone==='open'?'Telefonu açtın.':S.flags.phone==='miss'?'Telefonu açmadın.':S.flags.phone==='mute'?'Telefonu sessize aldın.':'',
     S.flags.reply==='yes'?'Mesaja cevap verdin.':S.flags.reply==='ask'?'Mesaja bir soru sordun.':S.flags.reply==='no'?'Mesajı görmezden geldin.':'',
     S.flags.kept==='leave'?(S.life?S.life.object+' geride kaldı.':''):(S.flags.kept&&S.life?S.life.object+' yanında.':'')
