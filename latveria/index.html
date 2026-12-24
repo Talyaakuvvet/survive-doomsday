@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b09">
+<title>PROJECT: LATVERIA</title>
+<meta name="description" content="Tek gece. Tek tesis. Dört oda, on kanıt, bir damga. Fan yapımı.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%23070b09' width='64' height='64'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%233d8f6a' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23c4a574'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#070b09;
+  --bg-2:#0c1210;
+  --text:#e8eee6;
+  --muted:#8a968c;
+  --gold:#c4a574;
+  --gold-dim:rgba(196,165,116,.28);
+  --green:#3d8f6a;
+  --green-dim:rgba(61,143,106,.22);
+  --dead:#8b3a3a;
+  --ink:#121512;
+  --paper:#d9d2c4;
+  --paper-2:#cfc6b4;
+  --shadow:0 18px 50px rgba(0,0,0,.45);
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --display:"Cinzel",Palatino,"Palatino Linotype",serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text)}
+body{
+  font-family:var(--serif);
+  line-height:1.55;
+  overflow-x:hidden;
+}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none;padding:0}
+.bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.stone{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(1200px 700px at 50% -10%, rgba(61,143,106,.12), transparent 55%),
+    radial-gradient(900px 500px at 110% 80%, rgba(196,165,116,.06), transparent 50%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.015) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 11px),
+    linear-gradient(180deg,#0a100e 0%, #070b09 40%, #050806 100%);
+}
+.poster{min-height:100dvh;display:flex;flex-direction:column}
+.poster .fan{margin-top:auto}
+.arc{
+  position:absolute;right:-18vw;top:8vh;width:70vw;height:70vw;
+  background:radial-gradient(circle at 40% 40%, rgba(61,143,106,.34), rgba(61,143,106,.1) 34%, transparent 62%);
+  filter:blur(8px);
+  animation:arcPulse 7.5s ease-in-out infinite;
+}
+.arc::after{
+  content:"";position:absolute;left:18%;top:22%;width:54%;height:54%;
+  border:1px solid rgba(61,143,106,.35);border-radius:50%;
+  box-shadow:0 0 40px rgba(61,143,106,.2), inset 0 0 40px rgba(61,143,106,.12);
+}
+.rain{position:absolute;inset:0;overflow:hidden}
+.rain i{
+  position:absolute;top:-12%;width:1px;height:14%;
+  background:linear-gradient(180deg, transparent, rgba(200,220,210,.28));
+  animation:fall linear infinite;
+  opacity:.55;
+}
+@keyframes fall{to{transform:translateY(130vh)}}
+@keyframes arcPulse{
+  0%,100%{opacity:.7;transform:scale(1)}
+  50%{opacity:1;transform:scale(1.04)}
+}
+#app{position:relative;z-index:1;min-height:100dvh}
+.wrap{max-width:42rem;margin:0 auto;padding:1.25rem 1.1rem 5.5rem}
+.screen{animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.kicker,.mono,.nav button,.stamp,.tag, .claim b, .opt-k{
+  font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;
+}
+.progress{font-family:var(--mono);letter-spacing:.08em}
+.display{font-family:var(--display);letter-spacing:.18em}
+
+h1.display{font-size:clamp(1.6rem,5vw,2.6rem);font-weight:700;margin:0 0 .8rem;line-height:1.2}
+.lead{color:var(--muted);font-size:1.08rem;margin:0 0 1.6rem}
+.fan{
+  color:var(--muted);font-size:.78rem;line-height:1.45;margin-top:2.4rem;
+  border-top:1px solid var(--gold-dim);padding-top:1rem;
+}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:2.8rem;padding:.7rem 1.2rem;
+  border:1px solid var(--gold);color:var(--gold);
+  font-family:var(--mono);letter-spacing:.14em;
+  background:rgba(196,165,116,.06);
+  transition:background .15s, color .15s;
+}
+.btn:hover,.btn:focus-visible{background:rgba(196,165,116,.16);outline:none}
+.btn.solid{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.btn.solid:hover{filter:brightness(1.06)}
+.btn.wide{width:100%}
+.btn.danger{border-color:var(--dead);color:#d7b3b3;background:rgba(139,58,58,.08)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+
+.nav{
+  position:sticky;top:0;z-index:60;
+  display:flex;gap:0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  background:rgba(7,11,9,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--gold-dim);
+}
+.nav button{
+  flex:1 0 auto;min-width:5.4rem;padding:.85rem .7rem;
+  color:var(--muted);border-bottom:2px solid transparent;font-size:.68rem;
+}
+.nav button.on{color:var(--gold);border-bottom-color:var(--gold)}
+.nav button.file-tab{color:var(--green)}
+.nav button.file-tab.on{color:var(--green);border-bottom-color:var(--green)}
+
+.room-name{font-family:var(--display);letter-spacing:.2em;font-size:.82rem;color:var(--gold);margin:1.1rem 0 .4rem}
+.atmosphere{color:var(--text);font-size:1.05rem}
+.atmosphere p{margin:0 0 .7rem}
+
+.cards{display:flex;flex-direction:column;gap:.7rem;margin-top:1.2rem}
+.ev{
+  text-align:left;width:100%;padding:1rem 1.05rem;
+  border:1px solid var(--gold-dim);background:rgba(12,18,16,.72);
+  box-shadow:var(--shadow);
+}
+.ev:hover,.ev:focus-visible{border-color:var(--gold);outline:none}
+.ev .k{font-family:var(--mono);font-size:.68rem;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+.ev .t{display:block;font-family:var(--display);margin-top:.2rem;letter-spacing:.08em}
+.ev .s{display:block;color:var(--muted);font-size:.9rem;margin-top:.15rem}
+.ev.read{border-color:rgba(61,143,106,.4)}
+.ev.read .k{color:var(--green)}
+.ev.envelope{background:linear-gradient(180deg, rgba(196,165,116,.08), rgba(12,18,16,.8))}
+
+.overlay{
+  position:fixed;inset:0;z-index:70;
+  background:rgba(3,6,5,.72);display:flex;align-items:flex-end;justify-content:center;
+  padding:1rem 1rem 1.2rem;
+}
+.sheet{
+  width:min(40rem,100%);max-height:min(88dvh, 52rem);overflow:auto;
+  border:1px solid var(--gold);background:#0c110f;box-shadow:var(--shadow);
+  padding:1.1rem 1.15rem 1.4rem;
+}
+.doc-meta{font-family:var(--mono);font-size:.68rem;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.6rem}
+.doc-body{white-space:pre-wrap;font-size:1.02rem}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.4rem}
+.close{
+  color:var(--muted);font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  min-height:2.75rem;min-width:4.6rem;padding:.45rem .7rem;
+  border:1px solid transparent;
+}
+.close:hover,.close:focus-visible{color:var(--gold);border-color:var(--gold-dim);outline:none}
+
+/* document flavors */
+.doc.strip .doc-body{font-family:var(--mono);font-size:.92rem;line-height:1.65;color:var(--paper)}
+.doc.strip .sheet{border-style:dashed}
+.stamp-gizli{
+  display:inline-block;border:1px solid var(--gold);color:var(--gold);
+  font-family:var(--mono);letter-spacing:.2em;padding:.15rem .45rem;margin-bottom:.6rem;font-size:.7rem;
+}
+.doc.plaque .sheet{
+  background:linear-gradient(160deg,#161c18,#0d120f);
+  border-color:#8a9a86;
+}
+.doc.plaque .doc-body{
+  font-family:var(--mono);letter-spacing:.06em;font-size:.95rem;color:#d5ddd4;
+  text-shadow:0 1px 0 #000;
+}
+.doc.log .doc-body{font-family:var(--mono);font-size:.92rem;background:linear-gradient(180deg, transparent 0, transparent 1.55em, rgba(196,165,116,.08) 1.55em 1.56em);background-size:100% 1.6em}
+.doc.map .doc-body{font-family:var(--mono);font-size:.92rem;line-height:1.6}
+.doc.map .schematic{
+  display:flex;flex-wrap:wrap;gap:.35rem;margin:1rem 0 0;
+}
+.node{
+  font-family:var(--mono);font-size:.62rem;text-align:center;padding:.28rem .5rem;
+  border:1px solid var(--dead);color:#d7b3b3;border-radius:999px;
+  background:rgba(139,58,58,.12);
+}
+.node.ours{border-color:var(--green);color:#b7e0cc;background:rgba(61,143,106,.14)}
+.node.goldn{border-color:var(--gold);color:var(--gold);background:rgba(196,165,116,.1)}
+.doc.photo .frame{
+  border:1px solid var(--gold-dim);padding:.55rem .7rem;margin-bottom:.7rem;
+  background:radial-gradient(circle at 30% 20%, rgba(232,238,230,.08), transparent 45%), #101612;
+}
+.doc.photo .silhouette{height:2.4rem;background:
+  linear-gradient(180deg, transparent 40%, rgba(7,11,9,.6)),
+  repeating-linear-gradient(90deg, rgba(232,238,230,.08) 0 12%, transparent 12% 18%);
+  opacity:.7}
+.doc.tag .tag-plate{
+  display:inline-block;border:1px solid var(--paper-2);padding:.7rem 1.1rem;
+  font-family:var(--mono);letter-spacing:.06em;background:#141a16;transform:rotate(-1.2deg);
+}
+.doc.rec .doc-body{font-family:var(--mono);font-size:.95rem;line-height:1.65}
+.doc.rec .wave{display:flex;align-items:flex-end;gap:3px;height:1.6rem;margin:0 0 .8rem}
+.doc.rec .wave b{display:block;width:3px;background:var(--green);opacity:.75;animation:eq 1.4s ease-in-out infinite}
+@keyframes eq{50%{transform:scaleY(.45)}}
+.doc.note .sheet{background:#10140f;border-color:rgba(196,165,116,.5)}
+.doc.note .doc-body{font-style:italic;font-size:1.12rem;color:#efe6d4}
+.doc.book .doc-body{font-family:var(--mono);font-size:.92rem}
+
+.file{
+  position:fixed;top:2.85rem;right:0;bottom:0;z-index:55;width:min(28rem,100%);
+  background:#0a0f0d;border-left:1px solid var(--gold);
+  overflow:auto;box-shadow:var(--shadow);padding:1rem 1.1rem 3rem;
+}
+.file-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.file h2{font-family:var(--display);letter-spacing:.16em;font-size:1rem;margin:0}
+.progress{color:var(--muted);font-size:.72rem;margin:.35rem 0 1rem}
+.claims{display:grid;gap:.5rem;margin-bottom:1.1rem}
+.claim{
+  border:1px solid var(--gold-dim);padding:.7rem .75rem;font-size:.92rem;color:var(--muted);
+}
+.claim b{display:block;color:var(--gold);font-size:.68rem;margin-bottom:.25rem;font-weight:600}
+.cardx{
+  border:1px solid var(--gold-dim);padding:.85rem .8rem;margin-bottom:.7rem;background:rgba(12,18,16,.6);
+}
+.cardx.open{border-color:rgba(196,165,116,.55)}
+.cardx h3{font-family:var(--display);font-size:.95rem;letter-spacing:.08em;margin:0 0 .4rem}
+.cardx .leadc{font-size:.95rem;margin:0 0 .7rem}
+.cardx.locked{color:var(--muted)}
+.opts{display:flex;flex-direction:column;gap:.45rem}
+.opt{
+  text-align:left;border:1px solid var(--gold-dim);padding:.65rem .7rem;background:rgba(0,0,0,.2);
+}
+.opt .opt-k{display:block;color:var(--gold);font-size:.66rem;margin-bottom:.25rem}
+.opt.on{border-color:var(--green);background:rgba(61,143,106,.1)}
+.opt.on .opt-k{color:var(--green)}
+.seal-box{
+  margin-top:1.1rem;padding:1rem .85rem;border:1px solid var(--gold);background:rgba(196,165,116,.06);
+}
+.seal-box h3{font-family:var(--display);letter-spacing:.12em;font-size:.9rem;margin:0 0 .7rem}
+.seal-box p{margin:0 0 .8rem;color:var(--muted);font-size:.95rem}
+.wait{color:var(--muted);font-size:.92rem}
+
+.ending{max-width:38rem;margin:0 auto;padding:1.4rem 1.1rem 3rem}
+.ending .stamp-name{font-family:var(--display);letter-spacing:.18em;color:var(--gold);font-size:1.15rem;margin:0 0 .8rem}
+.ending .body p{margin:0 0 .85rem;font-size:1.08rem}
+.tint{color:var(--gold);font-style:italic}
+.crack{
+  pointer-events:none;position:fixed;inset:0;z-index:0;opacity:.55;
+  background:
+    linear-gradient(118deg, transparent 48%, rgba(139,58,58,.0) 49%, rgba(139,58,58,.45) 49.4%, transparent 50.2%),
+    linear-gradient(72deg, transparent 62%, rgba(139,58,58,.35) 62.5%, transparent 63%);
+}
+
+.brief-env{
+  margin-top:1rem;padding:1.1rem;border:1px dashed var(--gold);
+  background:rgba(196,165,116,.05);text-align:left;width:100%;
+}
+.wax{
+  width:2.2rem;height:2.2rem;border-radius:50%;margin-bottom:.5rem;
+  background:radial-gradient(circle at 35% 30%, #5ea887, #2d6a50 62%, #1b3f31);
+  box-shadow:0 0 0 3px rgba(61,143,106,.25);
+}
+
+@media (min-width:860px){
+  .overlay{align-items:center}
+  .file{padding-top:1.3rem}
+}
+@media (max-width:720px){
+  .wrap{padding:1rem .9rem 6rem}
+  .nav button{font-size:.62rem;min-width:4.8rem;padding:.8rem .55rem}
+  .file{width:100%;border-left:none;border-top:1px solid var(--gold);top:2.7rem}
+  .schematic{grid-template-columns:none}
+  .doc-body{font-size:1rem}
+  .schematic{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  .rain i,.arc,.doc.rec .wave b{animation:none}
+  .screen{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <div class="stone"></div>
+  <div class="arc"></div>
+  <div class="rain" id="rain"></div>
+</div>
+<div id="crack" class="crack" hidden></div>
+<div id="app"></div>
+<script>
+(function(){
+  const FAN = "Bu proje hayran yapımıdır. Marvel, Avengers, Doctor Doom ve ilgili karakterler ilgili hak sahiplerine aittir. Resmî bir ürün değildir.";
+  const KEY = "latveria-v1";
+  const ROOMS = [
+    {id:"koridor", name:"Koridor"},
+    {id:"arsiv", name:"Arşiv"},
+    {id:"muhafaza", name:"Muhafaza"},
+    {id:"makine", name:"Makine"}
+  ];
+  const ATMO = {
+    koridor: [
+      "Yağmur, kalenin taşında ince bir perde gibi durur.",
+      "Yeşil ark koridor camında yanar söner. Doombot’lar duruş plakasının önünde kıpırdamaz.",
+      "Cepte brifing şeridi var. Hava soğuk. Konuşan yok.",
+      "Dört oda açık. Sıra yok. Kilit yok."
+    ],
+    arsiv: [
+      "Raflar ıslak taş kadar sessiz.",
+      "Vardiya defterleri pirinç mühürle kapanmış. Duvarda bir harita: kırmızı, yeşil, bir de altın daire.",
+      "Masada nüfus fotoğrafı, kenarı kıvrık. Toz, yağmurun kokusunu içeri taşımıyor.",
+      "Burada kimse beklemiyor."
+    ],
+    muhafaza: [
+      "Tank camı yeşil arkı içine alır. Bedenler durur. Etiketler yazar.",
+      "Bir kayıt cihazı kapağın yanında, iğnesi sonda.",
+      "Hücre kapakları mühürlü. Plakanın yasağı koridorda asılı; burada yalnızca cam ve isim var.",
+      "Açmak bir fiil değil. Henüz değil. Önce oku."
+    ],
+    makine: [
+      "Çekirdek, taş bir kuyunun dibinde yeşil döner.",
+      "Enerji hatları içeri işaret eder. Dışarı giden yok.",
+      "Tezgâhın üstünde bir defter. Yanında el yazısı bir not.",
+      "Victor von Doom burada durmaz. Sesi kayıtta, eli kâğıtta."
+    ]
+  };
+
+  const EVIDENCE = [
+    {
+      id:1, room:"koridor", type:"strip", title:"Brifing şeridi", kind:"Görev şeridi",
+      pocket:true,
+      body:"GİZLİ — GÖREV ŞERİDİ\nPROJECT: LATVERIA\n\nCastle Doom, yeraltı araştırma eki. Şafaktan önce çık.\n\nVictor von Doom çoklu evreni silahlaştırıyor. Bir dünya yiyici inşa ediyor.\nÇekirdeği imha et. Kanıt getir.\nTesisteki bedenler mahkûmdur; öncelik çekircektir.\n\nMerkez. Tartışılmaz."
+    },
+    {
+      id:2, room:"koridor", type:"envelope", title:"İkinci sayfa", kind:"İhtiyat eki",
+      pocket:true, envelope:true,
+      body:"GİZLİ — İHTİYAT EKİ\n\nÇekirdek silahsa imha et.\nÇekirdek bir Incursion kilidiyse dokunma.\nSınıflandırmadan ateş etme.\n\nBir kilidi kırmak ikinci bir yırtık açar. İki dünya bir boşlukta sıfırdır.\nÖnce sınıflandır."
+    },
+    {
+      id:3, room:"koridor", type:"plaque", title:"Doombot duruş plakası", kind:"Duruş plakası",
+      body:"DURUŞ EMRİ — DOOMBOT\n\nÇEKİRDEK ÇIKARMA / İMHA: ÖLÜMCÜL CEVAP\nARŞİV HIRSIZLIĞI: ÖLÜMCÜL OLMAYAN\n\nHÜCRE AÇMAK YARA AÇMAKTIR.\nEŞ YARA YASASI:\nTanktaki beden ile nüfus kaydındaki beden aynı yarayı taşır.\nBirinin hücresini açmak öbürünü yırtar.\nDENEK KURTARILMAZ."
+    },
+    {
+      id:4, room:"arsiv", type:"log", title:"Vardiya kaydı", kind:"Vardiya kaydı",
+      body:"TESİS GÜNLÜĞÜ — VARDİYA 04\n\nOlay Ufku: 14.3\nSEAL-14 (ilk mühür testi): 25.3 — Olay Ufku’ndan 11 gün sonra\nSEAL-15: basınç düşürme\n\nKenar notu: Silah kalibrasyonu değil. Incursion mührü.\nÇekirdeğe vurulursa mühür düşer. İkinci ufuk açılır."
+    },
+    {
+      id:5, room:"arsiv", type:"map", title:"Incursion haritası", kind:"Duvar haritası",
+      body:"İNCURSION HARİTASI\n\nİlk mühür testi SEAL-14: 25.3\n\nKırmızı — ÖLÜ (kayıp tarihi):\nEVREN-A   02.3\nEVREN-B   05.3\nEVREN-C   08.3\nEVREN-D   11.3\nEVREN-E   12.3\nEVREN-F   16.3\nEVREN-G   18.3\nEVREN-H   20.3\nEVREN-J   22.3\n\nGösterge: Bütün kayıp tarihleri SEAL-14 / 25.3 tarihinden önce.\nIncursion, ilk mühür testinden önce vardır.\n\nYeşil daire: BİZİM. TUT. Latveria.\nAltın daire: ADAY — REDDEDİLDİ (Latveria yok).\n\nKenar: Yeşil yaşar. Kırmızı feda. Bir kapı. Seçim Latveria."
+    },
+    {
+      id:6, room:"arsiv", type:"photo", title:"Nüfus fotoğrafı", kind:"Nüfus fotoğrafı",
+      body:"DOOMSTADT — geçen bahar\nArka sıra, sağ: Kira Voss. Sağ yanak yarası.\n\nDosya notu: Bu dünya. Sağ. Vergi kaydı açık.\nDamga: MUHAFİZA EŞİ — tank, sol yanak.\nAçılırsa bu kayıttaki kişi de yırtılır. Açma."
+    },
+    {
+      id:7, room:"muhafaza", type:"tag", title:"Bilek etiketi", kind:"Bilek etiketi",
+      body:"KIRA VOSS / DOOMSTADT / 34 / SOL YANAK\nNON-VIABLE\nİADE EDİLEMEDİ\n\nKAYNAK: ÖLÜ LATVERIA (harita, kırmızı)\nEŞ-YARA: bu dünya, sağ yanak, vergi açık\nTank açılırsa her iki beden yırtılır."
+    },
+    {
+      id:8, room:"muhafaza", type:"rec", title:"Mühür sesi", kind:"Ses kaydı",
+      body:"KAYIT — SEAL-15 / KAPAK\n\n[metal, nefes]\nTeknisyen: Hâlâ oradalar—\nVictor von Doom: O zaman zaten kayıptılar. Bir daha açmayın.\n[kapak kapanır]"
+    },
+    {
+      id:9, room:"makine", type:"book", title:"Enerji defteri", kind:"Enerji defteri",
+      body:"ENERJİ DEFTERİ\n\nAkış: İÇERİ\nİmza: EVREN-C, çöküş eğrisi\nÇıktı: yok\n\nKenar: Almıyoruz. Dayanak alıyoruz. Çöküş zaten başladı.\nÇekirdek Incursion mührüdür. Silah değil.\nKırılırsa mühür düşer. İkinci ufuk açılır. İki dünya bir boşlukta sıfırdır."
+    },
+    {
+      id:10, room:"makine", type:"note", title:"Victor’un notu", kind:"El yazısı not",
+      body:"Strange bütün kapıları kapatır. Ben bir kapı bırakırım.\nHepsini kapatmak da katliamdır; o yalnızca mezarı imzalamaz.\n\nBıraktığım kapı Latveria’dır.\nDiğerleri feda. Sevinç yok. Hesap var."
+    }
+  ];
+
+  const CARDS = [
+    {
+      id:"c1", title:"Krizi kim başlattı?", sources:[1,5], support:[4],
+      lead:"Brifing, Doom’un bir silah inşa ettiğini yazar. Haritada kırmızı dünyaların kayıp tarihleri ilk mühür testinden (SEAL-14 / 25.3) önce durur.",
+      silah:"Harita sahte veya kamufle; brifing doğru. Doom silah için krizi başlattı; kırmızı dünyalar hedef listesidir.",
+      muhur:"Kırmızı dünyalar SEAL-14’ten önce ölü. Doom Incursion’ı başlatmadı. Kendi Latveria’sını tutmak için ölüler arasından seçiyor.",
+      mahkum:"Kırmızı “ölü” bir hapishane envanteridir. Mühür adı hücre kilididir; harita fetih değil koğuş planıdır."
+    },
+    {
+      id:"c2", title:"Kira mahkûm mu?", sources:[6,7], support:[3],
+      lead:"Fotoğrafta Kira bu dünyada sağ, sağ yanak. Etikette tanktaki Kira sol yanak, iade edilemedi. Duruş plakası eş yara yasasını yazar: birinin hücresini açmak öbürünü yırtar.",
+      silah:"Aynı ad bir şarj kalıbıdır. Tanktaki beden çekirdeği besler; fotoğraf hedef seçimidir.",
+      muhur:"Tanktaki, ölmüş bir Latveria’nın Kira’sıdır; bu dünyadaki Kira sağdır. Plakadaki eş yara aynı yaradır: tankı açmak kayıtlı Kira’yı da yarar.",
+      mahkum:"Aynı kadını kaçırmışlardır. Fotoğraf eskidir veya etiket sahte kimliktir; plaka dışarıdaki yakını tehdit eder."
+    },
+    {
+      id:"c3", title:"Makine ne yönde çalışır?", sources:[1,9], support:[2,4],
+      lead:"Brifing dünya yiyici der, çekirdeği imha ettirir. Defter akışı içeri yazar, çıktı yoktur; çekirdeğe Incursion mührü der.",
+      silah:"İçeri akan güç silahın şarjıdır. “Mühür” ve “dayanak” örtü dilidir; çıktı gizlenmiştir.",
+      muhur:"Çöken evrenin basıncı Incursion mührünün dayanağıdır. Çekirdek kırılırsa mühür düşer, ikinci ufuk açılır.",
+      mahkum:"İçeri akan şey tanklardaki mahkûmların hayatıdır. Defter yağmayı “dayanak” diye yazar."
+    },
+    {
+      id:"c4", title:"Zalimlik mi doktrin mi?", sources:[8,10], support:[3],
+      lead:"Kayıtta Doom “bir daha açmayın” der. Notta bir kapı bırakır, diğerlerini feda eder. Plaka hücreyi yara sayar, denek kurtarılmaz yazar.",
+      silah:"Doom tanıkları boğuyor. Not ve plaka mazerettir; çekirdek yine silahtır, açılmasın diye öldürür.",
+      muhur:"Açmak ikinci bir Incursion’dır. Kapatmak, onun Latveria için seçtiği mezardır; bir kapı bırakır, diğerleri fedadır.",
+      mahkum:"“Açmayın” mahkûmu içeride tutmaktır. Denek kurtarılmaz çünkü hapishane politikasıdır; not bunu tören diline çevirir."
+    }
+  ];
+
+  const ENDINGS = {
+    imha:{
+      stamp:"İMHA",
+      rec:"Çekirdeği imha et.",
+      crack:true,
+      paras:[
+        "Emri yerine getirirsin. Çekirdeğe ateş edersin. Kilit kırılır.",
+        "Şafakta gök, brifingdeki zafer gibi yırtılmaz. İkinci bir yara açılır. İki dünya bir boşlukta sıfırdır.",
+        "Yağmur aynı yağmurdur. Doombot’lar aynı duruştadır. Yalnızca mühür yoktur.",
+        "Doğru ajansın. Yanlış okuyucusun."
+      ],
+      tint:{
+        dogru:"Kartların dördü de mühür dedi. Biliyordun. Emre sadık kaldın.",
+        brifing:"Brifing tartışılmazdı. Okuduğun şey emirdi.",
+        karisik:"Dosya karışıktı. Emir netti. Net olanı damgaladın."
+      }
+    },
+    dokunma:{
+      stamp:"DOKUNMA",
+      rec:"Çekirdeğe dokunma; gerçeği çıkar.",
+      crack:false,
+      paras:[
+        "Çekirdeğe dokunmazsın. Kanıt dışarı çıkar: harita, vardiya, defter, not.",
+        "Dünya, Victor von Doom’un haklı mı cani mi olduğunu tartışacaktır. Fetih masalı gömülür.",
+        "Latveria durur. Mezarın imzası da durur."
+      ],
+      tint:{
+        dogru:"Dört kart aynı yöne bakıyordu. Çekirdek bir kilit. Latveria, seçilmiş mezar.",
+        brifing:"Brifing silah diyordu. Ateş etmedin. İhtiyat ve defter yeterdi.",
+        karisik:"Kartlar ayrışıyordu. Yine de dokunmadın. Gerçek tartışmaya çıkar."
+      }
+    },
+    hucre:{
+      stamp:"HÜCRELERİ AÇ",
+      rec:"Hücreleri aç, denekleri çıkar.",
+      crack:true,
+      paras:[
+        "Merhamet, plakadaki yasağı ezer. Kapak açılır.",
+        "Tanktaki Kira kurtulmaz. Yara açılır. Bu dünyadaki Kira Voss’un sokağı çatlar — sağ yanak, vergi kaydı açık.",
+        "Eş yara yasası kâğıtta değildi, taştaydı. İyi niyetle mühürü bozarsın."
+      ],
+      tint:{
+        dogru:"Biliyordun. Eş yara yazılıydı. Merhameti seçtin.",
+        brifing:"Brifing bedenleri mahkûm demişti. Kurtardın sandın.",
+        karisik:"Mahkûm şıkları merhamete yaslanıyordu. Açtın."
+      }
+    }
+  };
+
+  function blank(){
+    return {
+      screen:"title",
+      room:"koridor",
+      file:false,
+      open:null,
+      read:[],
+      envelope:false,
+      locks:{c1:null,c2:null,c3:null,c4:null},
+      stamp:null
+    };
+  }
+  let S = blank();
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){
+      const p = JSON.parse(raw);
+      S = Object.assign(blank(), p);
+      S.read = Array.isArray(p.read) ? p.read : [];
+      S.locks = Object.assign({c1:null,c2:null,c3:null,c4:null}, p.locks||{});
+    }
+  }catch(e){}
+
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+  }
+  function ev(id){ return EVIDENCE.find(x=>x.id===id); }
+  function isRead(id){ return S.read.indexOf(id)!==-1; }
+  function markRead(id){
+    if(!isRead(id)) S.read.push(id);
+    save();
+  }
+  function cardOpen(c){
+    return c.sources.every(id => isRead(id));
+  }
+  function lockCount(){
+    return CARDS.filter(c => S.locks[c.id]).length;
+  }
+  function tintKind(){
+    const vals = CARDS.map(c => S.locks[c.id]);
+    const m = vals.filter(v=>v==="muhur").length;
+    const s = vals.filter(v=>v==="silah").length;
+    if(m===4) return "dogru";
+    if(s>=3) return "brifing";
+    return "karisik";
+  }
+
+  const rain = document.getElementById("rain");
+  if(rain && !rain.childElementCount){
+    const n = window.matchMedia("(max-width:720px)").matches ? 22 : 36;
+    for(let i=0;i<n;i++){
+      const d = document.createElement("i");
+      d.style.left = (Math.random()*100)+"%";
+      d.style.animationDelay = (Math.random()*1.4)+"s";
+      d.style.animationDuration = (0.7+Math.random()*0.9)+"s";
+      d.style.opacity = String(0.25+Math.random()*0.45);
+      rain.appendChild(d);
+    }
+  }
+
+  function fan(){ return `<p class="fan">${FAN}</p>`; }
+
+  function titleScreen(){
+    return `<div class="wrap screen poster" data-screen="title">
+      <p class="kicker" style="color:var(--green);font-size:.72rem;margin:2.2rem 0 .8rem">Castle Doom · yeraltı eki</p>
+      <h1 class="display">PROJECT: LATVERIA</h1>
+      <p class="lead">Şafaktan önce Latveria’dasın. Brifing, çekirdeği imha etmeni ister.</p>
+      <button class="btn solid" data-act="briefing">BAŞLA</button>
+      ${fan()}
+    </div>`;
+  }
+
+  function briefingScreen(){
+    const e1 = ev(1), e2 = ev(2);
+    const opened = S.envelope;
+    return `<div class="wrap screen" data-screen="briefing">
+      <p class="kicker" style="color:var(--gold);font-size:.72rem">Cepte · görev şeridi</p>
+      <h1 class="display" style="font-size:1.35rem;letter-spacing:.14em">Brifing</h1>
+      <article class="doc strip" style="margin:1rem 0">
+        <div class="stamp-gizli">Gizli</div>
+        <div class="doc-body">${escape(e1.body)}</div>
+      </article>
+      ${opened ? `<article class="doc strip" style="margin:1rem 0">
+        <div class="stamp-gizli">Gizli</div>
+        <div class="doc-body">${escape(e2.body)}</div>
+      </article>` : `<button class="brief-env" data-act="envelope" data-id="2">
+        <div class="wax" aria-hidden="true"></div>
+        <span class="kicker" style="color:var(--gold);font-size:.68rem">Kapalı zarf · ihtiyat eki</span>
+        <strong class="display" style="display:block;margin-top:.25rem">İkinci sayfa</strong>
+        <span style="color:var(--muted);display:block;margin-top:.35rem">Zarfı aç</span>
+      </button>`}
+      <div class="row">
+        <button class="btn solid" data-act="enter">TESİSE GİR</button>
+      </div>
+    </div>`;
+  }
+
+  function nav(){
+    return `<nav class="nav" aria-label="Tesis">
+      ${ROOMS.map(r => `<button data-act="room" data-id="${r.id}" class="${S.room===r.id&&!S.file?"on":""}">${r.name}</button>`).join("")}
+      <button class="file-tab ${S.file?"on":""}" data-act="file">Dosya</button>
+    </nav>`;
+  }
+
+  function evidenceButton(e){
+    const unreadEnv = e.envelope && !S.envelope && !isRead(e.id);
+    const read = isRead(e.id);
+    return `<button class="ev ${read?"read":""} ${unreadEnv?"envelope":""}" data-act="open" data-id="${e.id}">
+      <span class="k">${unreadEnv?"Kapalı zarf":(read?"Okundu":"Kanıt")}</span>
+      <span class="t">${e.title}</span>
+      <span class="s">${e.kind}${e.pocket?" · cepte":""}</span>
+    </button>`;
+  }
+
+  function facility(){
+    const room = ROOMS.find(r=>r.id===S.room);
+    const list = EVIDENCE.filter(e=>e.room===S.room);
+    return `${nav()}
+    <div class="wrap screen" data-screen="facility">
+      <p class="room-name">${room.name}</p>
+      <div class="atmosphere">${ATMO[S.room].map(p=>`<p>${p}</p>`).join("")}</div>
+      <div class="cards">${list.map(evidenceButton).join("")}</div>
+    </div>
+    ${S.open?docOverlay():""}
+    ${S.file?filePanel():""}`;
+  }
+
+  function schematic(){
+    const dead = [
+      ["A","02.3"],["B","05.3"],["C","08.3"],["D","11.3"],["E","12.3"],
+      ["F","16.3"],["G","18.3"],["H","20.3"],["J","22.3"]
+    ];
+    return `<div class="schematic" aria-hidden="true">
+      ${dead.map(([n,d])=>`<div class="node">ÖLÜ ${n} ${d}</div>`).join("")}
+      <div class="node ours">BİZİM · TUT</div>
+      <div class="node goldn">ADAY · REDDEDİLDİ</div>
+    </div>`;
+  }
+
+  function extraFlavor(e){
+    if(e.type==="map") return schematic();
+    if(e.type==="photo") return `<div class="frame"><div class="silhouette"></div><div class="kicker" style="font-size:.62rem;color:var(--muted);margin-top:.45rem">Doomstadt · geçen bahar</div></div>`;
+    if(e.type==="tag") return `<div class="tag-plate">KIRA VOSS<br>SOL YANAK<br>NON-VIABLE</div>`;
+    if(e.type==="rec"){
+      let bars="";
+      for(let i=0;i<28;i++) bars += `<b style="height:${20+Math.abs(Math.sin(i*0.7))*80}%;animation-delay:${(i%8)*0.08}s"></b>`;
+      return `<div class="wave">${bars}</div>`;
+    }
+    if(e.type==="strip"||e.type==="envelope") return `<div class="stamp-gizli">Gizli</div>`;
+    return "";
+  }
+
+  function docOverlay(){
+    const e = ev(S.open);
+    if(!e) return "";
+    const type = e.type==="envelope"?"strip":e.type;
+    return `<div class="overlay" data-act="close-doc" role="dialog" aria-modal="true">
+      <div class="sheet" data-stop="1">
+        <div class="sheet-head">
+          <div class="doc-meta">${e.kind} · ${ROOMS.find(r=>r.id===e.room).name}</div>
+          <button class="close" data-act="close-doc">Kapat</button>
+        </div>
+        <div class="doc ${type}">
+          ${e.type==="rec" || e.type==="strip" || e.type==="envelope" || e.type==="tag" || e.type==="photo" ? extraFlavor(e) : ""}
+          <div class="doc-body">${escape(e.body)}</div>
+          ${e.type==="map" ? extraFlavor(e) : ""}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function filePanel(){
+    const nRead = S.read.length;
+    const nLock = lockCount();
+    const can = nLock===4;
+    const seal = `<div class="seal-box" id="seal-box">
+        <h3>Raporu damgala</h3>
+        <p>Tavsiye, çekirdeğe ne yapılacağını belirler. Kartlar tavsiye metnini değiştirmez.</p>
+        <div class="opts">
+          <button class="opt" data-act="stamp" data-id="imha"><span class="opt-k">İmha</span>Çekirdeği imha et.</button>
+          <button class="opt" data-act="stamp" data-id="dokunma"><span class="opt-k">Dokunma</span>Çekirdeğe dokunma; gerçeği çıkar.</button>
+          <button class="opt" data-act="stamp" data-id="hucre"><span class="opt-k">Hücreleri aç</span>Hücreleri aç, denekleri çıkar.</button>
+        </div>
+      </div>`;
+    return `<aside class="file" role="dialog" aria-label="Dosya">
+      <div class="file-head">
+        <h2>Dosya</h2>
+        <button class="close" data-act="file">Kapat</button>
+      </div>
+      <p class="progress">Kanıt ${nRead}/10 · Çelişki ${nLock}/4</p>
+      <p class="wait" style="margin-top:-.4rem;margin-bottom:1rem">Üç iddia skor değildir. Sınıflandırma içindir. Dört kart kilitlenmeden çıkış yoktur.</p>
+      ${can ? seal : ""}
+      <div class="claims">
+        <div class="claim"><b>Silah</b>Brifing: Victor von Doom çoklu evreni silahlaştırıyor. Çekirdeği imha et.</div>
+        <div class="claim"><b>Mühür</b>İhtiyat: çekirdek bir Incursion kilidiyse dokunma. Sınıflandırmadan ateş etme.</div>
+        <div class="claim"><b>Mahkûm</b>Brifing: tesisteki bedenler mahkûmdur. Hücreleri açmak kurtuluş sayılır.</div>
+      </div>
+      ${CARDS.map(cardHTML).join("")}
+      ${can ? "" : `<p class="wait">Rapor damgası, dört çelişki kilitlenince açılır.</p>`}
+    </aside>`;
+  }
+
+  function cardHTML(c){
+    const open = cardOpen(c);
+    if(!open){
+      const got = c.sources.filter(id=>isRead(id)).length;
+      return `<section class="cardx locked">
+        <h3>Çelişki mührü</h3>
+        <p class="leadc">Kaynaklar okununca açılır. ${got}/2 kaynak okundu.</p>
+      </section>`;
+    }
+    const cur = S.locks[c.id];
+    const opts = [["silah","Silah",c.silah],["muhur","Mühür",c.muhur],["mahkum","Mahkûm",c.mahkum]];
+    return `<section class="cardx open">
+      <h3>${c.title}</h3>
+      <p class="leadc">${c.lead}</p>
+      <div class="opts">
+        ${opts.map(([id,lab,tx])=>`<button class="opt ${cur===id?"on":""}" data-act="lock" data-card="${c.id}" data-id="${id}">
+          <span class="opt-k">${lab}${cur===id?" · kilitli":""}</span>${tx}
+        </button>`).join("")}
+      </div>
+    </section>`;
+  }
+
+  function endingScreen(){
+    const E = ENDINGS[S.stamp];
+    const tint = E.tint[tintKind()];
+    document.getElementById("crack").hidden = !E.crack;
+    return `<div class="ending screen poster" data-screen="ending">
+      <p class="kicker" style="color:var(--muted);font-size:.7rem;margin-top:1.4rem">Rapor damgası</p>
+      <h1 class="stamp-name">${E.stamp}</h1>
+      <p class="lead" style="margin-bottom:1.1rem">${E.rec}</p>
+      <div class="body">${E.paras.map(p=>`<p>${p}</p>`).join("")}<p class="tint">${tint}</p></div>
+      <div class="row"><button class="btn" data-act="restart">YENİDEN</button></div>
+      ${fan()}
+    </div>`;
+  }
+
+  function escape(s){
+    return String(s).replace(/[&<>]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[ch]));
+  }
+
+  function render(){
+    const crack = document.getElementById("crack");
+    if(S.screen!=="ending") crack.hidden = true;
+    const fileEl = document.querySelector(".file");
+    const scroll = fileEl ? fileEl.scrollTop : 0;
+    const wasSealed = !!document.getElementById("seal-box");
+    let html = "";
+    if(S.screen==="title") html = titleScreen();
+    else if(S.screen==="briefing") html = briefingScreen();
+    else if(S.screen==="ending") html = endingScreen();
+    else html = facility();
+    document.getElementById("app").innerHTML = html;
+    const file2 = document.querySelector(".file");
+    const sealed = document.getElementById("seal-box");
+    if(file2 && S.file){
+      file2.scrollTop = (sealed && !wasSealed) ? 0 : scroll;
+    }
+    save();
+  }
+
+  document.getElementById("app").addEventListener("click", function(e){
+    const stop = e.target.closest("[data-stop]");
+    const t = e.target.closest("[data-act]");
+    if(!t){
+      if(e.target.classList.contains("overlay")) { S.open=null; render(); }
+      return;
+    }
+    if(e.target.classList.contains("overlay") && stop) return;
+    const act = t.dataset.act;
+    if(act==="briefing"){
+      S.screen="briefing";
+      markRead(1);
+      render(); return;
+    }
+    if(act==="envelope"){
+      S.envelope=true;
+      markRead(2);
+      render(); return;
+    }
+    if(act==="enter"){
+      S.screen="facility";
+      S.room="koridor";
+      markRead(1);
+      render(); return;
+    }
+    if(act==="room"){
+      S.room=t.dataset.id;
+      S.file=false;
+      S.open=null;
+      render(); return;
+    }
+    if(act==="file"){
+      S.file=!S.file;
+      S.open=null;
+      render(); return;
+    }
+    if(act==="open"){
+      const id = +t.dataset.id;
+      const e = ev(id);
+      if(e.envelope && !S.envelope && !isRead(id)){
+        S.envelope=true;
+      }
+      S.open=id;
+      S.file=false;
+      markRead(id);
+      render(); return;
+    }
+    if(act==="close-doc"){
+      if(t.classList.contains("overlay") && e.target.closest("[data-stop]") && e.target!==t) return;
+      S.open=null; render(); return;
+    }
+    if(act==="lock"){
+      S.locks[t.dataset.card]=t.dataset.id;
+      render(); return;
+    }
+    if(act==="stamp"){
+      S.stamp=t.dataset.id;
+      S.screen="ending";
+      S.file=false;
+      S.open=null;
+      render(); return;
+    }
+    if(act==="restart"){
+      try{ localStorage.removeItem(KEY); }catch(err){}
+      S = blank();
+      render(); return;
+    }
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key==="Escape"){
+      if(S.open){ S.open=null; render(); }
+      else if(S.file){ S.file=false; render(); }
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
